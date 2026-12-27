@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AscendExam OS — Bank, Insurance, SSC & Railway Preparation SaaS</title>
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#6366f1" />
+<style>
+  :root{--bg:#090d16;--surface:#111827;--surface2:#161f33;--border:rgba(255,255,255,.09);--text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--emerald:#10b981;--amber:#f59e0b;--cyan:#06b6d4;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;}
+  body{background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(99,102,241,.22),transparent),var(--bg);color:var(--text);min-height:100vh;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;}
+  .brand-badge{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--emerald));display:grid;place-items:center;font-weight:900;color:#fff;font-size:1rem;box-shadow:0 8px 24px rgba(99,102,241,.35);}
+  .nav-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:.18s ease;}
+  .btn:hover{border-color:rgba(255,255,255,.25);transform:translateY(-1px);}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#4f46e5);border:none;color:#fff;box-shadow:0 8px 22px rgba(99,102,241,.35);}
+  .btn-emerald{background:linear-gradient(135deg,var(--emerald),#059669);border:none;color:#fff;}
+  .hero{padding:68px 0 48px;text-align:center;}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;font-size:.78rem;font-weight:600;margin-bottom:20px;}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:850;letter-spacing:-.035em;line-height:1.1;max-width:860px;margin:0 auto 18px;}
+  h1 span{background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero p{color:var(--muted);font-size:1.08rem;max-width:680px;margin:0 auto 30px;}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+  .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:38px 0;}
+  .portal-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;position:relative;overflow:hidden;transition:.2s ease;}
+  .portal-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .portal-card .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:6px;display:inline-block;margin-bottom:14px;}
+  .tag-client{background:rgba(16,185,129,.14);color:#6ee7b7;}
+  .tag-admin{background:rgba(245,158,11,.14);color:#fcd34d;}
+  .portal-card h2{font-size:1.45rem;margin-bottom:8px;}
+  .portal-card p{color:var(--muted);font-size:.93rem;margin-bottom:18px;}
+  .portal-card ul{list-style:none;display:grid;gap:7px;margin-bottom:22px;font-size:.88rem;color:#cbd5e1;}
+  .portal-card li::before{content:"✓ ";color:var(--emerald);font-weight:700;}
+  .section-title{text-align:center;margin:60px 0 26px;}
+  .section-title h2{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;}
+  .section-title p{color:var(--muted);margin-top:6px;}
+  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:50px;}
+  .price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;}
+  .price-card.featured{border-color:var(--accent);background:linear-gradient(180deg,rgba(99,102,241,.14),var(--surface));}
+  .price{font-size:2.1rem;font-weight:850;margin:10px 0 4px;}
+  .price small{font-size:.9rem;font-weight:500;color:var(--muted);}
+  .price-card ul{list-style:none;margin:14px 0 20px;display:grid;gap:7px;font-size:.85rem;color:#cbd5e1;flex:1;}
+  .price-card li::before{content:"• ";color:var(--accent);font-weight:700;}
+  .feature-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:52px;}
+  .feat{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:.86rem;}
+  .feat strong{display:block;color:var(--text);margin-bottom:4px;}
+  .feat span{color:var(--muted);}
+  .license-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:640px;margin:0 auto 60px;text-align:center;}
+  .license-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .license-row input{flex:1;min-width:220px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:monospace;font-size:.95rem;}
+  .status-msg{margin-top:10px;font-size:.86rem;}
+  footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font-size:.82rem;}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="brand">
+      <div class="brand-badge" id="brandLogo">A</div>
+      <span id="brandName">AscendExam OS</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn" id="installBtn" style="display:none">⬇ Install App</button>
+      <a href="./sales-page.html" class="btn">Sales Page</a>
+      <a href="./admin-portal.html" class="btn">⚙ Admin Portal</a>
+      <a href="./client-app.html" class="btn btn-primary">Launch Client App →</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="pill">● Live Package · 18 Verified Exams (Dec 2026 Catalog) · Separate Client & Admin Apps</div>
+    <h1>Build, Customize & Sell Your Own <span>Zero → Officer</span> Exam SaaS</h1>
+    <p id="brandTagline">A downloadable, white-label preparation OS for Bank, Insurance, SSC & Railway exams — engineered for working professionals (before 7:00 AM & after 6:30 PM), with zero fake default data, separate Admin console, and instant PWA installability.</p>
+    <div class="cta-row">
+      <a href="./client-app.html" class="btn btn-emerald">🚀 Open Client App (Aspirant)</a>
+      <a href="./admin-portal.html" class="btn btn-primary">🛠 Open Admin Console (Owner)</a>
+      <a href="./exam-catalog.json" download class="btn">📦 Download Exam Catalog JSON</a>
+    </div>
+  </section>
+
+  <div class="portal-grid">
+    <div class="portal-card">
+      <span class="tag tag-client">Client Edition · client-app.html</span>
+      <h2>Aspirant Command App</h2>
+      <p>Clean start at Level 1, 0 XP, 0 fake records. Every working hour, sleep hour, study block, applied exam, uploaded video/PDF, workout, and mock score belongs 100% to the student.</p>
+      <ul>
+        <li>18 separate exam pages in sidebar (SBI Clerk/PO, IBPS PO/Clerk/RRB, LIC AAO, NIACL, NABARD, RBI Gr B, SSC CGL/CHSL/MTS/CPO/GD, RRB NTPC/Group D/ALP)</li>
+        <li>Exact stage-by-stage pattern tables + checkable syllabus per stage</li>
+        <li>Dynamic Schedule Architect (default: Work 7:00 AM–6:30 PM untouched · Sleep 6h 30m exact)</li>
+        <li>IndexedDB offline PDF/Notes/Video vault + custom RPG stage avatar uploads</li>
+        <li>Body transformation tracker, Guided Meditation (4-7-8/Box/NSDR) & Pomodoro</li>
+        <li>Gemini / OpenAI-compatible AI Doubt Solver + offline exam strategist</li>
+      </ul>
+      <a href="./client-app.html" class="btn btn-emerald" style="width:100%;justify-content:center;">Launch Client App →</a>
+    </div>
+
+    <div class="portal-card">
+      <span class="tag tag-admin">Admin Edition · admin-portal.html</span>
+      <h2>SaaS Owner & Coaching Console</h2>
+      <p>Control your business from a completely separate standalone portal. Rebrand the app, update 2027–28 official dates once, publish daily current affairs broadcasts, and issue license keys.</p>
+      <ul>
+        <li>White-label Branding & Pricing Manager (updates Client App instantly on same origin)</li>
+        <li>Exam Catalog CMS — edit stage tables, add new exams (State PSC, SEBI, EPFO) & export JSON</li>
+        <li>Daily Current Affairs & Notification Alert Publisher (live sync feed)</li>
+        <li>License Key Generator (ASCEND-XXXX-XXXX-XXXX), CSV export & WhatsApp onboarding copy</li>
+        <li>Revenue, Conversion & Coaching Scaling Analytics dashboard</li>
+        <li>Firebase Firestore rules & Razorpay/Gumroad monetization blueprint</li>
+      </ul>
+      <a href="./admin-portal.html" class="btn btn-primary" style="width:100%;justify-content:center;">Launch Admin Portal →</a>
+    </div>
+  </div>
+
+  <div class="feature-strip">
+    <div class="feat"><strong>100% Real-Time Clean Start</strong><span>Zero pre-loaded personal scores or dummy users — real data only.</span></div>
+    <div class="feat"><strong>Same-Origin Live Sync</strong><span>Admin edits reflect immediately in Client App via shared storage.</span></div>
+    <div class="feat"><strong>Offline First + PWA</strong><span>Works straight from double-click (`file://`) or HTTPS app install.</span></div>
+    <div class="feat"><strong>Sellable Architecture</strong><span>Package as download, hosted SaaS, or coaching white-label license.</span></div>
+  </div>
+
+  <div class="section-title">
+    <h2>Configurable SaaS Pricing Tiers</h2>
+    <p>Edit these live inside <strong>Admin Portal → Brand & Pricing</strong> to customize for your buyers.</p>
+  </div>
+  <div class="pricing-grid" id="pricingGrid"></div>
+
+  <div class="license-box">
+    <h3>Verify Buyer License Key</h3>
+    <p style="color:var(--muted);font-size:.88rem;margin-top:4px;">Generate real keys in <strong>Admin Portal → License Manager</strong> and validate them here before unlocking Pro downloads.</p>
+    <div class="license-row">
+      <input id="licInput" placeholder="ASCEND-XXXX-XXXX-XXXX" />
+      <button class="btn btn-primary" onclick="verifyLicense()">Verify Key</button>
+    </div>
+    <div class="status-msg" id="licMsg"></div>
+  </div>
+
+  <footer>
+    <span id="footerBrand">AscendExam OS</span> · Exam catalog verified against late-2026 official notices & date listings (27 Dec 2026). Always verify 2027–28 official PDFs. · Built for commercial SaaS deployment.
+  </footer>
+</div>
+
+<script>
+  const defaultBrand = {
+    name: "AscendExam OS",
+    tagline: "A downloadable, white-label preparation OS for Bank, Insurance, SSC & Railway exams — engineered for working professionals (before 7:00 AM & after 6:30 PM), with zero fake default data, separate Admin console, and instant PWA installability.",
+    logoText: "A",
+    accent: "#6366f1",
+    currency: "₹",
+    tiers: [
+      {name:"Starter Free", price:"0", period:"/forever", featured:false, features:["18 Exam pattern & syllabus pages","Customizable schedule builder","Local Pomodoro & Notes vault","Community updates"]},
+      {name:"Pro Aspirant", price:"499", period:"/year", featured:true, features:["Everything in Starter","Unlimited PDF/Video vault","Daily CA Admin broadcast sync","Full Mock analytics + Health tracker","1–7–30 spaced repetition"]},
+      {name:"Officer Lifetime", price:"1499", period:"one-time", featured:false, features:["Lifetime 2027–29 exam updates","Custom RPG avatar slots","Priority AI prompt templates","Cross-device JSON/Cloud sync"]},
+      {name:"Institute White-Label", price:"9999", period:"/year", featured:false, features:["Your brand name, logo & pricing","Separate Admin CMS + 250 keys","Custom exam catalog builder","Direct student onboarding kit"]}
+    ]
+  };
+  let brand = defaultBrand;
+  try { const s = JSON.parse(localStorage.getItem('ascend_brand_v1')); if (s && s.name) brand = {...defaultBrand, ...s}; } catch(e){}
+  document.getElementById('brandName').textContent = brand.name;
+  document.getElementById('footerBrand').textContent = brand.name;
+  document.getElementById('brandLogo').textContent = (brand.logoText || brand.name[0] || 'A').slice(0,2);
+  if (brand.tagline) document.getElementById('brandTagline').textContent = brand.tagline;
+  if (brand.accent) document.documentElement.style.setProperty('--accent', brand.accent);
+
+  const pg = document.getElementById('pricingGrid');
+  (brand.tiers || defaultBrand.tiers).forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'price-card' + (t.featured ? ' featured' : '');
+    div.innerHTML = `<div style="font-size:.82rem;font-weight:700;color:${t.featured?'#a5b4fc':'#94a3b8'};text-transform:uppercase;letter-spacing:.06em">${t.name}</div>
+      <div class="price">${brand.currency||'₹'}${t.price} <small>${t.period||''}</small></div>
+      <ul>${(t.features||[]).map(f=>`<li>${f}</li>`).join('')}</ul>
+      <a href="${t.payUrl || './client-app.html'}" class="btn ${t.featured?'btn-primary':''}" style="justify-content:center">${t.payUrl ? 'Buy Now →' : 'Get Started'}</a>`;
+    pg.appendChild(div);
+  });
+
+  async function verifyLicense() {
+    const key = document.getElementById('licInput').value.trim().toUpperCase();
+    const msg = document.getElementById('licMsg');
+    if (!key) { msg.style.color = '#fbbf24'; msg.textContent = 'Enter a license key first.'; return; }
+
+    if (location.protocol.startsWith('http')) {
+      try {
+        const r = await fetch(`/api/verify-license?key=${encodeURIComponent(key)}`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j.valid) {
+            localStorage.setItem('ascend_active_license_v1', JSON.stringify(j.license));
+            msg.style.color = '#34d399';
+            msg.textContent = `✓ Verified! Tier: ${j.license.tier} · Valid till: ${j.license.expires || 'Lifetime'}. Open Client App to use Pro features.`;
+            return;
+          }
+          if (j.reason) { msg.style.color = '#fb7185'; msg.textContent = `✗ ${j.reason}`; return; }
+        }
+      } catch(e) { /* Fallback to localStorage offline */ }
+    }
+
+    let licenses = [];
+    try { licenses = JSON.parse(localStorage.getItem('ascend_licenses_v1') || '[]'); } catch(e){}
+    const found = licenses.find(l => l.key === key && l.status === 'active');
+    if (found) {
+      localStorage.setItem('ascend_active_license_v1', JSON.stringify(found));
+      msg.style.color = '#34d399';
+      msg.textContent = `✓ Verified locally! Tier: ${found.tier} · Assigned to: ${found.buyer || 'Licensed Buyer'} · Valid till: ${found.expires || 'Lifetime'}. Open Client App to use Pro features.`;
+    } else {
+      msg.style.color = '#fbbf24';
+      msg.textContent = `No active key "${key}" found. Check your confirmation email or generate a test key inside Admin Portal → License Manager.`;
+    }
+  }
+
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferredPrompt = e;
+    const btn = document.getElementById('installBtn'); btn.style.display = 'inline-flex';
+    btn.onclick = async () => { deferredPrompt.prompt(); await deferredPrompt.userChoice; btn.style.display='none'; };
+  });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+</script>
+</body>
+</html>

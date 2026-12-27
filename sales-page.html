@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AscendExam OS — Zero → Officer Prep System for Working Professionals (2027–28)</title>
+<meta name="description" content="18 Bank, Insurance, SSC & Railway exam workspaces, dynamic before-7AM / after-6:30PM schedule builder, offline notes/video vault, mock analytics, fitness & meditation — customizable and downloadable." />
+<meta name="theme-color" content="#090d16" />
+<style>
+  :root{
+    --bg:#090d16;--bg2:#0d1322;--surface:#111827;--surface2:#162033;
+    --border:rgba(255,255,255,.09);--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;
+    --accent:#6366f1;--accent-soft:rgba(99,102,241,.16);
+    --emerald:#10b981;--emerald-soft:rgba(16,185,129,.14);
+    --amber:#f59e0b;--amber-soft:rgba(245,158,11,.14);
+    --cyan:#06b6d4;--rose:#f43f5e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;}
+  html{scroll-behavior:smooth;}
+  body{background:radial-gradient(ellipse 90% 55% at 50% -12%,rgba(99,102,241,.22),transparent 65%),var(--bg);color:var(--text);line-height:1.6;font-size:15px;}
+  a{color:inherit;text-decoration:none;}
+  .tabular{font-variant-numeric:tabular-nums;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px;}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(9,13,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.08rem;letter-spacing:-.02em;}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--emerald));display:grid;place-items:center;font-weight:900;color:#fff;}
+  .nav-links{display:flex;gap:20px;font-size:.86rem;color:var(--muted);font-weight:500;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{display:flex;gap:8px;align-items:center;}
+
+  /* Buttons & Pills */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:10px;font-weight:650;font-size:.9rem;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:.16s ease;}
+  .btn:hover{border-color:rgba(255,255,255,.28);transform:translateY(-1px);}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#4f46e5);border:none;color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.34);}
+  .btn-emerald{background:linear-gradient(135deg,var(--emerald),#059669);border:none;color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.25);}
+  .btn-amber{background:var(--amber);border:none;color:#090d16;font-weight:750;}
+  .btn-sm{padding:7px 12px;font-size:.8rem;border-radius:8px;}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--emerald-soft);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;}
+  .chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.71rem;font-weight:700;background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+  .chip-amber{background:var(--amber-soft);color:#fcd34d;border-color:rgba(245,158,11,.3);}
+  .chip-indigo{background:var(--accent-soft);color:#a5b4fc;border-color:rgba(99,102,241,.35);}
+  .chip-green{background:var(--emerald-soft);color:#6ee7b7;border-color:rgba(16,185,129,.3);}
+
+  /* Hero */
+  .hero{padding:64px 0 46px;text-align:center;}
+  h1{font-size:clamp(2.15rem,5vw,3.6rem);font-weight:880;letter-spacing:-.035em;line-height:1.09;max-width:880px;margin:18px auto 16px;}
+  h1 span{background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero p.lead{max-width:700px;margin:0 auto 28px;color:var(--muted);font-size:1.06rem;}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+  .trust-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.82rem;}
+  .trust-row span{padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--border);}
+
+  .honest-bar{max-width:900px;margin:28px auto 0;padding:12px 16px;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:#fde68a;font-size:.82rem;text-align:left;}
+
+  /* Sections */
+  section{padding:56px 0;}
+  .sec-head{text-align:center;margin-bottom:30px;}
+  .sec-head .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a5b4fc;margin-bottom:6px;}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.35rem);font-weight:820;letter-spacing:-.025em;}
+  .sec-head p{color:var(--muted);max-width:640px;margin:8px auto 0;font-size:.95rem;}
+
+  .grid{display:grid;gap:16px;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(265px,1fr));}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(235px,1fr));}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+  .card h3{font-size:1.05rem;font-weight:750;margin-bottom:7px;}
+  .muted{color:var(--muted);} .small{font-size:.86rem;} .xs{font-size:.76rem;}
+
+  /* Compare */
+  .compare-bad{border-color:rgba(244,63,94,.28);background:linear-gradient(180deg,rgba(244,63,94,.06),var(--surface));}
+  .compare-good{border-color:rgba(16,185,129,.35);background:linear-gradient(180deg,rgba(16,185,129,.08),var(--surface));}
+  .clean-list{list-style:none;display:grid;gap:9px;margin-top:12px;font-size:.89rem;color:#cbd5e1;}
+  .compare-bad .clean-list li::before{content:"✕ ";color:var(--rose);font-weight:800;}
+  .compare-good .clean-list li::before{content:"✓ ";color:var(--emerald);font-weight:800;}
+
+  /* Schedule Preview */
+  .toggle-row{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
+  .slot-table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .slot-table th,.slot-table td{padding:10px 13px;border-bottom:1px solid var(--border);text-align:left;}
+  .slot-table th{background:var(--surface2);color:var(--muted);font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;}
+  .slot-table tr.work-row{opacity:.65;background:rgba(100,116,139,.08);}
+  .slot-table tr.sleep-row{background:rgba(99,102,241,.08);}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface);}
+
+  /* Exam Tabs */
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+  .tab{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:650;cursor:pointer;}
+  .tab.active{background:var(--accent-soft);color:#fff;border-color:rgba(99,102,241,.5);}
+  .exam-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;}
+  .exam-card strong{font-size:.98rem;}
+
+  /* Stages */
+  .stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;}
+  .stage-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;}
+  .stage-num{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+
+  /* Pricing */
+  .coupon-bar{max-width:460px;margin:0 auto 24px;display:flex;gap:8px;}
+  .coupon-bar input{flex:1;padding:10px 13px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:monospace;text-transform:uppercase;}
+  .price-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;display:flex;flex-direction:column;}
+  .price-card.featured{border:1.5px solid var(--accent);background:linear-gradient(180deg,rgba(99,102,241,.16),var(--surface));box-shadow:0 18px 46px rgba(99,102,241,.18);}
+  .price-val{font-size:2.15rem;font-weight:880;margin:8px 0 2px;letter-spacing:-.02em;}
+  .price-val small{font-size:.86rem;font-weight:500;color:var(--muted);}
+  .price-card ul{list-style:none;display:grid;gap:8px;margin:14px 0 20px;font-size:.86rem;color:#cbd5e1;flex:1;}
+  .price-card li::before{content:"✓ ";color:var(--emerald);font-weight:800;}
+  .bump{max-width:860px;margin:22px auto 0;padding:14px 18px;border-radius:12px;border:1px dashed rgba(16,185,129,.45);background:rgba(16,185,129,.06);font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+
+  /* White label strip */
+  .wl-box{background:linear-gradient(135deg,rgba(245,158,11,.13),rgba(99,102,241,.1));border:1px solid rgba(245,158,11,.35);border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;}
+
+  /* FAQ */
+  .faq-list{max-width:820px;margin:0 auto;display:grid;gap:10px;}
+  details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  summary::after{content:"+";color:#a5b4fc;font-size:1.2rem;font-weight:500;}
+  details[open] summary::after{content:"−";}
+  details p{margin-top:9px;color:var(--muted);font-size:.89rem;}
+
+  /* License Box */
+  .lic-box{max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;text-align:center;}
+  .lic-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+  .lic-row input{flex:1;min-width:220px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:monospace;font-size:.95rem;}
+
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.74);display:none;place-items:center;padding:18px;z-index:90;}
+  .modal-bg.open{display:grid;}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:500px;width:100%;}
+
+  footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:.82rem;text-align:center;}
+
+  @media(max-width:820px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <div class="logo" id="logoEl">A</div>
+      <span id="brandEl">AscendExam OS</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#exams">18 Exams</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="./client-app.html" class="btn btn-sm">Open Free App</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Get Pro Access</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="pill">● 2027–28 Ready · 18 Verified Exam Workspaces · Zero Dummy Data</div>
+      <h1>Turn <span>Before 7 AM &amp; After 6:30 PM</span> Into Your Officer Selection System</h1>
+      <p class="lead" id="taglineEl">A downloadable, customizable preparation OS for Bank, Insurance, SSC &amp; Railway exams — built so working professionals and full-time beginners can go from Day 1 confusion to exam-day mastery with real notes, mock analytics, fitness, meditation, and live stage-by-stage plans.</p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-emerald">🚀 Unlock Pro Access</a>
+        <a href="./client-app.html" class="btn btn-primary">▶ Try Starter Free (No Login)</a>
+        <a href="./admin-portal.html" class="btn">⚙ Preview Admin Console</a>
+      </div>
+      <div class="trust-row">
+        <span>📋 18 Separate Exam Pages</span>
+        <span>⏰ Dynamic Work/Sleep Scheduler</span>
+        <span>📁 Offline PDF &amp; Video Vault</span>
+        <span>🔑 Instant License Key Delivery</span>
+      </div>
+      <div class="honest-bar">
+        <strong>Honest Exam Disclaimer:</strong> No app or plan can guarantee selection — outcomes depend on vacancies, competition, cut-offs, and exam-day performance. What this OS puts in your control is daily execution, accurate mock reviews, applying to every exam you qualify for, and sustainable health. Official IBPS 2027–28 &amp; SSC 2027 calendars are still awaited as of 27 Dec 2026; dates marked as estimates update once notices drop.
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE VS AFTER -->
+  <section>
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card compare-bad">
+          <h3>Without a Unified System</h3>
+          <ul class="clean-list">
+            <li>Scattered Telegram PDFs, random playlists, and forgotten video links</li>
+            <li>Generic 8–10 hour full-time timetables that collapse when you work 7 AM–6:30 PM</li>
+            <li>Mixing up old 2024 patterns with 2026 revised sectional timers &amp; marking rules</li>
+            <li>Tracking mocks in rough notebooks with no error labels or 1–7–30 revision queue</li>
+            <li>Sacrificing sleep, workouts, and calm focus until burnout hits before Mains</li>
+          </ul>
+        </div>
+        <div class="card compare-good">
+          <h3>Inside <span id="brandInline">AscendExam OS</span></h3>
+          <ul class="clean-list">
+            <li>One private offline vault (IndexedDB) for your PDFs, handwritten notes, audio &amp; videos</li>
+            <li>Auto-recalculating plan around your exact shift hours &amp; 6h 30m sleep target</li>
+            <li>18 separate sidebar workspaces with stage-wise pattern tables &amp; checkable syllabus</li>
+            <li>Mock score calculator, Concept/Calc/Silly/Time error tags &amp; 15-min mental math drill</li>
+            <li>Built-in weight/workout tracker, Box/4-7-8/NSDR meditation, Pomodoro &amp; RPG XP rewards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SCHEDULE PREVIEW -->
+  <section id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Working-Professional Blueprint</div>
+        <h2>Built Around Your Real Day — Shift Hours Stay Untouched</h2>
+        <p>Default layout keeps 7:00 AM–6:30 PM completely protected and locks an exact 6h 30m sleep window (11:00 PM–5:30 AM). Inside the app, edit any time and every block recalculates.</p>
+      </div>
+      <div class="toggle-row">
+        <button class="tab active" id="schBtnWeek" onclick="renderSchedulePreview('week')">Mon–Sat Working Day (3h 45m Study)</button>
+        <button class="tab" id="schBtnSun" onclick="renderSchedulePreview('sun')">Sunday Mock Sprint (4h Deep Test + Review)</button>
+      </div>
+      <div class="table-wrap">
+        <table class="slot-table">
+          <thead><tr><th style="width:185px;">Time Window</th><th style="width:110px;">Duration</th><th style="width:140px;">Focus</th><th>What You Do</th></tr></thead>
+          <tbody id="schBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">All-In-One Preparation Stack</div>
+        <h2>Every Tool a Serious Aspirant Actually Uses Daily</h2>
+        <p>Clean start at Stage 0, Level 1, 0 XP — zero pre-populated fake records. Every metric belongs solely to you.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>📚 18 Separate Exam Pages</h3><p class="small muted">Dedicated sidebar pages for Banking, Insurance, Regulatory, SSC &amp; Railways — each with eligibility, recent cycle, 2027–28 estimate, stage pattern tables, negative marking &amp; checkable syllabus.</p></div>
+        <div class="card"><h3>🎯 Applied Exams Tracker</h3><p class="small muted">Log official or custom exams (State PSC, SEBI, EPFO) with Main/Backup/Safety Net priority, application dates, status dropdown &amp; private registration notes.</p></div>
+        <div class="card"><h3>📁 Offline Notes &amp; Video Vault</h3><p class="small muted">Upload PDFs, handwritten photos, audio notes, and lecture videos directly into browser IndexedDB for fast private playback without cloud storage fees.</p></div>
+        <div class="card"><h3>📊 Mocks &amp; 15-Min Speed Drill</h3><p class="small muted">Auto-calculates net score after exact negative marking, tracks accuracy (aiming 85–90%), tags mistakes (Concept / Calc / Silly / Time), and drills tables, squares &amp; fractions.</p></div>
+        <div class="card"><h3>🔁 1–7–30 Spaced Revision</h3><p class="small muted">Tick any syllabus topic inside any exam page and it queues automatic Day 1, Day 7, and Day 30 review reminders directly inside your revision queue.</p></div>
+        <div class="card"><h3>💪 Body &amp; Mind Transformation</h3><p class="small muted">Custom weight bar (start → current → goal), calories/protein/water tracker, workout &amp; sleep logs, plus guided Box (4-4-4-4), 4-7-8 &amp; NSDR breathing timers with audio chimes.</p></div>
+        <div class="card"><h3>⏱ Persistent Pomodoro Bar</h3><p class="small muted">Docked across every tab (25/5, 50/10, 90/20, 15m drill) with built-in Brown Noise, Rain &amp; Focus Hum audio. Every session logs study minutes, XP &amp; Coins.</p></div>
+        <div class="card"><h3>🤖 AI Doubt Solver + Offline Mode</h3><p class="small muted">Plug in your own Gemini API key or any OpenAI-compatible endpoint for ChatGPT/Gemini-style doubt clearing, plus instant offline answers from the 18-exam catalog.</p></div>
+        <div class="card"><h3>🏆 Custom RPG Avatars &amp; Rewards</h3><p class="small muted">Six Zero → Officer ranks where you upload your own transformation portraits per stage and spend study-earned Coins on custom guilt-free rewards.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 EXAMS PREVIEW -->
+  <section id="exams">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Dec 27, 2026 Verified Baseline</div>
+        <h2>18 Major Govt Exams Mapped Stage-by-Stage</h2>
+        <p>Pattern shifts change fast (like revised IBPS Clerk CSA-XVI, SBI PO 40-30-30, SSC 15m locked sectional timers, and RRB ALP CEN 01/2026). Filter by track below.</p>
+      </div>
+      <div class="tabs" id="examTabs">
+        <button class="tab active" onclick="filterExams('All',this)">All (18)</button>
+        <button class="tab" onclick="filterExams('Banking',this)">Banking (6)</button>
+        <button class="tab" onclick="filterExams('Insurance & Regulatory',this)">Insurance &amp; Regulatory (4)</button>
+        <button class="tab" onclick="filterExams('SSC',this)">SSC (5)</button>
+        <button class="tab" onclick="filterExams('Railways',this)">Railways (3)</button>
+      </div>
+      <div class="grid g3" id="examGrid"></div>
+    </div>
+  </section>
+
+  <!-- RPG STAGES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Gamified Progression</div>
+        <h2>Six Earned Ranks: Recruit → Selected Officer</h2>
+        <p>Real effort powers your rank. Earn XP from Pomodoro blocks, syllabus checks, mocks, CA notes, workouts, and meditation.</p>
+      </div>
+      <div class="stage-grid">
+        <div class="stage-card"><div class="stage-num" style="color:#94a3b8;">Stage 0 · 0 XP</div><strong>Unawakened Recruit</strong><p class="xs muted">Clean Day 1 start</p></div>
+        <div class="stage-card"><div class="stage-num" style="color:#06b6d4;">Stage 1 · 300 XP</div><strong>Foundation Builder</strong><p class="xs muted">Tables &amp; routine locked</p></div>
+        <div class="stage-card"><div class="stage-num" style="color:#818cf8;">Stage 2 · 900 XP</div><strong>Speed Tactician</strong><p class="xs muted">Puzzles &amp; DI timed</p></div>
+        <div class="stage-card"><div class="stage-num" style="color:#f59e0b;">Stage 3 · 2,000 XP</div><strong>Mains Strategist</strong><p class="xs muted">85%+ accuracy zone</p></div>
+        <div class="stage-card"><div class="stage-num" style="color:#fb7185;">Stage 4 · 4,000 XP</div><strong>Finalist Contender</strong><p class="xs muted">Interview &amp; stamina peak</p></div>
+        <div class="stage-card"><div class="stage-num" style="color:#34d399;">Stage 5 · 7,500 XP</div><strong>Selected Officer</strong><p class="xs muted">Exam-ready mastery</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Simple Launch Pricing</div>
+        <h2>Choose Your Edition &amp; Start Today</h2>
+        <p>Prices, checkout URLs &amp; active coupons sync live from <strong>admin-portal.html → Brand &amp; Pricing Editor</strong>.</p>
+      </div>
+      <div class="coupon-bar">
+        <input id="couponInp" placeholder="Promo code (optional)" />
+        <button class="btn btn-sm" onclick="applyCoupon()">Apply Code</button>
+      </div>
+      <div id="couponStatus" style="text-align:center;font-size:.82rem;margin:-14px 0 20px;color:#6ee7b7;"></div>
+
+      <div class="grid g4" id="pricingGrid"></div>
+
+      <div class="bump">
+        <div><strong>Optional Checkout Order Bump Idea:</strong> Bundle a 1,000-set RRB Clerk &amp; PO Reasoning Puzzle Bank (linear, square, floor, box &amp; scheduling drills) as a discounted add-on right inside your Razorpay Payment Page!</div>
+        <span class="chip chip-green">High Margin Add-On</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTE WHITE-LABEL -->
+  <section>
+    <div class="wrap">
+      <div class="wl-box">
+        <div style="flex:1;min-width:260px;">
+          <span class="chip chip-amber" style="margin-bottom:8px;">For Educators, Mentors &amp; Telegram Communities</span>
+          <h2 style="font-size:1.55rem;margin-bottom:6px;">Launch Under Your Own Coaching Brand</h2>
+          <p class="small muted">The separate <strong>Admin Console (admin-portal.html)</strong> lets you swap the brand name, logo, colors, pricing tiers, daily Current Affairs broadcasts, and 2027–28 exam JSON updates in minutes — and issue <code>ASCEND-XXXX-XXXX-XXXX</code> license keys with one-click WhatsApp welcome copy.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="./admin-portal.html" class="btn btn-amber">Explore Admin Portal →</a>
+          <a href="#pricing" class="btn">View White-Label Tier</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Questions Answered</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>How do I receive my License Key after paying via Razorpay?</summary><p>Once Razorpay captures your payment, the webhook automatically generates a unique <code>ASCEND-XXXX-XXXX-XXXX</code> key, stores it in Firestore, and emails it directly to your checkout email. Paste it in the verification box below to activate Pro.</p></details>
+        <details><summary>Do I need to install anything? Does it work on mobile &amp; Windows?</summary><p>No heavy installer needed. You can open the downloadable HTML files offline on Windows/Mac immediately, or install the hosted HTTPS site directly as a Progressive Web App (PWA) on Android, iOS, and desktop Chrome/Edge.</p></details>
+        <details><summary>Can I change the 7:00 AM – 6:30 PM working hours &amp; 6h 30m sleep?</summary><p>Yes. Inside Schedule Architect, edit Work Start, Work End, Wake Time, Sleep Hours, Workout, Meditation, or Dinner durations — every morning and evening study slot recalculates immediately, plus Sunday switches to a mock-sprint layout.</p></details>
+        <details><summary>Are my uploaded PDFs, videos, and mock scores private?</summary><p>Yes. Personal mock records stay in your browser localStorage (with JSON export/import backup), and uploaded PDFs/images/videos/custom avatars live privately in your browser's IndexedDB on your device.</p></details>
+        <details><summary>How do updates work when IBPS/SSC/RRB publish 2027–28 calendars?</summary><p>As official 2027–28 notifications release, updates are published once through the Admin Exam Catalog CMS as a <code>sync-bundle.json</code> (or live via Firestore cloud mode). Importing the bundle refreshes exam dates &amp; patterns without overwriting your personal progress.</p></details>
+        <details><summary>Does this guarantee I will clear an exam?</summary><p>No platform can guarantee selection — outcomes depend on vacancies, competition, cut-offs, and exam-day performance. This system eliminates planning friction so your limited daily hours go cleanly into high-accuracy practice, mock analysis, and revision.</p></details>
+        <details><summary>Do I get a separate Admin panel on the White-Label plan?</summary><p>Yes. <code>admin-portal.html</code> is completely separate from <code>client-app.html</code>. When deployed publicly, protect your Admin URL with Cloudflare Access, Netlify Identity, or Firebase Admin Auth so students only access the Client App.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENSE VERIFICATION -->
+  <section id="activate">
+    <div class="wrap">
+      <div class="lic-box">
+        <h3>Already Purchased? Activate Your License Key</h3>
+        <p class="small muted" style="margin-top:4px;">Verifies online against <code>/api/verify-license</code> when hosted with Razorpay/Firebase, with automatic fallback to local Admin registry offline.</p>
+        <div class="lic-row">
+          <input id="licInp" placeholder="ASCEND-XXXX-XXXX-XXXX" />
+          <button class="btn btn-emerald" onclick="verifyLicense()">Verify &amp; Launch →</button>
+        </div>
+        <div id="licOut" class="small" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footBrand">AscendExam OS</span> · Exam data baseline verified as of 27 Dec 2026 (confirm 2027–28 dates against official PDFs). · Built for independent aspirants &amp; coaching brands.
+  </div>
+</footer>
+
+<!-- Checkout Fallback Modal (used when tier payUrl isn't configured yet) -->
+<div class="modal-bg" id="buyModal" onclick="if(event.target===this)closeBuy()">
+  <div class="modal">
+    <h3 id="bmTitle" style="margin-bottom:6px;">Complete Checkout</h3>
+    <p class="small muted" id="bmDesc" style="margin-bottom:14px;">Enter your details below so your license key can be emailed after payment.</p>
+    <div style="display:grid;gap:10px;margin-bottom:12px;">
+      <div><label style="display:block;font-size:.75rem;color:var(--muted);margin-bottom:4px;">Full Name</label><input id="ckName" placeholder="Your name" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);" /></div>
+      <div><label style="display:block;font-size:.75rem;color:var(--muted);margin-bottom:4px;">Email (License Key Delivery)</label><input id="ckEmail" type="email" placeholder="you@example.com" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);" /></div>
+      <div><label style="display:block;font-size:.75rem;color:var(--muted);margin-bottom:4px;">Phone (Optional, for UPI prefill)</label><input id="ckPhone" type="tel" placeholder="+91..." style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);" /></div>
+      <div><label style="display:block;font-size:.75rem;color:var(--muted);margin-bottom:4px;">Coupon Code (Verified Server-Side)</label><input id="ckCoupon" placeholder="Optional" style="width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:monospace;text-transform:uppercase;" /></div>
+    </div>
+    <div id="ckStatus" class="xs" style="margin-bottom:12px;color:#fcd34d;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="btn btn-sm" onclick="closeBuy()">Cancel</button>
+      <button class="btn btn-emerald btn-sm" id="ckPayBtn" onclick="startRazorpayCheckout()">Pay with Razorpay →</button>
+    </div>
+    <p class="xs muted" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+      Prefer hosted Razorpay Payment Pages? Paste a tier URL (<code>https://rzp.io/...</code>) inside <code>admin-portal.html → Brand &amp; Pricing Editor</code> to bypass this modal.
+    </p>
+  </div>
+</div>
+
+<script>
+const DEFAULT_BRAND = {
+  name: "AscendExam OS",
+  logoText: "A",
+  accent: "#6366f1",
+  currency: "₹",
+  tagline: "A downloadable, customizable preparation OS for Bank, Insurance, SSC & Railway exams — built so working professionals and full-time beginners can go from Day 1 confusion to exam-day mastery with real notes, mock analytics, fitness, meditation, and live stage-by-stage plans.",
+  tiers: [
+    {name:"Starter Free", price:"0", period:"/forever", featured:false, payUrl:"", features:["18 Exam pattern & syllabus pages","Customizable schedule builder","Local Pomodoro & Notes vault","Community updates"]},
+    {name:"Pro Aspirant", price:"499", period:"/year", featured:true, payUrl:"", features:["Everything in Starter","Unlimited PDF/Video vault","Daily CA Admin broadcast sync","Full Mock analytics + Health tracker","1–7–30 spaced repetition"]},
+    {name:"Officer Lifetime", price:"1499", period:"one-time", featured:false, payUrl:"", features:["Lifetime 2027–29 exam updates","Custom RPG avatar slots","Priority AI prompt templates","Cross-device JSON/Cloud sync"]},
+    {name:"Institute White-Label", price:"9999", period:"/year", featured:false, payUrl:"", features:["Your brand name, logo & pricing","Separate Admin CMS + 250 keys","Custom exam catalog builder","Direct student onboarding kit"]}
+  ]
+};
+
+const EXAM_HIGHLIGHTS = [
+  ["SBI Clerk","Banking","No Interview","100Q Prelims · 190Q/200M Mains · −1/4"],
+  ["SBI PO","Banking","Rev. 40-30-30","170Q/200M Mains + 30M Desc (3 tasks) · −1/4"],
+  ["IBPS PO","Banking","Rev. 2026","R 40M Prelims · 170Q/200M Mains + 25M Desc"],
+  ["IBPS Clerk (CSA-XVI)","Banking","No Interview","Revised 160Q/200M/125m Mains · −1/4"],
+  ["IBPS RRB PO","Banking","Eng / Hindi","80Q/45m Prelims · 200Q/120m Mains · −1/4"],
+  ["IBPS RRB Clerk","Banking","Speed Test","80Q/45m Prelims · Mains 30 Jan 2027 (tent.)"],
+  ["LIC AAO","Insurance & Regulatory","Zero Neg!","Eng qual. Prelims · 300M Mains · No negative"],
+  ["NIACL AO","Insurance & Regulatory","Generalist","100Q Prelims · 200M Mains + 30M Desc Qual."],
+  ["NABARD Grade A","Insurance & Regulatory","Apex 2026","GA+ESI+ARD Merit · Typed Descriptive Phase II"],
+  ["RBI Grade B","Insurance & Regulatory","Prestige","GA 80M/25m Phase I · ESI + FM + Eng Phase II"],
+  ["SSC CGL","SSC","15m Lock","T1 100Q/200M · T2 390M Merit + DEST · −0.50/−1"],
+  ["SSC CHSL","SSC","Class 12","T1 100Q/200M · T2 360M Merit + Typing"],
+  ["SSC MTS & Havaldar","SSC","Class 10","S1 zero neg qual. · S2 GA+Eng 150M merit"],
+  ["SSC CPO","SSC","Uniform SI","Paper 1 100Q/100M (15m lock) + PET/PST"],
+  ["SSC GD Constable","SSC","Jan–Mar 2027","80Q/160M/60m · NCC bonus up to 5% · PET"],
+  ["RRB NTPC","Railways","No English","CBT 1 100Q/90m · CBT 2 120Q/90m · −1/3"],
+  ["RRB Group D","Railways","Science+PET","NCERT Sci 25Q · 100Q/90m · 35kg carry PET"],
+  ["RRB ALP (CEN 01/2026)","Railways","GA Removed","75Q/60m CBT 1 · 50:50 CBT 2 Part A & CBAT"]
+];
+
+const SCHED_WEEK = [
+  ["11:00 PM – 5:30 AM","6h 30m","Sleep","Full circadian recovery for memory & muscle repair","sleep-row"],
+  ["5:30 AM – 5:45 AM","15m","Health","Hydrate (500 ml), 5m box breathing & mobility stretch",""],
+  ["5:45 AM – 6:30 AM","45m","Study Block 1","Daily Current Affairs + Static/Banking GK (or 15m calc drill)",""],
+  ["6:30 AM – 6:50 AM","20m","Workout","Progressive overload calisthenics / strength circuit",""],
+  ["6:50 AM – 7:00 AM","10m","Health","Cool-down, protein breakfast/shake & leave on time",""],
+  ["7:00 AM – 6:30 PM","11h 30m","Work (Protected)","Untouched work & commute window — zero forced study blocks","work-row"],
+  ["6:30 PM – 7:00 PM","30m","Health","Decompress, shower & post-work high-protein snack",""],
+  ["7:00 PM – 8:30 PM","1h 30m","Study Block 2","Mon/Wed/Fri: Quant + DI · Tue/Thu/Sat: Reasoning & Puzzles",""],
+  ["8:30 PM – 9:00 PM","30m","Health","Calorie-dense dinner + 10m screen-free walk",""],
+  ["9:00 PM – 9:45 PM","45m","Study Block 3","Mon/Wed/Fri: English editorial + vocab · Tue/Thu/Sat: Computer/Insurance/Sci",""],
+  ["9:45 PM – 10:30 PM","45m","Study Block 4","Timed sectional test, error log tagging & 1–7–30 spaced revision",""],
+  ["10:30 PM – 10:45 PM","15m","Meditation","Guided 4-7-8 breathwork / NSDR relaxation timer",""],
+  ["10:45 PM – 11:00 PM","15m","Wind-Down","3 tomorrow priorities, pack bag, digital sunset",""]
+];
+const SCHED_SUN = [
+  ["11:00 PM – 5:30 AM","6h 30m","Sleep","Consistent sleep timing protects weekday energy","sleep-row"],
+  ["5:30 AM – 5:50 AM","20m","Health","Hydrate, mobility & calm protein breakfast",""],
+  ["5:50 AM – 7:20 AM","1h 30m","Full Mock","Exam-hall timing, zero interruptions, sectional timers ON",""],
+  ["7:20 AM – 8:50 AM","1h 30m","Deep Review","Label every mistake: Concept / Calc / Silly / Time",""],
+  ["8:50 AM – 9:50 AM","1h 00m","CA + Revision","Weekly Current Affairs roundup + overdue 1–7–30 queue",""],
+  ["9:50 AM – 10:35 AM","45m","Training","Full strength workout / PET endurance run + protein meal",""],
+  ["10:30 PM – 11:00 PM","30m","Reset","Guided NSDR meditation + digital sunset before week begins",""]
+];
+
+let brand = DEFAULT_BRAND;
+let activeDiscount = 0;
+let activeCoupon = "";
+function esc(s){ return String(s||"").replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+try { const s = JSON.parse(localStorage.getItem("ascend_brand_v1")); if (s && s.name) brand = {...DEFAULT_BRAND, ...s}; } catch(e){}
+document.getElementById("brandEl").textContent = brand.name;
+document.getElementById("brandInline").textContent = brand.name;
+document.getElementById("footBrand").textContent = brand.name;
+document.getElementById("logoEl").textContent = (brand.logoText || brand.name[0] || "A").slice(0,2);
+if (brand.tagline) document.getElementById("taglineEl").textContent = brand.tagline;
+if (brand.accent) document.documentElement.style.setProperty("--accent", brand.accent);
+
+function renderSchedulePreview(mode){
+  document.getElementById("schBtnWeek").classList.toggle("active", mode==="week");
+  document.getElementById("schBtnSun").classList.toggle("active", mode==="sun");
+  const rows = mode==="week" ? SCHED_WEEK : SCHED_SUN;
+  document.getElementById("schBody").innerHTML = rows.map(r=>`
+    <tr class="${r[4]}"><td class="tabular"><strong>${esc(r[0])}</strong></td><td class="tabular">${esc(r[1])}</td><td><span class="chip ${r[2].includes('Study')||r[2].includes('Mock')?'chip-green':r[2]==='Sleep'?'chip-indigo':''}">${esc(r[2])}</span></td><td class="muted">${esc(r[3])}</td></tr>`).join("");
+}
+
+function filterExams(cat, btn){
+  if (btn){ document.querySelectorAll("#examTabs .tab").forEach(t=>t.classList.remove("active")); btn.classList.add("active"); }
+  const list = cat==="All" ? EXAM_HIGHLIGHTS : EXAM_HIGHLIGHTS.filter(e=>e[1]===cat);
+  document.getElementById("examGrid").innerHTML = list.map(e=>`
+    <div class="exam-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span class="chip chip-indigo">${esc(e[1])}</span>
+        <span class="chip chip-amber">${esc(e[2])}</span>
+      </div>
+      <strong>${esc(e[0])}</strong>
+      <span class="xs muted">${esc(e[3])}</span>
+    </div>`).join("");
+}
+
+function renderPricing(){
+  const curr = brand.currency || "₹";
+  document.getElementById("pricingGrid").innerHTML = (brand.tiers || DEFAULT_BRAND.tiers).map((t,idx)=>{
+    const base = parseFloat(t.price) || 0;
+    const disc = (base > 0 && activeDiscount > 0) ? Math.round(base * (1 - activeDiscount/100)) : base;
+    const priceHtml = (base > 0 && activeDiscount > 0)
+      ? `<span style="text-decoration:line-through;font-size:1rem;color:#64748b;margin-right:6px;">${curr}${base}</span>${curr}${disc}`
+      : `${curr}${t.price}`;
+    return `<div class="price-card ${t.featured?'featured':''}">
+      <div style="font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${t.featured?'#a5b4fc':'#94a3b8'};">${esc(t.name)}</div>
+      <div class="price-val tabular">${priceHtml} <small>${esc(t.period||'')}</small></div>
+      <ul>${(t.features||[]).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+      <button class="btn ${t.featured?'btn-primary':''}" style="width:100%;" onclick="handleBuyByIdx(${idx},${disc})" >
+        ${base===0 ? "Launch Free →" : (t.payUrl ? `Buy ${esc(t.name)} →` : `Select ${esc(t.name)}`)}
+      </button>
+    </div>`;
+  }).join("");
+}
+
+function applyCoupon(){
+  const code = document.getElementById("couponInp").value.trim().toUpperCase();
+  const st = document.getElementById("couponStatus");
+  let coupons = [];
+  try { coupons = JSON.parse(localStorage.getItem("ascend_coupons_v1") || "[]"); } catch(e){}
+  const found = coupons.find(c => (c.code||"").toUpperCase() === code);
+  if (found){
+    activeDiscount = Math.min(90, Math.max(0, Number(found.pct)||0));
+    activeCoupon = code;
+    st.style.color = "#6ee7b7";
+    st.textContent = `✓ Coupon ${code} applied (${activeDiscount}% preview discount). Apply the matching coupon on Razorpay checkout.`;
+  } else {
+    activeDiscount = 0; activeCoupon = "";
+    st.style.color = "#fbbf24";
+    st.textContent = code ? `No local coupon "${code}" found. Create coupons in Admin Portal → Coupons & Revenue Growth.` : "";
+  }
+  renderPricing();
+}
+
+function handleBuyByIdx(idx, effectivePrice){
+  const list = brand.tiers || DEFAULT_BRAND.tiers;
+  const t = list[idx];
+  if (!t) return;
+  handleBuy({name:t.name, price:String(effectivePrice), payUrl:t.payUrl||""});
+}
+let _selectedPlanId = "pro";
+function mapTierToPlanId(name){
+  const n = String(name||"").toLowerCase();
+  if (n.includes("white")) return "whitelabel";
+  if (n.includes("life")) return "lifetime";
+  return "pro";
+}
+function loadRazorpaySdk(){
+  return new Promise((res, rej) => {
+    if (window.Razorpay) return res(true);
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = () => res(true);
+    s.onerror = () => rej(new Error("Could not load Razorpay checkout.js"));
+    document.head.appendChild(s);
+  });
+}
+function handleBuy(tier){
+  if (parseFloat(tier.price) === 0){ location.href = "./client-app.html"; return; }
+  if (tier.payUrl){
+    const sep = tier.payUrl.includes("?") ? "&" : "?";
+    const url = activeCoupon ? `${tier.payUrl}${sep}notes[coupon]=${encodeURIComponent(activeCoupon)}` : tier.payUrl;
+    window.open(url, "_blank", "noopener");
+    return;
+  }
+  _selectedPlanId = mapTierToPlanId(tier.name);
+  document.getElementById("bmTitle").textContent = `${tier.name} — ${brand.currency||"₹"}${tier.price}`;
+  document.getElementById("bmDesc").textContent = "Server-verified Razorpay Standard Checkout (order amount & coupon verified on backend).";
+  document.getElementById("ckCoupon").value = activeCoupon || "";
+  document.getElementById("ckStatus").textContent = "";
+  document.getElementById("ckPayBtn").disabled = false;
+  document.getElementById("ckPayBtn").textContent = "Pay with Razorpay →";
+  document.getElementById("buyModal").classList.add("open");
+}
+async function startRazorpayCheckout(){
+  const btn = document.getElementById("ckPayBtn");
+  const st = document.getElementById("ckStatus");
+  const buyer = document.getElementById("ckName").value.trim();
+  const email = document.getElementById("ckEmail").value.trim();
+  const phone = document.getElementById("ckPhone").value.trim();
+  const coupon = document.getElementById("ckCoupon").value.trim().toUpperCase();
+  if (!email || !email.includes("@")){
+    st.style.color = "#fbbf24"; st.textContent = "Please enter a valid email address for key delivery."; return;
+  }
+  if (!location.protocol.startsWith("http")){
+    st.style.color = "#fbbf24"; st.textContent = "Embedded checkout requires HTTP(S) hosting (Vercel). Locally, test with 'vercel dev' or attach a Payment Page URL in admin-portal.html."; return;
+  }
+  btn.disabled = true; btn.textContent = "Creating order…";
+  st.style.color = "#94a3b8"; st.textContent = "Contacting /api/create-order…";
+  try {
+    const r = await fetch("/api/create-order", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ planId: _selectedPlanId, buyer, email, phone, coupon })
+    });
+    const order = await r.json();
+    if (!r.ok || !order.orderId) throw new Error(order.error || "Order creation failed.");
+    await loadRazorpaySdk();
+    st.style.color = "#6ee7b7";
+    st.textContent = order.coupon ? `Coupon ${order.coupon} verified (${order.discountPct}% off). Opening Razorpay…` : "Opening Razorpay…";
+    const rzp = new window.Razorpay({
+      key: order.keyId,
+      amount: order.amount,
+      currency: order.currency,
+      name: brand.name || "AscendExam OS",
+      description: order.tier,
+      order_id: order.orderId,
+      prefill: { name: buyer, email, contact: phone },
+      theme: { color: brand.accent || "#6366f1" },
+      handler: function(resp){
+        closeBuy();
+        const licOut = document.getElementById("licOut");
+        licOut.style.color = "#34d399";
+        licOut.innerHTML = `✓ Payment received (<code>${esc(resp.razorpay_payment_id)}</code>)! Your license key is being minted by the webhook and emailed to <strong>${esc(email)}</strong> (usually under 1 minute). Paste it above to activate.`;
+        document.getElementById("activate").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    rzp.on("payment.failed", function(resp){
+      st.style.color = "#fb7185";
+      st.textContent = "Payment failed: " + (resp.error?.description || "Try again.");
+    });
+    rzp.open();
+  } catch (err) {
+    st.style.color = "#fb7185"; st.textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Pay with Razorpay →";
+  }
+}
+function closeBuy(){ document.getElementById("buyModal").classList.remove("open"); }
+
+async function verifyLicense(){
+  const key = document.getElementById("licInp").value.trim().toUpperCase();
+  const out = document.getElementById("licOut");
+  if (!key){ out.style.color="#fbbf24"; out.textContent="Enter a license key first."; return; }
+  out.style.color="#94a3b8"; out.textContent="Checking license…";
+
+  // 1) Try cloud endpoint if served over HTTP(S)
+  if (location.protocol.startsWith("http")){
+    try {
+      const r = await fetch(`/api/verify-license?key=${encodeURIComponent(key)}`);
+      if (r.ok){
+        const j = await r.json();
+        if (j.valid){
+          localStorage.setItem("ascend_active_license_v1", JSON.stringify(j.license));
+          out.style.color="#34d399";
+          out.innerHTML = `✓ Active! Tier: <strong>${esc(j.license.tier)}</strong> · Valid till: ${esc(j.license.expires||"Lifetime")} — <a href="./client-app.html" style="color:#6ee7b7;text-decoration:underline;">Open Client App →</a>`;
+          return;
+        }
+        if (j.reason){ out.style.color="#fb7185"; out.textContent = `✗ ${j.reason}`; return; }
+      }
+    } catch(e){ /* Fallback cleanly to local registry when static/offline */ }
+  }
+
+  // 2) Fallback: local admin registry (same origin offline testing)
+  let lics = [];
+  try { lics = JSON.parse(localStorage.getItem("ascend_licenses_v1") || "[]"); } catch(e){}
+  const found = lics.find(l => l.key === key && l.status === "active");
+  if (found){
+    localStorage.setItem("ascend_active_license_v1", JSON.stringify(found));
+    out.style.color="#34d399";
+    out.innerHTML = `✓ Verified locally! Tier: <strong>${esc(found.tier)}</strong> · Buyer: ${esc(found.buyer||"Licensed")} — <a href="./client-app.html" style="color:#6ee7b7;text-decoration:underline;">Open Client App →</a>`;
+  } else {
+    out.style.color="#fbbf24";
+    out.textContent = `No active key "${key}" found. Check your confirmation email or generate a test key in Admin Portal → Users & License Keys.`;
+  }
+}
+
+function applyBrandUI(){
+  document.getElementById("brandEl").textContent = brand.name;
+  document.getElementById("brandInline").textContent = brand.name;
+  document.getElementById("footBrand").textContent = brand.name;
+  document.getElementById("logoEl").textContent = (brand.logoText || brand.name[0] || "A").slice(0,2);
+  if (brand.tagline) document.getElementById("taglineEl").textContent = brand.tagline;
+  if (brand.accent) document.documentElement.style.setProperty("--accent", brand.accent);
+}
+window.addEventListener("storage", e => {
+  if (e.key === "ascend_brand_v1"){
+    try{ brand = {...DEFAULT_BRAND, ...JSON.parse(e.newValue||"{}")}; applyBrandUI(); renderPricing(); }catch(err){}
+  }
+});
+
+renderSchedulePreview("week");
+filterExams("All");
+renderPricing();
+</script>
+</body>
+</html>

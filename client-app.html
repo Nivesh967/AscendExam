@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AscendExam OS — Client App</title>
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#0b0f19" />
+<style>
+  :root{
+    --bg:#090d16;--bg2:#0e1422;--surface:#111827;--surface2:#172033;--surface3:#1e293b;
+    --border:rgba(255,255,255,.085);--text:#f1f5f9;--muted:#94a3b8;--dim:#64748b;
+    --accent:#6366f1;--accent-soft:rgba(99,102,241,.16);
+    --emerald:#10b981;--emerald-soft:rgba(16,185,129,.14);
+    --amber:#f59e0b;--amber-soft:rgba(245,158,11,.14);
+    --rose:#f43f5e;--rose-soft:rgba(244,63,94,.14);
+    --cyan:#06b6d4;--cyan-soft:rgba(6,182,212,.14);
+    --sidebar-w:272px;--radius:14px;
+  }
+  body.light{
+    --bg:#f4f6fb;--bg2:#ffffff;--surface:#ffffff;--surface2:#f8fafc;--surface3:#eef2f7;
+    --border:rgba(15,23,42,.1);--text:#0f172a;--muted:#475569;--dim:#64748b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;}
+  body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden;font-size:14px;line-height:1.5;}
+  .tabular{font-variant-numeric:tabular-nums;}
+  a{color:#818cf8;text-decoration:none;} a:hover{text-decoration:underline;}
+  ::-webkit-scrollbar{width:7px;height:7px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:99px;}
+
+  /* Sidebar */
+  .sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40;transition:transform .22s ease;}
+  .sb-header{padding:16px 16px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;justify-content:space-between;}
+  .sb-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem;letter-spacing:-.02em;min-width:0;}
+  .sb-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--emerald));display:grid;place-items:center;color:#fff;font-weight:900;flex-shrink:0;}
+  .sb-scroll{flex:1;overflow-y:auto;padding:10px 10px 90px;}
+  .sb-group{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:12px 10px 5px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;}
+  .sb-group:hover{color:var(--muted);}
+  .sb-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;color:var(--muted);cursor:pointer;font-size:.84rem;font-weight:500;transition:.14s ease;margin-bottom:2px;border:1px solid transparent;}
+  .sb-item:hover{background:var(--surface2);color:var(--text);}
+  .sb-item.active{background:var(--accent-soft);color:var(--text);border-color:rgba(99,102,241,.35);font-weight:600;}
+  .sb-item .dot{width:7px;height:7px;border-radius:50%;background:var(--dim);flex-shrink:0;}
+  .sb-item.applied .dot{background:var(--emerald);box-shadow:0 0 8px var(--emerald);}
+  .sb-item.main-target .dot{background:var(--amber);box-shadow:0 0 8px var(--amber);}
+  .sb-item .badge-mini{margin-left:auto;font-size:.65rem;padding:1px 6px;border-radius:99px;background:var(--surface3);color:var(--muted);}
+  .sb-footer{padding:10px 14px 72px;border-top:1px solid var(--border);font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;}
+
+  /* Main Area */
+  .main{flex:1;margin-left:var(--sidebar-w);display:flex;flex-direction:column;min-width:0;padding-bottom:84px;}
+  .topbar{height:60px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:30;gap:12px;}
+  .tb-left{display:flex;align-items:center;gap:12px;min-width:0;}
+  .menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;}
+  .page-title{font-weight:750;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tb-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .stat-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:.76rem;font-weight:650;white-space:nowrap;}
+  .content{padding:22px;max-width:1320px;width:100%;margin:0 auto;}
+
+  /* Cards & Layout */
+  .grid{display:grid;gap:16px;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+  .card h3{font-size:.98rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .muted{color:var(--muted);} .small{font-size:.8rem;} .xs{font-size:.72rem;}
+  .kpi{font-size:1.65rem;font-weight:800;letter-spacing:-.02em;}
+  .progress{height:8px;background:var(--surface3);border-radius:999px;overflow:hidden;margin-top:6px;}
+  .progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--emerald));border-radius:999px;transition:.3s ease;}
+
+  /* Controls */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:.83rem;font-weight:600;cursor:pointer;transition:.14s ease;}
+  .btn:hover{border-color:rgba(148,163,184,.4);}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn-emerald{background:var(--emerald);border-color:var(--emerald);color:#fff;}
+  .btn-rose{background:var(--rose-soft);border-color:rgba(244,63,94,.3);color:#fb7185;}
+  .btn-amber{background:var(--amber-soft);border-color:rgba(245,158,11,.3);color:#fcd34d;}
+  .btn-sm{padding:5px 10px;font-size:.76rem;border-radius:7px;}
+  input,select,textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:8px 11px;font-size:.84rem;width:100%;outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+  label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:4px;font-weight:600;}
+  .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;}
+
+  /* Badges / Tags */
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.71rem;font-weight:700;background:var(--surface3);color:var(--muted);border:1px solid var(--border);}
+  .chip-green{background:var(--emerald-soft);color:#6ee7b7;border-color:rgba(16,185,129,.3);}
+  .chip-amber{background:var(--amber-soft);color:#fcd34d;border-color:rgba(245,158,11,.3);}
+  .chip-indigo{background:var(--accent-soft);color:#a5b4fc;border-color:rgba(99,102,241,.35);}
+  .chip-rose{background:var(--rose-soft);color:#fda4af;border-color:rgba(244,63,94,.3);}
+  .chip-cyan{background:var(--cyan-soft);color:#67e8f9;border-color:rgba(6,182,212,.3);}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:11px;margin-top:8px;}
+  table{width:100%;border-collapse:collapse;font-size:.83rem;}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;}
+  th{background:var(--surface2);color:var(--muted);font-size:.73rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:rgba(99,102,241,.04);}
+
+  /* Tabs */
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px;}
+  .tab{padding:6px 12px;border-radius:8px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;background:transparent;border:1px solid transparent;}
+  .tab.active{background:var(--accent-soft);color:var(--text);border-color:rgba(99,102,241,.35);}
+
+  /* Schedule Timeline */
+  .slot{display:flex;gap:14px;padding:11px 14px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);align-items:center;margin-bottom:8px;}
+  .slot.work{border-left:4px solid var(--dim);opacity:.72;}
+  .slot.sleep{border-left:4px solid #818cf8;background:rgba(99,102,241,.08);}
+  .slot.study{border-left:4px solid var(--emerald);}
+  .slot.health{border-left:4px solid var(--cyan);}
+  .slot.mind{border-left:4px solid var(--amber);}
+  .slot-time{min-width:136px;font-weight:700;font-size:.82rem;color:var(--text);}
+  .slot-body{flex:1;min-width:0;}
+  .slot.done{opacity:.55;} .slot.done .slot-title{text-decoration:line-through;}
+
+  /* Avatar Stage */
+  .hero-banner{background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(16,185,129,.12));border:1px solid rgba(99,102,241,.28);border-radius:16px;padding:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+  .avatar-box{width:104px;height:104px;border-radius:18px;border:2px solid rgba(99,102,241,.5);overflow:hidden;background:var(--bg);display:grid;place-items:center;flex-shrink:0;position:relative;}
+  .avatar-box img{width:100%;height:100%;object-fit:cover;}
+
+  /* Check items */
+  .check-item{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);margin-bottom:7px;cursor:pointer;}
+  .check-item input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--emerald);flex-shrink:0;}
+  .check-item.checked span.txt{text-decoration:line-through;color:var(--dim);}
+
+  /* Chat */
+  .chat-box{display:flex;flex-direction:column;height:520px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+  .chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;}
+  .msg{max-width:82%;padding:10px 14px;border-radius:13px;font-size:.86rem;line-height:1.5;white-space:pre-wrap;}
+  .msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px;}
+  .msg.ai{align-self:flex-start;background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px;}
+  .chat-bar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--bg2);}
+
+  /* Empty states */
+  .empty{text-align:center;padding:30px 16px;color:var(--muted);border:1px dashed var(--border);border-radius:12px;font-size:.86rem;}
+  .empty strong{display:block;color:var(--text);margin-bottom:4px;}
+
+  /* Bottom Persistent Pomodoro Bar */
+  .pomo-bar{position:fixed;left:var(--sidebar-w);right:0;bottom:0;height:60px;background:rgba(14,20,34,.94);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:35;gap:10px;}
+  body.light .pomo-bar{background:rgba(255,255,255,.94);}
+  .pomo-time{font-size:1.25rem;font-weight:850;letter-spacing:.03em;}
+  .toast{position:fixed;right:20px;bottom:76px;background:var(--surface2);border:1px solid var(--emerald);color:var(--text);padding:10px 15px;border-radius:10px;font-size:.82rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:99;display:none;}
+
+  /* Meditation Ring */
+  .breath-circle{width:170px;height:170px;border-radius:50%;margin:16px auto;display:grid;place-items:center;border:3px solid var(--cyan);background:radial-gradient(circle,rgba(6,182,212,.22),transparent 70%);transition:transform 4s ease-in-out,border-color .4s;text-align:center;font-weight:800;}
+  .breath-circle.expand{transform:scale(1.22);border-color:var(--emerald);}
+  .breath-circle.hold{transform:scale(1.22);border-color:var(--amber);}
+  .breath-circle.shrink{transform:scale(0.92);border-color:#818cf8;}
+
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;display:none;place-items:center;padding:18px;}
+  .modal-bg.open{display:grid;}
+  .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:860px;width:100%;max-height:90vh;overflow:auto;}
+
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%);}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;}
+    .pomo-bar{left:0;}
+    .menu-btn{display:inline-flex;}
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-brand">
+      <div class="sb-logo" id="sbLogo">A</div>
+      <div style="min-width:0;">
+        <div id="sbBrand" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AscendExam OS</div>
+        <div class="xs muted" id="sbTier">Client Edition</div>
+      </div>
+    </div>
+    <button class="btn btn-sm" onclick="toggleTheme()" title="Toggle Theme">◐</button>
+  </div>
+  <div class="sb-scroll" id="sbNav"></div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="page-title" id="pageTitle">Command Dashboard</div>
+    </div>
+    <div class="tb-stats">
+      <span class="stat-pill tabular" id="topRank">Lvl 1 · Recruit</span>
+      <span class="stat-pill tabular" style="color:#6ee7b7;" id="topXP">0 XP</span>
+      <span class="stat-pill tabular" style="color:#fcd34d;" id="topCoins">0 Coins</span>
+      <span class="stat-pill tabular" style="color:#67e8f9;" id="topStreak">0d Streak</span>
+      <a href="./index.html" class="btn btn-sm">Hub</a>
+    </div>
+  </header>
+
+  <main class="content" id="view"></main>
+</div>
+
+<!-- Persistent Pomodoro Bar -->
+<div class="pomo-bar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="chip chip-indigo" id="pomoLabel">Focus 25m</span>
+    <span class="pomo-time tabular" id="pomoClock">25:00</span>
+    <button class="btn btn-primary btn-sm" id="pomoStartBtn" onclick="pomoToggle()">Start</button>
+    <button class="btn btn-sm" onclick="pomoReset()">Reset</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <select id="pomoPreset" onchange="pomoSetPreset(this.value)" style="width:auto;padding:5px 8px;font-size:.76rem;">
+      <option value="25,5">25 / 5</option>
+      <option value="50,10">50 / 10</option>
+      <option value="90,20">90 / 20</option>
+      <option value="15,3">15m Drill</option>
+    </select>
+    <select id="soundMode" onchange="toggleAmbient(this.value)" style="width:auto;padding:5px 8px;font-size:.76rem;">
+      <option value="off">🔇 Quiet</option>
+      <option value="brown">🟤 Brown Noise</option>
+      <option value="rain">🌧 Rain Focus</option>
+      <option value="tone">🎧 40Hz Hum</option>
+    </select>
+    <span class="xs muted tabular" id="pomoLogged">0m today</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="mediaModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 id="modalTitle">Preview</h3>
+      <button class="btn btn-sm" onclick="closeModal()">✕ Close</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ===================== EMBEDDED VERIFIED EXAM CATALOG =====================
+const DEFAULT_EXAMS = [{"id": "sbi-clerk", "name": "SBI Clerk (Junior Associate)", "short": "SBI Clerk", "category": "Banking", "badge": "No Interview", "body": "State Bank of India (SBI)", "website": "https://sbi.co.in/web/careers", "eligibility": "Graduation in any discipline; Age typically 20–28 yrs (relaxations per category)", "lastCycle": "Prelims Sep 2026 · Mains 26–27 Nov 2026", "nextEstimate": "Notice Aug 2027 · Prelims Sep 2027 · Mains Nov 2027 (estimate)", "meritRule": "Prelims is qualifying. Final merit = Mains score (200 marks) state-wise & category-wise. LPT is qualifying.", "negativeRule": "1/4th mark per wrong answer in Prelims & Mains Objective. No penalty for unanswered.", "strategyNote": "Speed + accuracy game! Prelims has no sectional cut-off in recent cycles, so maximize overall score out of 100. Mains gives 160 minutes for 190 Q — focus heavily on Reasoning & Computer (60 marks) and Banking/Financial Awareness (50 marks).", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims (Phase I — Qualifying)", "duration": "60 min (20m each section)", "totalQ": 100, "totalM": 100, "neg": "1/4 (0.25)", "nature": "Qualifying (Shortlisting ~10× vacancies)", "rows": [["English Language", 30, 30, "20 min", "Sectional timer"], ["Numerical Ability", 35, 35, "20 min", "Sectional timer"], ["Reasoning Ability", 35, 35, "20 min", "Sectional timer"]], "topics": ["Quant: Simplification & Approximation (BODMAS, squares to 50, cubes to 20, % fractions)", "Quant: Number Series (Missing & Wrong) & Quadratic Equations", "Quant: Arithmetic Core — Percentage, Ratio, Average, Ages, Profit/Loss, SI/CI, Time & Work, TSD, Boats, Mixtures", "Quant: Prelims Data Interpretation (Table, Bar, Line, Pie Chart)", "Reasoning: Puzzles (Floor/Flat, Box, Month/Day, Scheduling, Comparison)", "Reasoning: Seating Arrangement (Linear, Parallel, Circular, Square)", "Reasoning: Syllogism, Inequalities, Alphanumeric Series, Coding-Decoding, Blood Relations, Directions, Order/Ranking", "English: Reading Comprehension, Cloze Test, Error Spotting, Phrase Replacement, Para Jumbles, Fillers, Word Swap"]}, {"stage": "Mains (Phase II — Final Merit)", "duration": "160 min (2 hrs 40 min)", "totalQ": 190, "totalM": 200, "neg": "1/4 of Q marks", "nature": "Scoring (Final Merit List)", "rows": [["General English", 40, 40, "35 min", "Sectional timer"], ["Quantitative Aptitude", 50, 50, "45 min", "Sectional timer"], ["Reasoning Ability & Computer Aptitude", 50, 60, "45 min", "Sectional timer"], ["General / Financial Awareness", 50, 50, "35 min", "Sectional timer"]], "topics": ["GA/Financial: Last 6 months Current Affairs (Banking, Economy, Appointments, Awards, Sports, Schemes)", "GA/Financial: RBI Functions, Monetary Policy, Digital Payments, NPAs, Union Budget & Static GK", "Quant Mains: Caselet DI, Missing DI, Arithmetic DI, Quantity Comparison (Q1 vs Q2), Data Sufficiency", "Reasoning Mains: Variable Puzzles, Machine Input-Output, New-Pattern Coding, Critical Reasoning, Data Sufficiency", "Computer Aptitude: Flowchart Logic, Binary/Number Systems, OS, Networking, Cyber Security, MS Office Shortcuts", "English Mains: Long Inference RC, Connectors, Column Match, Paragraph Completion, Advanced Grammar Errors"]}, {"stage": "LLPT (Local Language Proficiency Test)", "duration": "As per SBI schedule", "totalQ": 30, "totalM": 50, "neg": "None", "nature": "Qualifying (Exempt with 10th/12th mark sheet proof of opted language)", "rows": [["Non-Verbal Objective Passages", 30, 30, "—", "Objective"], ["Verbal / Subjective Test", "—", 20, "—", "Subjective"]], "topics": ["Reading, writing & speaking fluency in opted state official language", "Comprehension passages & basic translation practice"]}]}, {"id": "sbi-po", "name": "SBI PO (Probationary Officer)", "short": "SBI PO", "category": "Banking", "badge": "Officer · Revised 2026", "body": "State Bank of India (SBI)", "website": "https://sbi.co.in/web/careers", "eligibility": "Graduation in any discipline; Age typically 21–30 yrs (check latest notice)", "lastCycle": "Prelims 1–2 Aug 2026 · Mains 12 Sep 2026", "nextEstimate": "Notice Jun–Jul 2027 · Prelims Aug 2027 · Mains Sep 2027 (estimate)", "meritRule": "Prelims qualifying. Final Merit = Mains (230M) scaled to 75 + Phase III (GE 20 + Interview 30 = 50M) scaled to 25 = 100.", "negativeRule": "1/4th of marks assigned per wrong MCQ. No penalty for Descriptive or blank.", "strategyNote": "Critical 2025–26 pattern shift! Prelims has English 40Q, Quant 30Q, Reasoning 30Q (no sectional cut-off). Mains Objective jumped to 170Q/200M (GA 60Q/60M, English 40Q/20M!), while Descriptive is now 30 marks (Email, Situation Analysis, Report/Précis).", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims (Phase I — Revised 40-30-30)", "duration": "60 min (20m each)", "totalQ": 100, "totalM": 100, "neg": "1/4 (0.25)", "nature": "Qualifying (No sectional cut-off)", "rows": [["English Language", 40, 40, "20 min", "Sectional timer"], ["Quantitative Aptitude", 30, 30, "20 min", "Sectional timer"], ["Reasoning Ability", 30, 30, "20 min", "Sectional timer"]], "topics": ["English (High Weight 40Q): 1–2 RC passages, 6-sentence Para Jumbles, Cloze Test, Word Swap, Error Detection, Fillers", "Quant (30Q): Bar/Line/Table/Caselet DI, Arithmetic Word Problems (10–12Q), Quadratic, Number Series, Approximation", "Reasoning (30Q): 20–25 Puzzle/Seating questions (Floor/Flat, Month-Date, Post/Designation, Box, Uncertain Linear)", "Reasoning Quickies: Inequalities, Syllogisms, Blood Relations, Directions, Order/Ranking, Pair Formation"]}, {"stage": "Mains Objective (Phase II — Revised)", "duration": "180 min (3 hrs)", "totalQ": 170, "totalM": 200, "neg": "1/4 of Q marks", "nature": "Scoring (75% weight with Descriptive)", "rows": [["Reasoning & Computer Aptitude", 40, 60, "50 min", "Sectional timer"], ["Data Analysis & Interpretation", 30, 60, "45 min", "Sectional timer"], ["General / Economy / Banking Awareness", 60, 60, "45 min", "Sectional timer"], ["English Language", 40, 20, "40 min", "Sectional timer (0.5M/Q)"]], "topics": ["DA&I (2 marks/Q!): Multi-chart DI, Venn/Funnel/Radar/Missing Caselets, Probability DI, Time-Work/CI DI, Data Sufficiency", "Reasoning & Comp (1.5 marks/Q!): Multi-variable Puzzles, Coded Seating, Input-Output, Critical Reasoning (Assumptions/Cause-Effect)", "GA/Economy/Banking (60Q!): RBI Circulars, Economic Survey, Union Budget, Banking Reforms, Fintech, Financial Markets, 6-mo CA", "English Mains: Long 700–900 word inference RC, Starters/Connectors, Paragraph Summary, Idiomatic Usage"]}, {"stage": "Mains Descriptive (Computer Typed)", "duration": "30 min", "totalQ": 3, "totalM": 30, "neg": "None", "nature": "Scoring (Part of 230M Mains)", "rows": [["Email Writing (1 of 2)", 1, "—", "30 min total", "Typed online"], ["Situation Analysis (1 of 2)", 1, "—", "—", "Typed online"], ["Report OR Précis Writing (1 of 2)", 1, "—", "—", "Typed online"]], "topics": ["Email format: Clear subject line, polite professional opening, concise action points & sign-off", "Situation Analysis: Calm structured workplace/banking dilemma resolution (Pros, Cons, Decision)", "Report Writing (Purpose → Findings → Recommendation) & Précis (1/3rd length, clear title)"]}, {"stage": "Phase III (Psychometric + GE + Interview)", "duration": "Per call letter", "totalQ": "—", "totalM": 50, "neg": "None", "nature": "Scoring (25% final weight)", "rows": [["Psychometric Test", "—", "Qualifying", "—", "Shared with panel"], ["Group Exercise (GE)", "—", 20, "—", "Scored"], ["Personal Interview", "—", 30, "—", "Scored"]], "topics": ["Personal background, degree relevance & 'Why Banking / Why SBI?'", "RBI Monetary Policy, Repo Rate, NPAs, Basel Norms, Priority Sector Lending, UPI/CBDC", "Current economic & geopolitical headlines + Group discussion structured listening"]}]}, {"id": "ibps-po", "name": "IBPS PO (Probationary Officer)", "short": "IBPS PO", "category": "Banking", "badge": "Officer · Revised 2026", "body": "Institute of Banking Personnel Selection", "website": "https://www.ibps.in", "eligibility": "Graduation in any discipline; Age typically 20–30 yrs", "lastCycle": "Prelims 22–23 Aug 2026 · Mains 4 Oct 2026", "nextEstimate": "Calendar expected mid-Jan 2027 · Prelims Aug · Mains Oct 2027 (estimate)", "meritRule": "Mains (225M) + Interview (100M) in 80:20 weightage ratio.", "negativeRule": "1/4th mark assigned per wrong objective answer.", "strategyNote": "Revised 2026 pattern! Prelims gives Reasoning 40 marks (35Q), Quant 30 marks (35Q), English 30 marks (30Q). Mains has 170 obj Q for 200M — Banking/RBI Circulars (50Q/60M in 25 min!) & Reasoning (40Q/60M) dominate.", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims (Revised 2026)", "duration": "60 min (20m each)", "totalQ": 100, "totalM": 100, "neg": "1/4 of Q marks", "nature": "Qualifying (Sectional + Overall cut-off)", "rows": [["English Language", 30, 30, "20 min", "Sectional timer"], ["Quantitative Aptitude", 35, 30, "20 min", "Sectional timer"], ["Reasoning Ability", 35, 40, "20 min", "Sectional timer"]], "topics": ["Reasoning (40M — Highest!): Multi-layer Puzzles, Seating Arrangements, Syllogisms, Coded Inequalities, Blood Relations, Directions", "Quant (30M): DI (Table, Bar, Line, Pie), Arithmetic (SI/CI, P&L, TSD, Work), Quadratics, Number Series, Simplification", "English (30M): RC, Cloze Test, Para Jumbles, Error Spotting, Double Fillers, Word Usage/Swap"]}, {"stage": "Mains Objective + Descriptive (Revised 2026)", "duration": "160m Obj + 30m Desc", "totalQ": 172, "totalM": 225, "neg": "1/4 Obj (None Desc)", "nature": "Scoring (80% final weight)", "rows": [["Reasoning", 40, 60, "50 min", "Obj · Eng/Hindi"], ["English Language", 40, 20, "40 min", "Obj · Eng only"], ["Data Analysis & Interpretation", 40, 60, "45 min", "Obj · Eng/Hindi"], ["Gen/Econ/Banking/Digital/RBI Awareness", 50, 60, "25 min", "Obj · Eng/Hindi"], ["Descriptive (Essay + Comp/Letter)", 2, 25, "30 min", "Typed online"]], "topics": ["Banking & RBI Circulars (60M in 25m!): Monetary Policy, Repo/CRR/SLR, Digital Lending, NBFCs, Budget, Govt Schemes, Reports", "DI & Data Analysis: Arithmetic Caselets, Missing Tables, Radar/Funnel DI, Quantity I/II, Data Sufficiency", "Reasoning Mains: Machine I/O, Reverse Syllogism, Critical Reasoning, Complex Multi-variable Puzzles", "Descriptive Essays: Financial Inclusion, AI in Banking, Cybersecurity, Climate Finance, Women Empowerment, Rural Economy"]}, {"stage": "Interview", "duration": "15–30 min", "totalQ": "—", "totalM": 100, "neg": "None", "nature": "Scoring (20% final weight; Min 40% UR / 35% reserved)", "rows": [["Personal Interview Panel", "—", 100, "15–30 min", "Qualifying min 40%/35%"]], "topics": ["Graduation domain fundamentals, work experience & banking role alignment", "Public sector banks, mergers, inflation, NPA resolution & current socio-economic issues"]}]}, {"id": "ibps-clerk", "name": "IBPS Clerk / CSA (Customer Service Associate)", "short": "IBPS Clerk", "category": "Banking", "badge": "No Interview · Revised", "body": "Institute of Banking Personnel Selection", "website": "https://www.ibps.in", "eligibility": "Graduation in any discipline; Local language proficiency; Age 20–28 yrs", "lastCycle": "Prelims 10–11 Oct 2026 · Mains 27 Dec 2026", "nextEstimate": "IBPS calendar expected mid-Jan 2027 · Prelims Oct · Mains Dec 2027 (estimate)", "meritRule": "Prelims qualifying. Final merit = Mains score (200M scaled to 100) state-wise. No interview.", "negativeRule": "1/4th of assigned question marks per wrong answer.", "strategyNote": "Revised CRP CSA-XVI (2026)! Mains now has 160 questions for 200 marks in 125 minutes (4 sections, no separate Computer section). Notice GA is 40Q/50M in just 20 minutes and Reasoning is 40Q/60M in 35 minutes!", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims", "duration": "60 min (20m each)", "totalQ": 100, "totalM": 100, "neg": "1/4 (0.25)", "nature": "Qualifying (Sectional + Overall cut-off)", "rows": [["English Language", 30, 30, "20 min", "Sectional timer"], ["Numerical Ability", 35, 35, "20 min", "Sectional timer"], ["Reasoning Ability", 35, 35, "20 min", "Sectional timer"]], "topics": ["Quant: 10–15 Simplification/Approx, Number Series, Arithmetic (10–14Q), 1–2 easy DI sets", "Reasoning: 15–18 Puzzle/Seating questions, Alphanumeric Series, Syllogism, Inequality, Blood Relation, Direction", "English: RC (8–10Q), Cloze Test, Error Detection, Phrase Replacement, Word Rearrangement"]}, {"stage": "Mains (Revised CRP CSA-XVI)", "duration": "125 min (2 hrs 5 min)", "totalQ": 160, "totalM": 200, "neg": "1/4 of Q marks", "nature": "Scoring (Final Merit List)", "rows": [["General / Financial Awareness", 40, 50, "20 min", "Sectional timer"], ["General English", 40, 40, "35 min", "Sectional timer"], ["Reasoning Ability", 40, 60, "35 min", "Sectional timer"], ["Quantitative Aptitude", 40, 50, "35 min", "Sectional timer"]], "topics": ["GA/Financial (40Q/50M in 20m!): Last 6-month CA, Banking terms, RBI news, Schemes, Awards, Ranks & Indices", "Reasoning (40Q/60M in 35m!): Floor-Flat, Box, Month-Year, Linear/Circular + variable, Input-Output, Coding, DS", "Quant (40Q/50M in 35m!): Missing Table/Bar/Pie DI, Caselets, Mensuration, Probability, Arithmetic Word Problems", "English (40Q/40M in 35m!): RC, Connectors, Para Jumbles, Column Match, Fillers, Idioms & Grammar"]}]}, {"id": "ibps-rrb-po", "name": "IBPS RRB PO (Officer Scale I)", "short": "RRB PO", "category": "Banking", "badge": "Eng / Hindi Option", "body": "IBPS (Regional Rural Banks)", "website": "https://www.ibps.in", "eligibility": "Graduation in any discipline; Local language; Age 18–30 yrs", "lastCycle": "Prelims 21–22 Nov 2026 · Mains 20 Dec 2026", "nextEstimate": "Prelims Nov 2027 · Mains Dec 2027 (estimate)", "meritRule": "Mains (200M) + Interview (100M) in 80:20 ratio.", "negativeRule": "1/4th mark assigned per wrong answer.", "strategyNote": "No English in Prelims! Pure speed test: 80Q in 45 minutes with sectional timers (25m Reasoning + 20m Quant). Mains offers English OR Hindi choice + heavy focus on Rural Banking, NABARD & Computer Knowledge.", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims (2026 Sectional Timer)", "duration": "45 min", "totalQ": 80, "totalM": 80, "neg": "1/4 (0.25)", "nature": "Qualifying", "rows": [["Reasoning Ability", 40, 40, "25 min", "Sectional timer"], ["Quantitative Aptitude / Numerical", 40, 40, "20 min", "Sectional timer"]], "topics": ["Reasoning (40Q/25m): Floor/Box/Month/Circular/Linear puzzles, Inequality, Syllogism, Coding, Blood Rel, Direction", "Quant (40Q/20m): Approximation, Missing/Wrong Series, Quadratic Equations, DI (2 sets), Arithmetic"]}, {"stage": "Mains (Officer Scale I)", "duration": "120 min (2 hrs)", "totalQ": 200, "totalM": 200, "neg": "1/4 of Q marks", "nature": "Scoring (80% final weight)", "rows": [["Reasoning Paper", 40, 50, "30 min", "Sectional timer"], ["General Awareness Paper", 40, 40, "15 min", "Sectional timer"], ["Numerical Ability Paper", 40, 50, "30 min", "Sectional timer"], ["English OR Hindi Language", 40, 40, "30 min", "Choice paper"], ["Computer Knowledge Paper", 40, 20, "15 min", "Sectional timer"]], "topics": ["GA & Rural Banking: NABARD schemes, Priority Sector Lending, RRBs, KCC, SHGs, Agriculture CA, Budget", "Computer (40Q/20M easy boost!): Hardware, Memory, OS, MS Office, Networking, DBMS, Cyber Security, Shortcuts", "Quant & Reasoning Mains: DI Caselets, Quantity Comparison, Multi-variable Puzzles, Critical Reasoning", "English OR Hindi: Comprehension, Cloze, Grammar Errors, Para Jumbles, Vocabulary"]}]}, {"id": "ibps-rrb-clerk", "name": "IBPS RRB Clerk (Office Assistant)", "short": "RRB Clerk", "category": "Banking", "badge": "No Interview · Speed", "body": "IBPS (Regional Rural Banks)", "website": "https://www.ibps.in", "eligibility": "Graduation in any discipline; Local language; Age 18–28 yrs", "lastCycle": "Prelims 6, 12, 13 Dec 2026 · Mains 30 Jan 2027 (tentative)", "nextEstimate": "Prelims Dec 2027 · Mains early 2028 (estimate)", "meritRule": "Mains score (200M) determines final allotment state-wise. No interview.", "negativeRule": "1/4th mark assigned per wrong answer.", "strategyNote": "Cut-offs run very high (often 70–77/80 in Prelims!). Drill simplification, puzzles & seating arrangements daily until 100% automatic with zero careless errors.", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims (2026 Sectional Timer)", "duration": "45 min", "totalQ": 80, "totalM": 80, "neg": "1/4 (0.25)", "nature": "Qualifying", "rows": [["Reasoning Ability", 40, 40, "25 min", "Sectional timer"], ["Numerical Ability", 40, 40, "20 min", "Sectional timer"]], "topics": ["Reasoning: 8-Floor/Flat, Box, Month/Day, Square/Circular/Linear puzzles, Alphanumeric, Syllogism, Inequality, Pair counting", "Quant: 15 Simplifications, Missing Number Series, 2 DI sets, Core Arithmetic (%, P&L, Ratio, SI/CI, Time/Work, TSD)"]}, {"stage": "Mains (Office Assistant)", "duration": "120 min (2 hrs)", "totalQ": 200, "totalM": 200, "neg": "1/4 of Q marks", "nature": "Scoring (Final Merit List)", "rows": [["Reasoning Paper", 40, 50, "30 min", "Sectional timer"], ["Computer Knowledge", 40, 20, "15 min", "Sectional timer"], ["General Awareness", 40, 40, "15 min", "Sectional timer"], ["English OR Hindi", 40, 40, "30 min", "Choice paper"], ["Numerical Ability", 40, 50, "30 min", "Sectional timer"]], "topics": ["GA: Current Affairs (6 mo), Rural Economy, Banking terms, Govt Schemes, Awards, Books, Static GK", "Computer: History, Generations, CPU/Memory, Windows, MS Word/Excel/PPT, Internet, Networking, Viruses, Shortcuts", "Reasoning & Numerical: Moderate Puzzles, Input-Output, DI (Table/Bar/Line/Pie/Caselet), Arithmetic", "English/Hindi: RC, Cloze, Error Spotting, Fillers, Idioms, One-word / Sentence Rearrangement"]}]}, {"id": "lic-aao", "name": "LIC AAO (Assistant Admin Officer)", "short": "LIC AAO", "category": "Insurance & Regulatory", "badge": "Zero Neg Marking!", "body": "Life Insurance Corporation of India", "website": "https://licindia.in/bottom-links/careers", "eligibility": "Bachelor's degree (Generalist); Specialist requires CA/Law/CS/Actuarial/IT etc.; Age 21–30 yrs", "lastCycle": "Check LIC careers for active 2026–27 recruitment window", "nextEstimate": "Notification-based cycle — monitor licindia.in monthly", "meritRule": "Prelims qualifying (English NOT counted in 70M rank!). Final merit = Mains Obj (300M) + Interview (60M). Descriptive 25M is qualifying.", "negativeRule": "NO NEGATIVE MARKING in Prelims or Mains!", "strategyNote": "Zero negative marking changes everything — attempt ALL questions! In Prelims, focus 80% effort on Reasoning + Quant (70 ranked marks) and simply clear English pass floor (10/30 UR). In Mains, Reasoning & DI carry 3 marks EACH (180 of 300 marks!).", "defaultNegFraction": 0.0, "stages": [{"stage": "Prelims (Generalist)", "duration": "60 min (20m each)", "totalQ": 100, "totalM": "70 Ranked (+30 Qual.)", "neg": "None (0)", "nature": "Qualifying (English qualifying only)", "rows": [["Reasoning Ability", 35, 35, "20 min", "Ranked (Min 18 UR)"], ["Quantitative Aptitude", 35, 35, "20 min", "Ranked (Min 18 UR)"], ["English Language", 30, 30, "20 min", "Qualifying only (Min 10 UR)"]], "topics": ["Reasoning: Puzzles, Seating, Inequality, Syllogism, Coding, Blood Relations, Directions", "Quant: Simplification, Series, Quadratic, DI, Arithmetic (Profit/Loss, SI/CI, Time-Work, Ratio)", "English (Pass safely): RC, Cloze, Error Spotting, Para Jumbles, Fillers"]}, {"stage": "Mains (Generalist — High 3M/Q Papers)", "duration": "120m Obj + 30m Desc", "totalQ": 122, "totalM": "300 + 25 Qual.", "neg": "None (0)", "nature": "Scoring (Objective 300M + Interview 60M)", "rows": [["Reasoning Ability", 30, 90, "40 min", "3 marks/Q · Sectional cut-off"], ["General Knowledge & CA", 30, 60, "20 min", "2 marks/Q"], ["Data Analysis & Interpretation", 30, 90, "40 min", "3 marks/Q · Sectional cut-off"], ["Insurance & Financial Market Awareness", 30, 60, "20 min", "2 marks/Q"], ["Descriptive English (2 Tasks)", 2, 25, "30 min", "Qualifying (Emails/Reports/Précis)"]], "topics": ["Insurance Awareness (60M): Indemnity, Subrogation, Utmost Good Faith, Life vs General, IRDAI, LIC History, Reinsurance, Surrender Value, Riders", "Financial Markets: Money/Capital Markets, SEBI, Bonds, Mutual Funds, RBI Policies, Derivatives Basics", "DA&I & Reasoning Mains (180M total!): Multi-chart DI, Missing Caselets, High-level Puzzles, Critical Reasoning, Data Sufficiency", "GK & CA: Constitution, Environment, Economy, Govt Schemes, Appointments, Awards, Sports"]}, {"stage": "Interview", "duration": "15–25 min", "totalQ": "—", "totalM": 60, "neg": "None", "nature": "Scoring (Min 30 UR / 27 SC-ST-PwBD)", "rows": [["Interview Panel", "—", 60, "15–25 min", "Final Merit component"]], "topics": ["LIC product portfolio, insurance penetration in India, IRDAI updates, personal/degree background"]}]}, {"id": "niacl-ao", "name": "NIACL AO (Administrative Officer)", "short": "NIACL AO", "category": "Insurance & Regulatory", "badge": "Generalist & Specialist", "body": "The New India Assurance Co. Ltd.", "website": "https://www.newindia.co.in", "eligibility": "Graduation (60% Gen / 55% SC-ST-PwBD); Age 21–30 yrs", "lastCycle": "2026 recruitment cycle active/ref notice", "nextEstimate": "Annual/bi-annual notice — check newindia.co.in", "meritRule": "Mains Objective (200M) + Interview. Descriptive (30M) is qualifying.", "negativeRule": "1/4th mark per wrong objective answer.", "strategyNote": "Strong overlap with IBPS PO! Add dedicated Insurance Awareness (GI/Motor/Fire/Health/Marine principles + IRDAI circulars) for the 50-mark Mains GA paper.", "defaultNegFraction": 0.25, "stages": [{"stage": "Prelims (Phase I)", "duration": "60 min (20m each)", "totalQ": 100, "totalM": 100, "neg": "1/4 (0.25)", "nature": "Qualifying", "rows": [["English Language", 30, 30, "20 min", "Sectional timer"], ["Reasoning Ability", 35, 35, "20 min", "Sectional timer"], ["Quantitative Aptitude", 35, 35, "20 min", "Sectional timer"]], "topics": ["Same core speed syllabus as IBPS PO Prelims: Puzzles, Arithmetic, DI, RC, Cloze, Errors"]}, {"stage": "Mains (Generalist — Phase II)", "duration": "150m Obj + 30m Desc", "totalQ": 202, "totalM": "200 + 30 Qual.", "neg": "1/4 Obj", "nature": "Scoring Objective + Qualifying Desc", "rows": [["Reasoning Ability", 50, 50, "40 min", "Sectional timer"], ["English Language", 50, 50, "40 min", "Sectional timer"], ["General Awareness (incl. Insurance)", 50, 50, "30 min", "Sectional timer"], ["Quantitative Aptitude", 50, 50, "40 min", "Sectional timer"], ["Descriptive (Essay + Letter)", 2, 30, "30 min", "Qualifying"]], "topics": ["General Insurance Principles, Indemnity, Subrogation, Marine/Fire/Health lines, NIACL history & subsidiaries", "Current Affairs (last 6 months), Finance, Banking, Government Schemes & Economic Indicators", "Advanced DI, Data Sufficiency, Multi-variable Puzzles, Critical Reasoning & Inference RC"]}]}, {"id": "nabard-grade-a", "name": "NABARD Grade A (Asst Manager — RDBS)", "short": "NABARD Gr A", "category": "Insurance & Regulatory", "badge": "Apex Regulatory · 2026", "body": "NABARD", "website": "https://www.nabard.org", "eligibility": "Bachelor's (min 60% UR / 55% SC-ST-PwBD); Age 21–30 yrs", "lastCycle": "2026 Notification active (158 posts ref Dec 2026)", "nextEstimate": "Annual notice (typically Sep–Dec cycle)", "meritRule": "Phase I: Only 3 Merit Sections (GA+ESI+ARD = 100M) decide Mains shortlist! Final Merit = Phase II (200M) + Interview (50M).", "negativeRule": "1/4th mark assigned per wrong objective answer.", "strategyNote": "Huge strategic insight: Don't waste 80% time on Quant/Reasoning! In Prelims, 5 sections (100M) are strictly qualifying; GA (20), ESI (40), and ARD (40) decide selection AND repeat in Phase II Paper II.", "defaultNegFraction": 0.25, "stages": [{"stage": "Phase I (Prelims — 8 Sections)", "duration": "120 min (2 hrs)", "totalQ": 200, "totalM": 200, "neg": "1/4 (0.25)", "nature": "100M Qualifying + 100M Merit Shortlist", "rows": [["Reasoning Ability", 20, 20, "Composite", "Qualifying"], ["English Language", 30, 30, "Composite", "Qualifying"], ["Computer Knowledge", 20, 20, "Composite", "Qualifying"], ["Quantitative Aptitude", 20, 20, "Composite", "Qualifying"], ["Decision Making", 10, 10, "Composite", "Qualifying"], ["General Awareness", 20, 20, "Composite", "MERIT SECTION"], ["Economic & Social Issues (Rural)", 40, 40, "Composite", "MERIT SECTION"], ["Agriculture & Rural Dev (ARD)", 40, 40, "Composite", "MERIT SECTION"]], "topics": ["ESI (Merit): Growth/GDP, Poverty, Unemployment, Inflation, Monetary/Fiscal Policy, Social Justice, Rural Schemes, Budget/Survey", "ARD (Merit): Agronomy, Soil/Water Conservation, Cropping Systems, Animal Husbandry, Fisheries, Forestry, Farm Mechanization, Rural Banking & Panchayati Raj", "Decision Making (Qualifying): Situational judgment, biases, ethics, management decision frameworks", "GA/CA: NABARD reports, PIB releases, Agriculture schemes (PM-KISAN, PMFBY, e-NAM, KCC), Reports & Indices"]}, {"stage": "Phase II (Mains — Descriptive Heavy)", "duration": "210 min (90 + 30 + 90)", "totalQ": "3 + 30 + 4/6", "totalM": 200, "neg": "1/4 Obj (None Desc)", "nature": "Scoring (Combined w/ 50M Interview)", "rows": [["Paper I: General English (Descriptive)", 3, 100, "90 min", "Essay, Précis, RC typed"], ["Paper II: ESI & ARD (Objective)", 30, 50, "30 min", "1 & 2 mark MCQs"], ["Paper II: ESI & ARD (Descriptive)", "4 of 6", 50, "90 min", "2×15M + 2×10M typed"]], "topics": ["Descriptive Writing Speed: Target 35–40 WPM clean typing with facts, data & ministry scheme stats", "ESI/ARD Structured Answers: Intro (data/fact) → Body (headings + scheme linkage) → Challenges → Way Forward", "Interview Prep (50M): Psychometric test + Rural economy, NABARD departments, bio-data & current agri policy"]}]}, {"id": "rbi-grade-b", "name": "RBI Grade B (General — Officer)", "short": "RBI Grade B", "category": "Insurance & Regulatory", "badge": "Prestige Apex Exam", "body": "Reserve Bank of India", "website": "https://opportunities.rbi.org.in", "eligibility": "Graduation (min 60% UR / 50% SC-ST-PwBD); Age 21–30 yrs", "lastCycle": "2026 Panel Year Cycle (Notice/Phase I-II)", "nextEstimate": "Annual cycle — watch opportunities.rbi.org.in", "meritRule": "Phase I qualifying. Final Merit = Phase II (300M) + Interview (75M) = 375M.", "negativeRule": "1/4th mark assigned (0.25 on 1M, 0.50 on 2M Qs). None in Descriptive.", "strategyNote": "GA carries 80 marks (40%!) in Phase I in just 25 minutes. Start Finance, Management & ESI early alongside structured keyboard-typed descriptive practice.", "defaultNegFraction": 0.25, "stages": [{"stage": "Phase I (Prelims — Sectional Timers)", "duration": "120 min (2 hrs)", "totalQ": 200, "totalM": 200, "neg": "1/4 (0.25)", "nature": "Qualifying (Sectional + Overall cut-off)", "rows": [["General Awareness", 80, 80, "25 min", "40% weight!"], ["English Language", 30, 30, "25 min", "Sectional timer"], ["Quantitative Aptitude", 30, 30, "25 min", "Sectional timer"], ["Reasoning Ability", 60, 60, "45 min", "Sectional timer"]], "topics": ["GA (80M!): Last 6 months RBI press releases, PIB, Reports & Indices, Monetary Policy, Economic Survey, Global Economy", "Reasoning (60M): High-level Puzzles, Critical Reasoning (Assumptions/Inferences), Input-Output, Data Sufficiency", "Quant & English: Arithmetic DI, Quadratics, Inference RC, Grammar & Vocabulary"]}, {"stage": "Phase II (Mains — 3 Papers)", "duration": "330 min (5 hrs 30 min)", "totalQ": "3 Papers", "totalM": 300, "neg": "1/4 Obj (None Desc)", "nature": "Scoring (80% final weight + 75M Interview)", "rows": [["Paper I: ESI (50M Obj + 50M Desc)", "30 Obj + 4/6 Desc", 100, "30m + 90m", "Objective + Typed"], ["Paper II: English Writing Skills", 3, 100, "90 min", "Essay, Précis, RC"], ["Paper III: Finance & Mgmt (50+50)", "30 Obj + 4/6 Desc", 100, "30m + 90m", "Objective + Typed"]], "topics": ["ESI: GDP/GNP/HDI, Inflation (CPI/WPI), Fiscal/Monetary Policy, BoP, IMF/WB/WTO, Poverty, Urbanization, SDGs", "Finance: Financial System, Regulators (RBI/SEBI/IRDAI/PFRDA), Money & Capital Markets, NPAs, Basel III, Risk Mgmt, Numericals (Bonds/Ratios)", "Management: Motivation Theories, Leadership, Communication, Corporate Governance, Ethics, Change & Conflict Mgmt"]}]}, {"id": "ssc-cgl", "name": "SSC CGL (Combined Graduate Level)", "short": "SSC CGL", "category": "SSC", "badge": "Group B & C · 2026 Rev", "body": "Staff Selection Commission", "website": "https://ssc.gov.in", "eligibility": "Bachelor's degree; Age typically 18–30/32 yrs (post-specific)", "lastCycle": "Tier 1: 30 Sep–28 Oct 2026 · Tier 2: Dec 2026 (12,256 vacancies ref)", "nextEstimate": "SSC Calendar awaited (2026 came Jan 8) · Notice Apr–Jun · Tier 1 Sep–Oct 2027 (estimate)", "meritRule": "Tier 1 qualifying. Merit (most posts) = Tier 2 Paper I Sec I + II = 390 marks. Computer & DEST are mandatory qualifying gates.", "negativeRule": "Tier 1: -0.50 per wrong (+2/-0.50). Tier 2 Paper I: -1 per wrong (+3/-1). Paper II: -0.50.", "strategyNote": "Huge 2026 update: Sectional timers are LOCKED in both Tier 1 (15m/section) & Tier 2! Never ignore Computer Knowledge (min qualifying UR 18/60) or DEST typing — failing either disqualifies a 272/390 score!", "defaultNegFraction": 0.5, "stages": [{"stage": "Tier 1 (Qualifying — Sectional Lock)", "duration": "60 min (15m each)", "totalQ": 100, "totalM": 200, "neg": "0.50 (+2 / -0.50)", "nature": "Qualifying", "rows": [["General Intelligence & Reasoning", 25, 50, "15 min", "Sectional lock"], ["General Awareness", 25, 50, "15 min", "Sectional lock"], ["Quantitative Aptitude", 25, 50, "15 min", "Sectional lock"], ["English Comprehension", 25, 50, "15 min", "Sectional lock"]], "topics": ["Quant (+Advanced Math!): Arithmetic + Algebra, Geometry, Trigonometry, Heights & Distances, Mensuration, Coordinate Geo", "Reasoning: Analogy, Odd-One-Out, Number/Letter Series, Coding, Syllogism, Venn, Dice/Cube, Mirror/Paper-Fold (Non-Verbal)", "English: Active/Passive, Direct/Indirect, Cloze, Error Spotting, One-Word Sub, Idioms, Synonyms/Antonyms, Spelling", "GA: Static GK (History, Polity, Geography, Economy), Class 6–10 Science (Bio/Chem/Phy), Art & Culture, Current Affairs"]}, {"stage": "Tier 2 Paper I (Compulsory — Merit 390M)", "duration": "135m Session I + 15m DEST", "totalQ": 150, "totalM": 450, "neg": "1.00 (+3 / -1.00)", "nature": "Sec I+II = 390M Merit · Sec III+DEST = Qualifying", "rows": [["Sec I Part A: Mathematical Abilities", 30, 90, "30 min", "MERIT (3M/Q)"], ["Sec I Part B: Reasoning & GI", 30, 90, "30 min", "MERIT (3M/Q)"], ["Sec II Part A: English Lang & Comp", 45, 135, "40 min", "MERIT (Highest 135M!)"], ["Sec II Part B: General Awareness", 25, 75, "20 min", "MERIT (3M/Q)"], ["Sec III: Computer Knowledge Test", 20, 60, "15 min", "QUALIFYING (UR min 18)"], ["Session II: DEST Typing Task", "1 Task", "—", "15 min", "QUALIFYING"]], "topics": ["Tier 2 Math Extras: Statistics (Mean/Median/Mode/Variance/SD), Probability, 3D Mensuration, Circle/Triangle Theorems", "English (135M — Biggest Single Paper!): Multiple RC passages, Para Jumbles (PQRS), Voice/Narration, Cloze, Vocab", "Computer Qualifying: CPU/Memory, OS, MS Office (Excel formulas/shortcuts), Networking, Email, Cyber Security, Abbreviations", "Optional Paper II (JSO): Statistics (100Q/200M/120m, -0.50) · Optional Paper III (AAO): Finance & Economics (100Q/200M/120m)"]}]}, {"id": "ssc-chsl", "name": "SSC CHSL (10+2 Level)", "short": "SSC CHSL", "category": "SSC", "badge": "Class 12 · Revised 2026", "body": "Staff Selection Commission", "website": "https://ssc.gov.in", "eligibility": "Class 12 pass (10+2); Age 18–27 yrs", "lastCycle": "Tier 1: 3–31 Dec 2026", "nextEstimate": "Wait for SSC 2027 calendar (expected Jan 2027)", "meritRule": "Tier 1 qualifying. Final merit = Tier 2 Session I Sec 1 + 2 (360 marks). Computer & Typing/Skill Test qualifying.", "negativeRule": "Tier 1: -0.50 (+2/-0.50). Tier 2 Session I: -1 (+3/-1).", "strategyNote": "Best Class-12 backup alongside SSC CGL! Practice 35+ WPM error-free English typing early so Session II (10–15 min Skill/Typing Test) is effortless.", "defaultNegFraction": 0.5, "stages": [{"stage": "Tier 1 (Sectional Timer 2026)", "duration": "60 min (15m each)", "totalQ": 100, "totalM": 200, "neg": "0.50 (+2 / -0.50)", "nature": "Qualifying", "rows": [["General Intelligence", 25, 50, "15 min", "Sectional lock"], ["General Awareness", 25, 50, "15 min", "Sectional lock"], ["Quantitative Aptitude", 25, 50, "15 min", "Sectional lock"], ["English Language", 25, 50, "15 min", "Sectional lock"]], "topics": ["Basic Arithmetic + Class 10 Algebra, Geometry, Trigonometry, Mensuration, DI", "Verbal + Non-Verbal Reasoning (Analogy, Classification, Mirror, Paper-cut, Coding)", "English Grammar, Active/Passive, Narration, Vocab, Idioms, Cloze, Comprehension", "History, Geography, Polity, Economy, Science, Static GK, Current Affairs"]}, {"stage": "Tier 2 (Session I + Session II)", "duration": "135m + Typing", "totalQ": 135, "totalM": 405, "neg": "1.00 (+3 / -1.00)", "nature": "Sec 1+2 = 360M Merit · Sec 3+Typing = Qualifying", "rows": [["Sec 1 Mod 1: Mathematical Abilities", 30, 90, "30 min", "MERIT"], ["Sec 1 Mod 2: Reasoning & GI", 30, 90, "30 min", "MERIT"], ["Sec 2 Mod 1: English Lang & Comp", 40, 120, "40 min", "MERIT"], ["Sec 2 Mod 2: General Awareness", 20, 60, "20 min", "MERIT"], ["Sec 3 Mod 1: Computer Knowledge", 15, 45, "15 min", "QUALIFYING"], ["Session II: DEO Skill / LDC Typing", "Task", "—", "10–15 min", "QUALIFYING"]], "topics": ["Statistics & Probability basics added to Quant", "Computer Fundamentals, MS Office, Internet, Security", "Typing Drill: LDC/JSA 35 WPM (English) / DEO 8,000–15,000 KDPH"]}]}, {"id": "ssc-mts", "name": "SSC MTS & Havaldar", "short": "SSC MTS", "category": "SSC", "badge": "Class 10 · 15 Langs", "body": "Staff Selection Commission", "website": "https://ssc.gov.in", "eligibility": "Matriculation / Class 10; Age 18–25/27 yrs", "lastCycle": "2026 pattern verified · Check ssc.gov.in for date", "nextEstimate": "Wait for SSC 2027 calendar", "meritRule": "Session 1 (Math+Reas) is qualifying with NO negative marking! Merit is decided 100% by Session 2 (GA + English = 150M).", "negativeRule": "Session 1: ZERO negative marking! Session 2: -1 mark per wrong (+3/-1).", "strategyNote": "Unique exam rule: Since merit comes ONLY from Session 2 (GA 75M + English 75M), treat Static GK, Current Affairs, and Vocabulary as your crown jewels!", "defaultNegFraction": 1.0, "stages": [{"stage": "Paper I — Two Mandatory Sessions (15 Languages)", "duration": "90 min (45m + 45m)", "totalQ": 90, "totalM": 270, "neg": "S1: 0 · S2: -1 (+3/-1)", "nature": "S1 Qualifying · S2 SCORING MERIT (150M)", "rows": [["S1: Numerical & Math Ability", 20, 60, "45 min (comb)", "Qualifying · No Neg"], ["S1: Reasoning & Problem Solving", 20, 60, "45 min (comb)", "Qualifying · No Neg"], ["S2: General Awareness", 25, 75, "45 min (comb)", "MERIT (-1 neg)"], ["S2: English Language & Comp", 25, 75, "45 min (comb)", "MERIT (-1 neg)"]], "topics": ["Session 2 GA (Half your rank!): Static GK (Dances, Festivals, Music, Awards, Books), History, Polity, Science, Current Affairs", "Session 2 English (Half your rank!): Synonyms/Antonyms, Idioms, One-word, Spellings, Error Spotting, Cloze Test, Fillers", "Session 1 (Safe pass): Basic Arithmetic, Simplification, LCM/HCF, Coding, Analogy, Seating, Series", "Havaldar PET/PST: Male 1600m walk in 15 min (Height 157.5 cm, Chest 76+5 cm) · Female 1 km in 20 min"]}]}, {"id": "ssc-cpo", "name": "SSC CPO (SI — Delhi Police & CAPF)", "short": "SSC CPO", "category": "SSC", "badge": "Uniform · SI Post", "body": "Staff Selection Commission", "website": "https://ssc.gov.in", "eligibility": "Graduation; Driving license req for Delhi Police SI (male); Age 20–25 yrs", "lastCycle": "Paper 1: 23–28 Nov 2026", "nextEstimate": "Wait for SSC 2027 calendar", "meritRule": "Paper 1 + Paper 2 aggregate decides final merit; PST/PET & Medical are qualifying.", "negativeRule": "Paper 1: -0.25 mark per wrong answer (2026 notice; verify 2027 corrigendum).", "strategyNote": "Combine your daily body-transformation workout with sprint/endurance prep for PET! Paper 1 has 15-minute locked sectional timers.", "defaultNegFraction": 0.25, "stages": [{"stage": "Paper 1 (2026 Revised Sectional Timer)", "duration": "60 min (15m each)", "totalQ": 100, "totalM": 100, "neg": "0.25", "nature": "Scoring", "rows": [["General Intelligence & Reasoning", 25, 25, "15 min", "Sectional lock"], ["General Knowledge & GA", 25, 25, "15 min", "Sectional lock"], ["Quantitative Aptitude", 25, 25, "15 min", "Sectional lock"], ["English Comprehension", 25, 25, "15 min", "Sectional lock"]], "topics": ["Reasoning, GK/CA, Quantitative Aptitude (Arithmetic + Advanced), English Comprehension", "PST/PET (Qualifying): Running, Long Jump, High Jump, Shot Put — verify exact standards in 2027 notice", "Paper 2: English Language & Comprehension (verify exact Q/Marks/Duration in active SSC CPO notification)"]}]}, {"id": "ssc-gd", "name": "SSC GD Constable (CAPF / SSF / AR)", "short": "SSC GD", "category": "SSC", "badge": "Class 10 · Upcoming 2027", "body": "Staff Selection Commission", "website": "https://ssc.gov.in", "eligibility": "Class 10 pass; Age 18–23 yrs (relaxations per category)", "lastCycle": "2027 Exam tentatively Jan–Mar 2027", "nextEstimate": "Jan–Mar 2027 tentative window — check ssc.gov.in for official notice", "meritRule": "CBE score (160M + NCC Bonus up to 5%) decides merit; PET/PST/DME qualifying.", "negativeRule": "2026 ref: -0.25 per wrong (+2 / -0.25). Confirm in 2027 notification.", "strategyNote": "High-accuracy, simple Class-10 level paper — NCC C/B/A gives 5%/3%/2% bonus marks. Focus equally on running endurance for PET.", "defaultNegFraction": 0.25, "stages": [{"stage": "CBE (Ref 2026 Pattern · 15 Languages)", "duration": "60 min", "totalQ": 80, "totalM": 160, "neg": "0.25 (+2 / -0.25)", "nature": "Scoring (Min 30% UR / 25% OBC-EWS / 20% SC-ST)", "rows": [["General Intelligence & Reasoning", 20, 40, "Composite", "+2 / -0.25"], ["General Knowledge & GA", 20, 40, "Composite", "+2 / -0.25"], ["Elementary Mathematics", 20, 40, "Composite", "+2 / -0.25"], ["English OR Hindi", 20, 40, "Composite", "+2 / -0.25"]], "topics": ["Elementary Math: Number System, Decimals, %, Ratio, Averages, P&L, SI/CI, Mensuration, Time/Work/Distance", "Reasoning: Analogy, Coding, Series, Spatial Orientation, Non-verbal Patterns, Venn Diagrams", "GK/GA: India & Neighbors, History, Culture, Geography, Economy, Polity, Science, Current Affairs", "Stages after CBE: PET (Running), PST (Height/Chest), DME/RME Medical & Document Verification"]}]}, {"id": "rrb-ntpc", "name": "RRB NTPC (Graduate & Undergraduate)", "short": "RRB NTPC", "category": "Railways", "badge": "Upcoming Dec 26–Jan 27", "body": "Railway Recruitment Boards (RRB)", "website": "https://www.rrbapply.gov.in", "eligibility": "UG posts: Class 12 · Graduate posts: Degree; Age 18–33/36 yrs", "lastCycle": "Grad CBT 1: Dec 23–31, 2026 · UG CBT 1: Jan 2, 4–9, 11, 2027", "nextEstimate": "Wait for next RRB NTPC notice post current cycle", "meritRule": "CBT 1 screening only. CBT 2 (120M) + CBAT/Typing (post-specific) decide final merit.", "negativeRule": "1/3rd mark per wrong answer (-0.33) in both CBT 1 & CBT 2!", "strategyNote": "Zero English! General Awareness is 40% of CBT 1 & 41.7% of CBT 2 (50/120). Watch the heavy -1/3 negative marking — avoid blind guesses completely.", "defaultNegFraction": 0.3333, "stages": [{"stage": "CBT 1 (Screening)", "duration": "90 min", "totalQ": 100, "totalM": 100, "neg": "1/3 (0.33)", "nature": "Qualifying", "rows": [["General Awareness", 40, 40, "Composite", "40% weight!"], ["Mathematics", 30, 30, "Composite", "Arithmetic + basic Alg/Geo/Trig"], ["General Intelligence & Reasoning", 30, 30, "Composite", "Composite timer"]], "topics": ["General Awareness (40Q): Current Affairs, General Science (up to 10th), History/Freedom Struggle, Geography, Polity, Economy, Space/Nuclear, UN, Environment, Computers", "Mathematics (30Q): Number System, Simplification, LCM/HCF, Ratio, %, Mensuration, Time & Work, TSD, SI/CI, P&L, Elementary Algebra, Geo/Trig, DI", "Reasoning (30Q): Analogy, Series, Coding, Math Ops, Blood Rel, Syllogism, Venn, Puzzles, Data Sufficiency, Statement-Conclusion"]}, {"stage": "CBT 2 (Final Merit Stage)", "duration": "90 min", "totalQ": 120, "totalM": 120, "neg": "1/3 (0.33)", "nature": "Scoring (Higher Speed: 120Q in 90m!)", "rows": [["General Awareness", 50, 50, "Composite", "41.7% weight"], ["Mathematics", 35, 35, "Composite", "Composite timer"], ["General Intelligence & Reasoning", 35, 35, "Composite", "Composite timer"]], "topics": ["Same syllabus as CBT 1 but higher difficulty & faster pace (45 seconds/question avg!)", "Post-specific Skill Stage: CBAT (Station Master/Traffic Asst) or Typing Skill Test (Clerks/Typists)"]}]}, {"id": "rrb-group-d", "name": "RRB Group D (Level-1)", "short": "RRB Group D", "category": "Railways", "badge": "Science + PET", "body": "Railway Recruitment Boards (RRB)", "website": "https://www.rrbapply.gov.in", "eligibility": "Class 10 / ITI; Age 18–33/36 yrs", "lastCycle": "CBT: 3–25 Aug 2026", "nextEstimate": "Wait for next RRB notice", "meritRule": "CBT Normalized Score (100M) + Qualifying PET + DV + Medical.", "negativeRule": "1/3rd mark per wrong answer (-0.33).", "strategyNote": "Class 10 NCERT Physics, Chemistry & Biology (25 marks) is the biggest differentiator alongside Reasoning (30 marks). Train running & weight-carry well before PET!", "defaultNegFraction": 0.3333, "stages": [{"stage": "CBT (Level-1)", "duration": "90 min", "totalQ": 100, "totalM": 100, "neg": "1/3 (0.33)", "nature": "Scoring (Normalized)", "rows": [["General Science (NCERT 10th)", 25, 25, "Composite", "Phy/Chem/Bio"], ["Mathematics", 25, 25, "Composite", "Arithmetic + basics"], ["General Intelligence & Reasoning", 30, 30, "Composite", "Highest section"], ["General Awareness & Current Affairs", 20, 20, "Composite", "Sci-tech/Sports/Schemes"]], "topics": ["General Science (25Q): NCERT Class 9–10 Electricity, Optics, Motion, Force, Periodic Table, Acids/Bases, Chemical Reactions, Life Processes, Diseases", "Math & Reasoning: Arithmetic core, basic Algebra/Geometry/Trig, Series, Coding, Syllogism, Venn, Statement-Assumption", "PET (Qualifying) — Male: 35 kg 100m in 2 min + 1000m run in 4m 15s · Female: 20 kg 100m in 2 min + 1000m run in 5m 40s"]}]}, {"id": "rrb-alp", "name": "RRB ALP (Assistant Loco Pilot — CEN 01/2026)", "short": "RRB ALP", "category": "Railways", "badge": "GA Removed · 50:50 CBAT", "body": "Railway Recruitment Boards (RRB)", "website": "https://www.rrbapply.gov.in", "eligibility": "Class 10 + ITI / Diploma / Engineering Degree in prescribed trade; Strict A1 Medical vision", "lastCycle": "CBT 1: 3–5 Nov 2026 (CEN 01/2026)", "nextEstimate": "Annual cycle — watch official RRB notices", "meritRule": "CBT 1 screening. CBT 2 Part B qualifying (35%). Final Merit = 50% CBT 2 Part A + 50% CBAT Psycho Test!", "negativeRule": "1/3rd mark per wrong in CBT 1 & CBT 2. Zero negative marking in CBAT.", "strategyNote": "MAJOR CEN 01/2026 changes! General Awareness has been REMOVED from CBT 1 (now only Math, Mental Ability & Science). Final merit changed from 70:30 to 50% CBT 2 Part A + 50% CBAT — practice psychometric test batteries thoroughly!", "defaultNegFraction": 0.3333, "stages": [{"stage": "CBT 1 (Revised — No GA!)", "duration": "60 min", "totalQ": 75, "totalM": 75, "neg": "1/3 (0.33)", "nature": "Screening (UR/EWS 40%, OBC/SC 30%, ST 25%)", "rows": [["Mathematics", "Combined", "—", "60 min", "Part of 75Q"], ["Mental Ability / Reasoning", "Combined", "—", "60 min", "Part of 75Q"], ["General Science (10th)", "Combined", "—", "60 min", "NO GA/CA!"]], "topics": ["Math: Number System, BODMAS, Fractions, LCM/HCF, Ratio, %, Mensuration, Work/Time, TSD, SI/CI, P&L, Algebra, Geo/Trig", "Mental Ability: Analogies, Series, Coding, Syllogism, Venn, DI, Conclusions, Classification", "General Science: Class 10 CBSE Physics, Chemistry & Life Sciences"]}, {"stage": "CBT 2 (Part A Merit + Part B Qualifying)", "duration": "150 min (90m + 60m)", "totalQ": 175, "totalM": 175, "neg": "1/3 (0.33)", "nature": "Part A = 50% Final Merit · Part B = 35% Qual.", "rows": [["Part A: Math + Reasoning + Basic Sci & Engg", 100, 100, "90 min", "50% Final Weight"], ["Part B: Relevant Trade (ITI/Diploma)", 75, 75, "60 min", "Qualifying (35% all)"]], "topics": ["Basic Science & Engineering: Engg Drawing, Units/Measurements, Mass/Weight/Density, Work/Power/Energy, Speed/Velocity, Heat/Temp, Basic Electricity, Levers & Simple Machines, Safety/Health, IT Literacy, Environment", "Part B Trade: Official DGT syllabus for opted trade (Electrician, Fitter, Electronics, Mech, etc.)", "CBAT (50% Final Weight!): 5 Test Batteries (~71 min), min 42 T-score in EACH battery, zero negative marking, A1 medical eye check"]}]}];
+
+// ===================== RPG STAGES (ZERO -> OFFICER) =====================
+const RPG_STAGES = [
+  {minXP:0,    stage:0, title:"Unawakened Recruit",    sub:"Starting from zero. Day 1 discipline unlocks everything.", color:"#64748b", emblem:"R0"},
+  {minXP:300,  stage:1, title:"Foundation Builder",    sub:"Tables, grammar & routine locked in before 7 AM.",       color:"#06b6d4", emblem:"F1"},
+  {minXP:900,  stage:2, title:"Speed Tactician",       sub:"Puzzles & DI cracking cleanly under sectional timers.",  color:"#6366f1", emblem:"T2"},
+  {minXP:2000, stage:3, title:"Mains Strategist",      sub:"Banking awareness, descriptive & accuracy above 85%.",   color:"#f59e0b", emblem:"M3"},
+  {minXP:4000, stage:4, title:"Finalist Contender",    sub:"Interview-ready posture, mock peak & physical stamina.", color:"#f43f5e", emblem:"C4"},
+  {minXP:7500, stage:5, title:"Selected Officer",      sub:"Consistent working-pro mastery across exam stages.",     color:"#10b981", emblem:"O5"}
+];
+
+function getStageForXP(xp){
+  let s = RPG_STAGES[0];
+  for (const st of RPG_STAGES) if (xp >= st.minXP) s = st;
+  return s;
+}
+function nextStageForXP(xp){
+  return RPG_STAGES.find(st => st.minXP > xp) || null;
+}
+function svgAvatarData(stageObj){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${stageObj.color}" stop-opacity="0.35"/><stop offset="100%" stop-color="#090d16"/></linearGradient></defs>
+    <rect width="200" height="200" fill="url(#g)"/>
+    <polygon points="100,20 165,58 165,134 100,174 35,134 35,58" fill="none" stroke="${stageObj.color}" stroke-width="4" opacity=".8"/>
+    <circle cx="100" cy="82" r="24" fill="${stageObj.color}" opacity=".9"/>
+    <path d="M58 148c4-28 24-40 42-40s38 12 42 40" fill="${stageObj.color}" opacity=".75"/>
+    <rect x="64" y="156" width="72" height="22" rx="6" fill="#090d16" opacity=".85" stroke="${stageObj.color}"/>
+    <text x="100" y="171" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="11" font-weight="800">STAGE ${stageObj.stage} · ${stageObj.emblem}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+// ===================== STATE (ZERO DEFAULT PERSONAL DATA) =====================
+const STATE_KEY = "ascend_client_state_v1";
+const BRAND_KEY = "ascend_brand_v1";
+const CATALOG_KEY = "ascend_exam_catalog_v1";
+const BROADCAST_KEY = "ascend_broadcasts_v1";
+
+function loadExams(){
+  try {
+    const custom = JSON.parse(localStorage.getItem(CATALOG_KEY));
+    if (Array.isArray(custom) && custom.length) return custom;
+  } catch(e){}
+  return DEFAULT_EXAMS;
+}
+function loadBrand(){
+  const def = {name:"AscendExam OS", logoText:"A", accent:"#6366f1"};
+  try { return {...def, ...JSON.parse(localStorage.getItem(BRAND_KEY)||"{}")}; } catch(e){ return def; }
+}
+function defaultState(){
+  return {
+    profile: {name:"", xp:0, coins:0, streak:0, lastStudyDate:"", studyMinsToday:0, studyLogDate:"", geminiKey:"", openaiUrl:"", openaiKey:"", firebaseCfg:""},
+    schedule: {
+      workStart:"07:00", workEnd:"18:30",
+      sleepHours:6.5, wakeTime:"05:30",
+      workoutMin:20, meditationMin:15, dinnerMin:30,
+      dayMode:"weekday",
+      customTasks:[],
+      doneToday:{date:"", ids:[]}
+    },
+    appliedExams: [],       // {id, name, priority, appliedDate, regNo, status, targetPrelims, targetMains, notes, custom}
+    topicDone: {},          // {"sbi-clerk::0::0": {done:true, nextRev:"YYYY-MM-DD", step:1}}
+    customTopics: {},       // {"sbi-clerk::0": ["My custom topic"]}
+    mocks: [],              // {id, examId, stage, date, score, max, correct, wrong, acc, errConcept, errCalc, errSilly, errTime, note}
+    caLogs: [],             // {id, date, cat, title, note}
+    targets: [],            // {id, date, text, done}
+    health: {
+      startWeight:"", currentWeight:"", goalWeight:"", heightCm:"",
+      dailyCaloriesTarget:"", dailyProteinTarget:"", dailyWaterLiters:"3",
+      waterToday:0, waterDate:"",
+      workouts:[],          // {id, date, type, duration, note}
+      meditations:[],       // {id, date, mode, mins}
+      weights:[],           // {date, kg}
+      sleepLogs:[]          // {date, hrs, quality}
+    },
+    rewards: [],            // {id, title, cost, claimed}
+    chatHistory: [],        // {role, text, ts}
+    vaultMeta: []           // {id, name, type, examTag, stageTag, size, date}
+  };
+}
+function loadState(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATE_KEY));
+    if (!raw) return defaultState();
+    const d = defaultState();
+    return {
+      ...d, ...raw,
+      profile:{...d.profile, ...(raw.profile||{})},
+      schedule:{...d.schedule, ...(raw.schedule||{})},
+      health:{...d.health, ...(raw.health||{})}
+    };
+  } catch(e){ return defaultState(); }
+}
+let EXAMS = loadExams();
+let BRAND = loadBrand();
+let S = loadState();
+let currentView = "dashboard";
+let openGroups = {Banking:true, "Insurance & Regulatory":true, SSC:false, Railways:false};
+let activeExamStageIdx = {};
+
+function save(){ localStorage.setItem(STATE_KEY, JSON.stringify(S)); updateTopBar(); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function addDays(dateStr, n){ const d = new Date(dateStr+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display="none",2800); }
+function awardXP(xp, coins=0, studyMins=0){
+  S.profile.xp += xp; S.profile.coins += coins;
+  const td = todayStr();
+  if (S.profile.lastStudyDate !== td){
+    S.profile.streak = (S.profile.lastStudyDate === addDays(td,-1)) ? S.profile.streak+1 : 1;
+    S.profile.lastStudyDate = td;
+  }
+  if (S.profile.studyLogDate !== td){ S.profile.studyLogDate = td; S.profile.studyMinsToday = 0; }
+  S.profile.studyMinsToday += studyMins;
+  save();
+}
+function esc(str){ return String(str||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+
+// ===================== INDEXEDDB FOR FILES/VIDEOS/AVATARS =====================
+const DB_NAME = "ascend_vault_db_v1";
+function openDB(){
+  return new Promise((res,rej)=>{
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains("files")) db.createObjectStore("files", {keyPath:"id"});
+      if (!db.objectStoreNames.contains("avatars")) db.createObjectStore("avatars", {keyPath:"stage"});
+    };
+    req.onsuccess = e => res(e.target.result);
+    req.onerror = e => rej(e.target.error);
+  });
+}
+async function idbPut(store, obj){
+  const db = await openDB();
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(store,"readwrite"); tx.objectStore(store).put(obj);
+    tx.oncomplete = ()=>res(true); tx.onerror = e=>rej(e.target.error);
+  });
+}
+async function idbGet(store, key){
+  const db = await openDB();
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(store,"readonly"); const r = tx.objectStore(store).get(key);
+    r.onsuccess = ()=>res(r.result); r.onerror = e=>rej(e.target.error);
+  });
+}
+async function idbDel(store, key){
+  const db = await openDB();
+  return new Promise((res,rej)=>{
+    const tx = db.transaction(store,"readwrite"); tx.objectStore(store).delete(key);
+    tx.oncomplete = ()=>res(true); tx.onerror = e=>rej(e.target.error);
+  });
+}
+async function getStageAvatarUrl(stageIdx){
+  try {
+    const rec = await idbGet("avatars", stageIdx);
+    if (rec && rec.dataUrl) return rec.dataUrl;
+  } catch(e){}
+  return svgAvatarData(RPG_STAGES[stageIdx] || RPG_STAGES[0]);
+}
+
+// ===================== DYNAMIC SCHEDULE CALCULATOR =====================
+function hhmmToMin(s){ const [h,m] = (s||"00:00").split(":").map(Number); return (h*60+m)%1440; }
+function minToHHMM(m){
+  m = ((Math.round(m)%1440)+1440)%1440;
+  const h = Math.floor(m/60), mm = m%60;
+  const ap = h>=12 ? "PM" : "AM";
+  const h12 = h%12===0 ? 12 : h%12;
+  return `${h12}:${String(mm).padStart(2,'0')} ${ap}`;
+}
+function fmtDur(m){ const h=Math.floor(m/60), mm=Math.round(m%60); return h>0 ? `${h}h ${mm?mm+'m':''}`.trim() : `${mm}m`; }
+
+function computeSchedule(){
+  const cfg = S.schedule;
+  const workS = hhmmToMin(cfg.workStart || "07:00");
+  const workE = hhmmToMin(cfg.workEnd || "18:30");
+  const wake = hhmmToMin(cfg.wakeTime || "05:30");
+  const sleepM = Math.round((parseFloat(cfg.sleepHours)||6.5)*60);
+  const bed = (wake - sleepM + 1440) % 1440;
+  const workDur = (workE - workS + 1440) % 1440;
+  const morningWindow = (workS - wake + 1440) % 1440;
+  const eveningWindow = (bed - workE + 1440) % 1440;
+  const workoutM = Math.max(0, Math.min(90, parseInt(cfg.workoutMin)||0));
+  const medM = Math.max(0, Math.min(60, parseInt(cfg.meditationMin)||0));
+  const dinnerM = Math.max(15, Math.min(60, parseInt(cfg.dinnerMin)||30));
+
+  const slots = [];
+  if (cfg.dayMode === "sunday") {
+    slots.push({id:"sun-sleep",start:bed,end:wake,cat:"sleep",title:"Recovery Sleep",detail:`Exact ${fmtDur(sleepM)} sleep window for memory & muscle repair.`,mins:sleepM});
+    let t = wake;
+    slots.push({id:"sun-wake",start:t,end:t+20,cat:"health",title:"Hydrate + Mobility + Protein Breakfast",detail:"500ml water, stretching, calm start before mock test.",mins:20}); t+=20;
+    slots.push({id:"sun-mock",start:t,end:t+90,cat:"study",title:"Full-Length Sunday Mock Test",detail:"Exam-hall timing, zero interruptions, sectional locks ON.",mins:90}); t+=90;
+    slots.push({id:"sun-rev",start:t,end:t+90,cat:"study",title:"Deep Mock Analysis & Error Log",detail:"Label every mistake: Concept / Calc / Silly / Time. Fix top 2 weak topics.",mins:90}); t+=90;
+    slots.push({id:"sun-ca",start:t,end:t+60,cat:"study",title:"Weekly Current Affairs + 1-7-30 Revision",detail:"Revise the week's banking, RBI, static GK & vocab log.",mins:60}); t+=60;
+    slots.push({id:"sun-fit",start:t,end:t+workoutM+25,cat:"health",title:"Strength Workout / Cardio / PET Run",detail:"Progressive overload + post-workout protein meal.",mins:workoutM+25});
+    slots.push({id:"sun-med",start:bed-medM-15,end:bed-15,cat:"mind",title:"Guided Meditation / NSDR Reset",detail:"4-7-8 breathwork & weekly reflection before week begins.",mins:medM});
+    slots.push({id:"sun-off",start:bed-15,end:bed,cat:"mind",title:"Digital Sunset & Bag Prep",detail:"Screens off 15 min before sleep.",mins:15});
+    return {slots, sleepM, workDur, morningWindow, eveningWindow, totalStudy:240, bed, wake, workS, workE};
+  }
+
+  // Morning window (Wake -> WorkStart)
+  let t = wake;
+  let mStudy = 0;
+  const prepM = Math.min(15, Math.floor(morningWindow*0.2));
+  const readyM = Math.min(10, Math.floor(morningWindow*0.12));
+  const mWork = Math.min(workoutM, Math.max(0, morningWindow - prepM - readyM - 20));
+  const mBlock = Math.max(0, morningWindow - prepM - mWork - readyM);
+  slots.push({id:"m-wake",start:t,end:t+prepM,cat:"health",title:"Wake, Hydrate & Breathwork",detail:"500ml water + soaked nuts/fruit, 5 min box breathing & posture stretch.",mins:prepM}); t+=prepM;
+  if (mBlock > 0){
+    slots.push({id:"m-study1",start:t,end:t+mBlock,cat:"study",title:"Deep Study Block 1 (High Retention)",detail:"Daily Current Affairs + Banking/Static GK OR 15m Calc Drill + Arithmetic concept.",mins:mBlock}); t+=mBlock; mStudy+=mBlock;
+  }
+  if (mWork > 0){
+    slots.push({id:"m-workout",start:t,end:t+mWork,cat:"health",title:"Morning Body Transformation Workout",detail:"Strength / Calisthenics progressive overload (push-ups, rows, squats, core).",mins:mWork}); t+=mWork;
+  }
+  if (readyM > 0){
+    slots.push({id:"m-ready",start:t,end:t+readyM,cat:"health",title:"Cool-down, Shake & Work Prep",detail:"High-calorie protein breakfast/shake, pack water & leave on time.",mins:readyM}); t+=readyM;
+  }
+
+  // Untouched Working Hours
+  slots.push({id:"work-blk",start:workS,end:workE,cat:"work",title:`Work / Commute Hours (UNTOUCHED · ${fmtDur(workDur)})`,detail:"Protected working hours — zero forced study blocks. Focus at work.",mins:workDur});
+
+  // Evening window (WorkEnd -> Bed)
+  let e = workE;
+  const decompM = Math.min(30, Math.max(10, Math.floor(eveningWindow*0.12)));
+  const windM = 15;
+  const availEve = Math.max(0, eveningWindow - decompM - dinnerM - medM - windM);
+  const b2 = Math.round(availEve * 0.50);
+  const b3 = Math.round(availEve * 0.25);
+  const b4 = Math.max(0, availEve - b2 - b3);
+  const eStudy = b2 + b3 + b4;
+
+  slots.push({id:"e-decomp",start:e,end:e+decompM,cat:"health",title:"Decompress, Shower & Post-Work Fuel",detail:"Reset mind from job stress + high-protein snack (eggs/paneer/sprouts/shake).",mins:decompM}); e+=decompM;
+  if (b2 > 0){
+    slots.push({id:"e-study2",start:e,end:e+b2,cat:"study",title:"Deep Study Block 2 (Core Rotation)",detail:"Mon/Wed/Fri: Quant + DI (50 Qs) · Tue/Thu/Sat: Reasoning & 4–5 timed Puzzles.",mins:b2}); e+=b2;
+  }
+  slots.push({id:"e-dinner",start:e,end:e+dinnerM,cat:"health",title:"Dinner & 10-Min Screen-Free Walk",detail:"Calorie-dense balanced dinner supporting your body transformation target.",mins:dinnerM}); e+=dinnerM;
+  if (b3 > 0){
+    slots.push({id:"e-study3",start:e,end:e+b3,cat:"study",title:"Deep Study Block 3 (English / Extras)",detail:"1 editorial + grammar error log + 20 vocab OR Computer/Insurance/ESI rotation.",mins:b3}); e+=b3;
+  }
+  if (b4 > 0){
+    slots.push({id:"e-study4",start:e,end:e+b4,cat:"study",title:"Deep Study Block 4 (Timed Test + 1–7–30 Revision)",detail:"1 sectional test, update error log, clear today's spaced revision topics.",mins:b4}); e+=b4;
+  }
+  if (medM > 0){
+    slots.push({id:"e-med",start:e,end:e+medM,cat:"mind",title:"Guided Meditation & Relaxation",detail:"4-7-8 breathwork / NSDR body scan to drop cortisol for deep recovery.",mins:medM}); e+=medM;
+  }
+  slots.push({id:"e-wind",start:e,end:e+windM,cat:"mind",title:"Digital Sunset & Tomorrow Micro-Plan",detail:"Write 3 priorities for tomorrow. Phone away before lights out.",mins:windM}); e+=windM;
+
+  // Sleep window
+  slots.push({id:"sleep-blk",start:bed,end:wake,cat:"sleep",title:`Sleep Window (EXACT ${fmtDur(sleepM)})`,detail:"Cool dark room. Deep sleep locks in formulas & triggers muscle growth.",mins:sleepM});
+
+  return {slots, sleepM, workDur, morningWindow, eveningWindow, totalStudy:mStudy+eStudy, mStudy, eStudy, bed, wake, workS, workE};
+}
+
+// ===================== SIDEBAR & NAVIGATION =====================
+function updateTopBar(){
+  const st = getStageForXP(S.profile.xp);
+  document.getElementById("topRank").textContent = `Stage ${st.stage} · ${st.title}`;
+  document.getElementById("topXP").textContent = `${S.profile.xp} XP`;
+  document.getElementById("topCoins").textContent = `${S.profile.coins} Coins`;
+  document.getElementById("topStreak").textContent = `${S.profile.streak}d Streak`;
+  document.getElementById("sbBrand").textContent = BRAND.name || "AscendExam OS";
+  document.getElementById("sbLogo").textContent = (BRAND.logoText || (BRAND.name||"A")[0]).slice(0,2);
+  if (BRAND.accent) document.documentElement.style.setProperty("--accent", BRAND.accent);
+  const lic = (() => { try { return JSON.parse(localStorage.getItem("ascend_active_license_v1")); } catch(e){ return null; } })();
+  document.getElementById("sbTier").textContent = lic ? `${lic.tier} License` : "Client Edition (Clean)";
+  if (S.profile.studyLogDate === todayStr()) {
+    document.getElementById("pomoLogged").textContent = `${S.profile.studyMinsToday}m today`;
+  }
+}
+
+function renderSidebar(){
+  const nav = document.getElementById("sbNav");
+  const core = [
+    ["dashboard", "🏠", "Command Dashboard"],
+    ["schedule",  "⏰", "Schedule Architect"],
+    ["applied",   "🎯", `My Applied Exams (${S.appliedExams.length})`],
+    ["calendar",  "📅", "2026–28 Exam Calendar"],
+    ["daily",     "📰", "Daily CA & Targets"],
+    ["vault",     "📁", `Notes & Video Vault (${S.vaultMeta.length})`],
+    ["mocks",     "📊", "Mocks & Calc Drill"],
+    ["health",    "💪", "Body, Fitness & Mind"],
+    ["ai",        "🤖", "AI Doubt Solver"],
+    ["rewards",   "🏆", "RPG Stages & Rewards"],
+    ["settings",  "⚙️", "Sync, License & Settings"]
+  ];
+  let html = `<div class="sb-group">Workspace</div>`;
+  for (const [id, icon, label] of core){
+    html += `<div class="sb-item ${currentView===id?'active':''}" onclick="go('${id}')"><span>${icon}</span><span>${esc(label)}</span></div>`;
+  }
+
+  const cats = [...new Set(EXAMS.map(e=>e.category))];
+  for (const cat of cats){
+    const list = EXAMS.filter(e=>e.category===cat);
+    const isOpen = openGroups[cat] !== false;
+    html += `<div class="sb-group" onclick="openGroups['${esc(cat)}']=!openGroups['${esc(cat)}'];renderSidebar()"><span>${esc(cat)} (${list.length})</span><span>${isOpen?'▾':'▸'}</span></div>`;
+    if (isOpen){
+      for (const ex of list){
+        const app = S.appliedExams.find(a=>a.id===ex.id);
+        const cls = `sb-item ${currentView==='exam:'+ex.id?'active':''} ${app?(app.priority==='Main'?'main-target':'applied'):''}`;
+        const pct = examProgressPct(ex);
+        html += `<div class="${cls}" onclick="go('exam:${ex.id}')"><span class="dot"></span><span>${esc(ex.short||ex.name)}</span><span class="badge-mini tabular">${pct}%</span></div>`;
+      }
+    }
+  }
+  nav.innerHTML = html;
+}
+
+function examProgressPct(ex){
+  let total=0, done=0;
+  ex.stages.forEach((st,si)=>{
+    const custom = S.customTopics[`${ex.id}::${si}`] || [];
+    const len = (st.topics||[]).length + custom.length;
+    total += len;
+    for (let ti=0;ti<len;ti++) if (S.topicDone[`${ex.id}::${si}::${ti}`]?.done) done++;
+  });
+  return total ? Math.round(done/total*100) : 0;
+}
+
+function go(viewId){
+  currentView = viewId;
+  document.getElementById("sidebar").classList.remove("open");
+  renderSidebar();
+  renderView();
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("ascend_theme", document.body.classList.contains("light") ? "light" : "dark");
+}
+if (localStorage.getItem("ascend_theme") === "light") document.body.classList.add("light");
+
+// ===================== VIEWS =====================
+async function renderView(){
+  const v = document.getElementById("view");
+  const titleEl = document.getElementById("pageTitle");
+  if (currentView === "dashboard") { titleEl.textContent = "Command Dashboard"; return renderDashboard(v); }
+  if (currentView === "schedule")  { titleEl.textContent = "Schedule Architect (Custom Working Hours)"; return renderSchedule(v); }
+  if (currentView === "applied")   { titleEl.textContent = "My Applied Exams & Custom Plans"; return renderApplied(v); }
+  if (currentView === "calendar")  { titleEl.textContent = "2026–28 Upcoming Exams Directory"; return renderCalendar(v); }
+  if (currentView === "daily")     { titleEl.textContent = "Daily Current Affairs & Target Path"; return renderDaily(v); }
+  if (currentView === "vault")     { titleEl.textContent = "Notes, PDFs & Video Vault (Offline)"; return renderVault(v); }
+  if (currentView === "mocks")     { titleEl.textContent = "Mock Tests, Negative Calc & Speed Drill"; return renderMocks(v); }
+  if (currentView === "health")    { titleEl.textContent = "Body Transformation, Fitness & Meditation"; return renderHealth(v); }
+  if (currentView === "ai")        { titleEl.textContent = "AI Doubt Solver (Gemini / OpenAI / Offline)"; return renderAI(v); }
+  if (currentView === "rewards")   { titleEl.textContent = "Zero → Officer RPG Stages & Rewards"; return renderRewards(v); }
+  if (currentView === "settings")  { titleEl.textContent = "Sync, License, Backup & Settings"; return renderSettings(v); }
+  if (currentView.startsWith("exam:")) {
+    const id = currentView.slice(5);
+    const ex = EXAMS.find(e=>e.id===id);
+    if (ex) { titleEl.textContent = ex.name; return renderExamPage(v, ex); }
+  }
+  go("dashboard");
+}
+
+// 1. DASHBOARD
+async function renderDashboard(v){
+  const st = getStageForXP(S.profile.xp);
+  const nxt = nextStageForXP(S.profile.xp);
+  const xpPct = nxt ? Math.min(100, Math.round((S.profile.xp - st.minXP)/(nxt.minXP - st.minXP)*100)) : 100;
+  const avUrl = await getStageAvatarUrl(st.stage);
+  const sch = computeSchedule();
+  const td = todayStr();
+  const revDue = Object.entries(S.topicDone).filter(([k,val])=>val.done && val.nextRev && val.nextRev <= td).length;
+  const broadcasts = (() => { try { return JSON.parse(localStorage.getItem(BROADCAST_KEY)||"[]"); } catch(e){ return []; } })();
+
+  const wDiff = (S.health.currentWeight && S.health.goalWeight)
+    ? `${S.health.currentWeight} → ${S.health.goalWeight} kg` : "Not set";
+
+  v.innerHTML = `
+    <div class="hero-banner">
+      <div class="avatar-box"><img src="${avUrl}" alt="Stage Avatar" /></div>
+      <div style="flex:1;min-width:220px;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+          <span class="chip chip-indigo">STAGE ${st.stage} / 5</span>
+          <span class="chip">${S.profile.name ? esc(S.profile.name) : "Aspirant (Set name in Settings)"}</span>
+        </div>
+        <h2 style="font-size:1.5rem;font-weight:850;letter-spacing:-.02em;">${st.title}</h2>
+        <p class="small muted">${st.sub}</p>
+        <div style="display:flex;justify-content:space-between;font-size:.76rem;margin-top:8px;">
+          <span class="tabular"><strong>${S.profile.xp} XP</strong></span>
+          <span class="muted tabular">${nxt ? `${nxt.minXP - S.profile.xp} XP to Stage ${nxt.stage}: ${nxt.title}` : "MAX OFFICER RANK"}</span>
+        </div>
+        <div class="progress"><span style="width:${xpPct}%"></span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button class="btn btn-primary btn-sm" onclick="go('schedule')">⏰ Open Today's Plan</button>
+        <button class="btn btn-emerald btn-sm" onclick="go('applied')">+ Add Applied Exam</button>
+        <button class="btn btn-sm" onclick="go('rewards')">🖼 Customize Avatar</button>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:16px;">
+      <div class="card"><div class="xs muted">DAILY STUDY CAPACITY</div><div class="kpi tabular" style="color:#34d399;">${fmtDur(sch.totalStudy)}</div><div class="xs muted">Work ${S.schedule.workStart}–${S.schedule.workEnd} untouched · Sleep ${fmtDur(sch.sleepM)}</div></div>
+      <div class="card"><div class="xs muted">APPLIED EXAMS</div><div class="kpi tabular">${S.appliedExams.length}</div><div class="xs muted">${S.appliedExams.filter(a=>a.priority==='Main').length} Main · ${S.appliedExams.filter(a=>a.priority!=='Main').length} Backups</div></div>
+      <div class="card"><div class="xs muted">MOCKS LOGGED</div><div class="kpi tabular">${S.mocks.length}</div><div class="xs muted">${S.mocks.length ? 'Avg Acc: ' + Math.round(S.mocks.reduce((a,b)=>a+(b.acc||0),0)/S.mocks.length)+'%' : 'Take baseline diagnostic'}</div></div>
+      <div class="card"><div class="xs muted">1–7–30 REVISION DUE</div><div class="kpi tabular" style="color:${revDue?'#fbbf24':'#94a3b8'};">${revDue}</div><div class="xs muted">Weight Goal: ${esc(wDiff)}</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>First 7 Days Launch Checklist <span class="chip chip-cyan">Zero → Momentum</span></h3>
+        ${[
+          ["Check age & qualification for target Bank/Insurance/SSC/Railway exams", 1],
+          ["Set Working Hours, Sleep (6h 30m) & Wake Time in Schedule Architect", 2],
+          ["Pick 1 Main Exam + 2 Backups in My Applied Exams", 3],
+          ["Take 1 un-prepped diagnostic mock & log baseline score", 4],
+          ["Set Body Transformation target weight & daily water/workout plan", 5],
+          ["Complete first 25m Pomodoro + add today's Current Affairs note", 6],
+          ["Start Arithmetic (%, Ratio), Grammar & Daily Puzzles", 7]
+        ].map(([txt,i])=>{
+          const key = `first7::${i}`;
+          const ck = !!S.topicDone[key]?.done;
+          return `<div class="check-item ${ck?'checked':''}" onclick="toggleSimpleCheck('${key}',25,10)"><input type="checkbox" ${ck?'checked':''} onclick="event.stopPropagation();toggleSimpleCheck('${key}',25,10)" /><span class="txt small">${txt}</span></div>`;
+        }).join("")}
+      </div>
+
+      <div class="card">
+        <h3>Live Admin Broadcasts & Alerts <span class="chip chip-green">${broadcasts.length} live</span></h3>
+        ${broadcasts.length ? broadcasts.slice(0,5).map(b=>`
+          <div style="padding:10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;gap:6px;">
+              <strong class="small">${esc(b.title)}</strong>
+              <span class="chip chip-amber">${esc(b.category||'Alert')}</span>
+            </div>
+            <div class="xs muted" style="margin-top:3px;">${esc(b.body)}</div>
+            <div class="xs muted" style="margin-top:4px;">${esc(b.date||'')}</div>
+          </div>`).join("") : `
+          <div class="empty"><strong>No Admin Broadcasts Yet</strong>Publish live CA alerts & official exam notices from <b>admin-portal.html</b> (or import a sync bundle in Settings).</div>
+        `}
+        <h3 style="margin-top:16px;">Your Applied Exams Quick Jump</h3>
+        ${S.appliedExams.length ? S.appliedExams.map(a=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;" onclick="go('${EXAMS.some(e=>e.id===a.id)?'exam:'+a.id:'applied'}')">
+            <div><strong class="small">${esc(a.name)}</strong><div class="xs muted">${esc(a.priority||'Backup')} · ${esc(a.status||'Applied')}</div></div>
+            <span class="chip chip-indigo">${esc(a.targetPrelims||'TBD')}</span>
+          </div>`).join("") : `<div class="empty"><strong>Clean Start — 0 Exams Added</strong>Select any exam in the sidebar (e.g., SBI Clerk, LIC AAO, SSC CGL) and click <b>Mark as Applied</b>.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function toggleSimpleCheck(key, xp=20, coins=5){
+  const cur = !!S.topicDone[key]?.done;
+  S.topicDone[key] = {done:!cur, nextRev:!cur ? addDays(todayStr(),1) : null, step:!cur ? 1 : 0};
+  if (!cur) { awardXP(xp, coins, 0); toast(`+${xp} XP · +${coins} Coins!`); } else save();
+  renderView();
+}
+
+// 2. SCHEDULE ARCHITECT (BEFORE 7 AM + AFTER 6:30 PM + 6h 30m SLEEP)
+function renderSchedule(v){
+  const c = S.schedule;
+  const sch = computeSchedule();
+  const td = todayStr();
+  if (c.doneToday?.date !== td) c.doneToday = {date:td, ids:[]};
+  const sumMin = sch.sleepM + sch.workDur + sch.morningWindow + sch.eveningWindow;
+  const is24h = Math.abs(sumMin - 1440) <= 1;
+
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Customize Your Working Hours, Sleep & Study Window <span class="chip ${is24h?'chip-green':'chip-rose'} tabular">24h Check: ${fmtDur(sumMin)}</span></h3>
+      <p class="small muted" style="margin-bottom:12px;">Change any number below — every morning (before work) and evening (after work) block recalculates instantly while leaving your working hours untouched.</p>
+      <div class="form-row">
+        <div><label>Work Start (Off-Limits)</label><input type="time" value="${c.workStart}" onchange="S.schedule.workStart=this.value;save();renderView()"></div>
+        <div><label>Work End (Off-Limits)</label><input type="time" value="${c.workEnd}" onchange="S.schedule.workEnd=this.value;save();renderView()"></div>
+        <div><label>Sleep Hours (exact)</label><input type="number" step="0.5" min="4" max="10" value="${c.sleepHours}" onchange="S.schedule.sleepHours=this.value;save();renderView()"></div>
+        <div><label>Wake Time</label><input type="time" value="${c.wakeTime}" onchange="S.schedule.wakeTime=this.value;save();renderView()"></div>
+        <div><label>Workout (min)</label><input type="number" min="0" max="90" value="${c.workoutMin}" onchange="S.schedule.workoutMin=this.value;save();renderView()"></div>
+        <div><label>Meditation (min)</label><input type="number" min="0" max="60" value="${c.meditationMin}" onchange="S.schedule.meditationMin=this.value;save();renderView()"></div>
+        <div><label>Dinner + Walk (min)</label><input type="number" min="15" max="60" value="${c.dinnerMin}" onchange="S.schedule.dinnerMin=this.value;save();renderView()"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn ${c.dayMode==='weekday'?'btn-primary':''} btn-sm" onclick="S.schedule.dayMode='weekday';save();renderView()">Mon–Sat (Working Day)</button>
+        <button class="btn ${c.dayMode==='sunday'?'btn-primary':''} btn-sm" onclick="S.schedule.dayMode='sunday';save();renderView()">Sunday (Mock Sprint)</button>
+        <span class="chip chip-cyan tabular">Before Work: ${fmtDur(sch.morningWindow)}</span>
+        <span class="chip chip-indigo tabular">After Work: ${fmtDur(sch.eveningWindow)}</span>
+        <span class="chip chip-green tabular">Net Focused Study: ${fmtDur(sch.totalStudy)}</span>
+        <span class="chip chip-amber tabular">Bedtime: ${minToHHMM(sch.bed)} → Wake: ${minToHHMM(sch.wake)}</span>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>${c.dayMode==='weekday'?'Today’s Working-Pro Routine (Check to earn XP)':'Sunday Full Mock & Revision Plan'}</h3>
+        ${sch.slots.map(sl=>{
+          const done = c.doneToday.ids.includes(sl.id);
+          const canCheck = sl.cat !== "work" && sl.cat !== "sleep";
+          return `<div class="slot ${sl.cat} ${done?'done':''}">
+            <div class="slot-time tabular">${minToHHMM(sl.start)} – ${minToHHMM(sl.end)}<div class="xs muted">${fmtDur(sl.mins)}</div></div>
+            <div class="slot-body">
+              <div class="slot-title" style="font-weight:700;font-size:.88rem;">${esc(sl.title)}</div>
+              <div class="xs muted">${esc(sl.detail)}</div>
+            </div>
+            ${canCheck ? `<input type="checkbox" ${done?'checked':''} onchange="toggleSlotDone('${sl.id}',${sl.cat==='study'?sl.mins:0})" style="width:18px;height:18px;accent-color:var(--emerald);cursor:pointer;" />` : `<span class="chip">${sl.cat==='work'?'OFF LIMITS':'SLEEP'}</span>`}
+          </div>`;
+        }).join("")}
+      </div>
+
+      <div class="card">
+        <h3>Custom Time Blocks & Subject Rotation</h3>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead><tr><th>Day</th><th>Block 2 (Main)</th><th>Block 3 (Secondary)</th></tr></thead>
+            <tbody>
+              <tr><td>Mon / Wed / Fri</td><td>Quant + DI (50+ Qs)</td><td>English Editorial + 20 Vocab</td></tr>
+              <tr><td>Tue / Thu / Sat</td><td>Reasoning + 4–5 Puzzles</td><td>Computer / Insurance / Banking / Science</td></tr>
+              <tr><td>Sunday</td><td>Full Mock (Timed)</td><td>Error Log + Weekly CA + 1–7–30 Rev</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Add Your Own Custom Block</h3>
+        <div class="form-row">
+          <div><label>Time Label</label><input id="ctTime" placeholder="e.g. 6:30–6:45 AM" /></div>
+          <div><label>Task Title</label><input id="ctTitle" placeholder="e.g. 15m Tables & Squares" /></div>
+        </div>
+        <button class="btn btn-emerald btn-sm" onclick="addCustomTask()">+ Add Custom Task</button>
+        <div style="margin-top:12px;">
+          ${c.customTasks.length ? c.customTasks.map(tk=>`
+            <div class="check-item ${tk.done?'checked':''}">
+              <input type="checkbox" ${tk.done?'checked':''} onchange="toggleCustomTask('${tk.id}')" />
+              <span class="txt small" style="flex:1;"><strong>${esc(tk.time)}</strong> · ${esc(tk.title)}</span>
+              <button class="btn btn-rose btn-sm" onclick="delCustomTask('${tk.id}')">✕</button>
+            </div>`).join("") : `<div class="empty">No custom blocks added yet.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleSlotDone(id, mins){
+  const arr = S.schedule.doneToday.ids;
+  const idx = arr.indexOf(id);
+  if (idx>=0){ arr.splice(idx,1); save(); }
+  else { arr.push(id); awardXP(mins>0?40:20, mins>0?15:8, mins); toast(mins>0?`Study block cleared! +40 XP · ${mins}m logged`:`Routine habit done! +20 XP`); }
+  renderView();
+}
+function addCustomTask(){
+  const time = document.getElementById("ctTime").value.trim();
+  const title = document.getElementById("ctTitle").value.trim();
+  if (!title) return toast("Enter a task title");
+  S.schedule.customTasks.push({id:uid(), time:time||"Flexible", title, done:false});
+  save(); renderView();
+}
+function toggleCustomTask(id){
+  const t = S.schedule.customTasks.find(x=>x.id===id); if (!t) return;
+  t.done = !t.done; if (t.done) awardXP(20,5,0); else save(); renderView();
+}
+function delCustomTask(id){ S.schedule.customTasks = S.schedule.customTasks.filter(x=>x.id!==id); save(); renderView(); }
+
+// 3. APPLIED EXAMS & CUSTOM PLANS
+function renderApplied(v){
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Add Applied Exam or Custom Exam Plan</h3>
+      <div class="form-row">
+        <div><label>Pick Official Exam (or Custom)</label>
+          <select id="apSelect" onchange="if(this.value!=='__custom'){const e=EXAMS.find(x=>x.id===this.value);document.getElementById('apName').value=e?e.name:'';}">
+            <option value="__custom">— Custom / Other Exam (e.g. State PSC, EPFO, SEBI) —</option>
+            ${EXAMS.map(e=>`<option value="${e.id}">${esc(e.name)} (${esc(e.category)})</option>`).join("")}
+          </select>
+        </div>
+        <div><label>Exam Name</label><input id="apName" placeholder="e.g. SBI Clerk 2027" /></div>
+        <div><label>Priority</label><select id="apPrio"><option>Main</option><option>Backup</option><option>Safety Net</option></select></div>
+        <div><label>Status</label><select id="apStatus"><option>Planning</option><option>Applied</option><option>Admit Card Out</option><option>Prelims Done</option><option>Mains Done</option></select></div>
+        <div><label>Application / Target Date</label><input id="apDate" type="date" /></div>
+        <div><label>Reg / Roll No (Optional)</label><input id="apReg" placeholder="Keep private locally" /></div>
+      </div>
+      <div class="form-row">
+        <div><label>Target Prelims / Tier 1</label><input id="apPre" placeholder="e.g. Sep 2027" /></div>
+        <div><label>Target Mains / Tier 2</label><input id="apMains" placeholder="e.g. Nov 2027" /></div>
+        <div><label>Notes / Eligibility Check</label><input id="apNotes" placeholder="Age/degree/fee status..." /></div>
+      </div>
+      <button class="btn btn-emerald" onclick="addAppliedExam()">+ Save to My Applied Exams</button>
+    </div>
+
+    <div class="card">
+      <h3>Tracked Applications (${S.appliedExams.length})</h3>
+      ${S.appliedExams.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Exam</th><th>Priority</th><th>Status</th><th>Prelims / Mains</th><th>Applied / Reg</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${S.appliedExams.map(a=>`
+                <tr>
+                  <td><strong>${esc(a.name)}</strong><div class="xs muted">${esc(a.notes||'')}</div></td>
+                  <td><span class="chip ${a.priority==='Main'?'chip-amber':'chip-indigo'}">${esc(a.priority)}</span></td>
+                  <td><select onchange="updateAppliedStatus('${a.id}',this.value)" style="width:auto;padding:4px 7px;font-size:.76rem;">
+                    ${["Planning","Applied","Admit Card Out","Prelims Done","Mains Done"].map(st=>`<option ${st===a.status?'selected':''}>${st}</option>`).join("")}
+                  </select></td>
+                  <td class="xs">${esc(a.targetPrelims||'TBD')} / ${esc(a.targetMains||'TBD')}</td>
+                  <td class="xs tabular">${esc(a.appliedDate||'—')}<br>${esc(a.regNo||'')}</td>
+                  <td style="white-space:nowrap;">
+                    ${EXAMS.some(e=>e.id===a.id) ? `<button class="btn btn-sm" onclick="go('exam:${a.id}')">Open Plan</button>` : ''}
+                    <button class="btn btn-rose btn-sm" onclick="delApplied('${a.id}')">✕</button>
+                  </td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : `<div class="empty"><strong>No Exams Logged Yet</strong>Use the form above or click <b>Mark as Applied</b> inside any of the 18 exam sidebar pages.</div>`}
+    </div>
+  `;
+}
+
+function addAppliedExam(){
+  const sel = document.getElementById("apSelect").value;
+  const name = document.getElementById("apName").value.trim();
+  if (!name) return toast("Please enter an exam name");
+  const id = (sel !== "__custom" && !S.appliedExams.some(a=>a.id===sel)) ? sel : "custom-"+uid();
+  S.appliedExams.push({
+    id, name,
+    priority: document.getElementById("apPrio").value,
+    status: document.getElementById("apStatus").value,
+    appliedDate: document.getElementById("apDate").value,
+    regNo: document.getElementById("apReg").value.trim(),
+    targetPrelims: document.getElementById("apPre").value.trim(),
+    targetMains: document.getElementById("apMains").value.trim(),
+    notes: document.getElementById("apNotes").value.trim(),
+    custom: sel === "__custom"
+  });
+  awardXP(30,10,0); toast("Exam added to tracker! +30 XP"); renderSidebar(); renderView();
+}
+function updateAppliedStatus(id, val){ const a=S.appliedExams.find(x=>x.id===id); if(a){a.status=val; save(); toast("Status updated");} }
+function delApplied(id){ S.appliedExams = S.appliedExams.filter(x=>x.id!==id); save(); renderSidebar(); renderView(); }
+
+// 4. DEDICATED EXAM MASTER PAGE (18 SEPARATE SIDEBAR PAGES!)
+function renderExamPage(v, ex){
+  const app = S.appliedExams.find(a=>a.id===ex.id);
+  const pct = examProgressPct(ex);
+  const si = activeExamStageIdx[ex.id] || 0;
+  const stg = ex.stages[si] || ex.stages[0];
+  const customList = S.customTopics[`${ex.id}::${si}`] || [];
+  const allTopics = [...(stg.topics||[]), ...customList];
+
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:16px;border-color:rgba(99,102,241,.3);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:260px;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="chip chip-indigo">${esc(ex.category)}</span>
+            <span class="chip chip-amber">${esc(ex.badge||'Verified')}</span>
+            ${app ? `<span class="chip chip-green">✓ ${esc(app.status)} · ${esc(app.priority)}</span>` : ''}
+          </div>
+          <h2 style="font-size:1.45rem;font-weight:850;margin-bottom:6px;">${esc(ex.name)}</h2>
+          <div class="small muted"><strong>Conducting Body:</strong> ${esc(ex.body)} · <a href="${esc(ex.website)}" target="_blank" rel="noopener">Official Portal ↗</a></div>
+          <div class="small muted" style="margin-top:3px;"><strong>Eligibility:</strong> ${esc(ex.eligibility)}</div>
+          <div class="small" style="margin-top:6px;"><strong>Recent Cycle:</strong> ${esc(ex.lastCycle)}</div>
+          <div class="small" style="color:#fcd34d;margin-top:2px;"><strong>2027–28 Estimate:</strong> ${esc(ex.nextEstimate)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:200px;">
+          <div class="xs muted tabular">SYLLABUS MASTERY: <strong>${pct}%</strong></div>
+          <div class="progress"><span style="width:${pct}%"></span></div>
+          ${app
+            ? `<button class="btn btn-sm" onclick="toggleMainTarget('${ex.id}')">${app.priority==='Main'?'★ Main Target (Switch Backup)':'☆ Set as Main Target'}</button>`
+            : `<button class="btn btn-emerald btn-sm" onclick="quickApply('${ex.id}')">+ Mark as Applied</button>`}
+          <button class="btn btn-primary btn-sm" onclick="go('mocks')">📊 Log Mock Score for ${esc(ex.short)}</button>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--surface2);border-left:3px solid var(--amber);font-size:.83rem;">
+        <strong>Strategy & Key Rule:</strong> ${esc(ex.strategyNote)}<br>
+        <span class="muted"><strong>Merit Rule:</strong> ${esc(ex.meritRule)} · <strong>Negative Marking:</strong> ${esc(ex.negativeRule)}</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Complete Stage-by-Stage Exam Pattern Tables (${ex.stages.length} Stage${ex.stages.length>1?'s':''})</h3>
+      ${ex.stages.map((st, idx)=>`
+        <div style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+            <strong style="color:#a5b4fc;font-size:.93rem;">Stage ${idx+1}: ${esc(st.stage)}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="chip tabular">Total Q: ${esc(st.totalQ)}</span>
+              <span class="chip tabular">Total Marks: ${esc(st.totalM)}</span>
+              <span class="chip tabular">Duration: ${esc(st.duration)}</span>
+              <span class="chip chip-rose">Neg: ${esc(st.neg)}</span>
+            </div>
+          </div>
+          <div class="xs muted" style="margin-bottom:4px;">Nature: ${esc(st.nature)}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Section / Paper</th><th>Questions</th><th>Max Marks</th><th>Time</th><th>Remarks / Rule</th></tr></thead>
+              <tbody>
+                ${st.rows.map(r=>`<tr><td><strong>${esc(r[0])}</strong></td><td class="tabular">${esc(r[1])}</td><td class="tabular">${esc(r[2])}</td><td class="tabular">${esc(r[3])}</td><td class="muted">${esc(r[4])}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <div class="card">
+      <h3>What to Study at Each Stage (Checkable Syllabus + 1–7–30 Revision)</h3>
+      <div class="tabs">
+        ${ex.stages.map((st,idx)=>`<button class="tab ${idx===si?'active':''}" onclick="activeExamStageIdx['${ex.id}']=${idx};renderView()">Stage ${idx+1}: ${esc(st.stage.split('(')[0].trim())}</button>`).join("")}
+      </div>
+      <div>
+        ${allTopics.map((tp,ti)=>{
+          const k = `${ex.id}::${si}::${ti}`;
+          const rec = S.topicDone[k];
+          const ck = !!rec?.done;
+          return `<div class="check-item ${ck?'checked':''}" onclick="toggleTopic('${ex.id}',${si},${ti})">
+            <input type="checkbox" ${ck?'checked':''} onclick="event.stopPropagation();toggleTopic('${ex.id}',${si},${ti})" />
+            <span class="txt small" style="flex:1;">${esc(tp)}</span>
+            ${rec?.nextRev ? `<span class="chip chip-cyan xs tabular">Rev: ${rec.nextRev}</span>` : ''}
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <input id="newTopicInp" placeholder="Add your own custom topic to Stage ${si+1}..." />
+        <button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="addCustomTopic('${ex.id}',${si})">+ Add Topic</button>
+      </div>
+    </div>
+  `;
+}
+
+function quickApply(id){
+  const ex = EXAMS.find(e=>e.id===id); if (!ex) return;
+  if (!S.appliedExams.some(a=>a.id===id)){
+    S.appliedExams.push({id:ex.id,name:ex.name,priority:S.appliedExams.length?'Backup':'Main',status:'Applied',appliedDate:todayStr(),regNo:'',targetPrelims:ex.nextEstimate,targetMains:'',notes:''});
+    awardXP(30,10,0); toast(`Marked ${ex.short} as Applied! +30 XP`); renderSidebar(); renderView();
+  }
+}
+function toggleMainTarget(id){
+  const a = S.appliedExams.find(x=>x.id===id); if (!a) return;
+  a.priority = a.priority==='Main' ? 'Backup' : 'Main'; save(); renderSidebar(); renderView();
+}
+function toggleTopic(exId, si, ti){
+  const k = `${exId}::${si}::${ti}`;
+  const cur = S.topicDone[k];
+  if (cur?.done) { delete S.topicDone[k]; save(); }
+  else { S.topicDone[k] = {done:true, nextRev:addDays(todayStr(),1), step:1}; awardXP(25,8,0); toast("Topic mastered! Next 1-7-30 review tomorrow. +25 XP"); }
+  renderSidebar(); renderView();
+}
+function addCustomTopic(exId, si){
+  const inp = document.getElementById("newTopicInp");
+  const txt = inp.value.trim(); if (!txt) return;
+  const k = `${exId}::${si}`;
+  if (!S.customTopics[k]) S.customTopics[k] = [];
+  S.customTopics[k].push(txt); save(); renderView();
+}
+
+// 5. CALENDAR (2026-28 DIRECTORY)
+function renderCalendar(v){
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Verified Late-2026 Notices & 2027–28 Exam Directory <span class="chip chip-amber">Updated 27 Dec 2026</span></h3>
+      <p class="small muted">As of 27 Dec 2026, official IBPS 2027–28 & SSC 2027 calendars are awaited (typically released Jan 2027). Announced 2026 dates & provisional 2027 estimates are clearly separated below. Admin updates sync live here.</p>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead><tr><th>Exam</th><th>Category</th><th>Recent / Announced Cycle</th><th>2027–28 Estimate</th><th>Pattern</th></tr></thead>
+          <tbody>
+            ${EXAMS.map(e=>`
+              <tr style="cursor:pointer;" onclick="go('exam:${e.id}')">
+                <td><strong>${esc(e.short)}</strong><div class="xs muted">${esc(e.body)}</div></td>
+                <td><span class="chip">${esc(e.category)}</span></td>
+                <td class="small">${esc(e.lastCycle)}</td>
+                <td class="small" style="color:#fcd34d;">${esc(e.nextEstimate)}</td>
+                <td><button class="btn btn-sm">Open →</button></td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>12-Month 2027 Macro Roadmap (Working-Pro Friendly)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Months</th><th>Core Focus</th><th>Target Milestone</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Jan – Feb 2027</strong></td><td>Arithmetic basics, grammar rules, tables to 30, squares to 50, core puzzles</td><td>Diagnostic mock done · concepts clear</td></tr>
+            <tr><td><strong>Mar – Apr 2027</strong></td><td>Finish core syllabus, DI, advanced math (SSC), puzzles</td><td>1 sectional test daily (evening block 4)</td></tr>
+            <tr><td><strong>May – Jun 2027</strong></td><td>Prelims speed, PYQs, banking/insurance/computer awareness</td><td>2 full mocks/week (Sunday + mid-week)</td></tr>
+            <tr><td><strong>Jul – Sep 2027</strong></td><td>Peak exam season: Bank Prelims, CGL Tier 1, Mains bridge</td><td>3–4 mocks/week + aggressive error log</td></tr>
+            <tr><td><strong>Oct – Dec 2027</strong></td><td>Mains, Tier 2, RRB Banks, Descriptive typing, Interviews</td><td>6–12 mo CA revision + final mock polish</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// 6. DAILY CURRENT AFFAIRS & TARGET PATH
+function renderDaily(v){
+  const td = todayStr();
+  const broadcasts = (() => { try { return JSON.parse(localStorage.getItem(BROADCAST_KEY)||"[]"); } catch(e){ return []; } })();
+  v.innerHTML = `
+    <div class="grid g2">
+      <div class="card">
+        <h3>Daily Target Checklist (${td})</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <input id="tgtInp" placeholder="e.g. Solve 4 Floor Puzzles + 20% drills" onkeydown="if(event.key==='Enter')addTarget()" />
+          <button class="btn btn-emerald btn-sm" onclick="addTarget()">+ Add</button>
+        </div>
+        ${S.targets.length ? S.targets.slice().reverse().map(t=>`
+          <div class="check-item ${t.done?'checked':''}">
+            <input type="checkbox" ${t.done?'checked':''} onchange="toggleTarget('${t.id}')" />
+            <span class="txt small" style="flex:1;">${esc(t.text)} <span class="xs muted">(${t.date})</span></span>
+            <button class="btn btn-rose btn-sm" onclick="delTarget('${t.id}')">✕</button>
+          </div>`).join("") : `<div class="empty"><strong>0 Personal Targets Logged</strong>Add your real daily study targets above.</div>`}
+      </div>
+
+      <div class="card">
+        <h3>My Current Affairs Notebook</h3>
+        <div class="form-row">
+          <div><label>Category</label><select id="caCat"><option>Banking & RBI</option><option>Economy & Budget</option><option>National & Schemes</option><option>International</option><option>Awards & Sports</option><option>Science & Defence</option><option>Insurance / IRDAI</option></select></div>
+          <div><label>Date</label><input type="date" id="caDate" value="${td}" /></div>
+        </div>
+        <div style="margin-bottom:8px;"><input id="caTitle" placeholder="Headline / Key fact (e.g. Repo rate decision, scheme launch)" /></div>
+        <div style="margin-bottom:8px;"><textarea id="caNote" rows="2" placeholder="One-line static linkage / exam takeaway..."></textarea></div>
+        <button class="btn btn-primary btn-sm" onclick="addCA()">+ Save CA Note (+15 XP)</button>
+        <div style="margin-top:12px;">
+          ${S.caLogs.length ? S.caLogs.slice().reverse().map(c=>`
+            <div style="padding:9px 11px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);margin-bottom:7px;">
+              <div style="display:flex;justify-content:space-between;gap:6px;"><strong class="small">${esc(c.title)}</strong><span class="chip chip-cyan">${esc(c.cat)}</span></div>
+              <div class="xs muted" style="margin-top:2px;">${esc(c.note)} · ${c.date}</div>
+              <button class="btn btn-rose btn-sm" style="margin-top:6px;" onclick="delCA('${c.id}')">Delete</button>
+            </div>`).join("") : `<div class="empty"><strong>No CA Notes Yet</strong>Log your own real headlines each morning before 7:00 AM.</div>`}
+        </div>
+      </div>
+    </div>
+
+    ${broadcasts.length ? `<div class="card" style="margin-top:16px;"><h3>Admin Live Current Affairs Feed</h3>
+      ${broadcasts.map(b=>`<div style="padding:10px;background:var(--surface2);border-radius:9px;border:1px solid var(--border);margin-bottom:7px;"><strong>${esc(b.title)}</strong> <span class="chip chip-amber">${esc(b.category)}</span><div class="xs muted">${esc(b.body)} · ${esc(b.date)}</div></div>`).join("")}
+    </div>` : ''}
+  `;
+}
+function addTarget(){ const x=document.getElementById("tgtInp").value.trim(); if(!x)return; S.targets.push({id:uid(),date:todayStr(),text:x,done:false}); save(); renderView(); }
+function toggleTarget(id){ const t=S.targets.find(x=>x.id===id); if(!t)return; t.done=!t.done; if(t.done){awardXP(20,8,0);toast("+20 XP Target complete!");}else save(); renderView(); }
+function delTarget(id){ S.targets=S.targets.filter(x=>x.id!==id); save(); renderView(); }
+function addCA(){
+  const title=document.getElementById("caTitle").value.trim(); if(!title) return toast("Enter headline");
+  S.caLogs.push({id:uid(),date:document.getElementById("caDate").value||todayStr(),cat:document.getElementById("caCat").value,title,note:document.getElementById("caNote").value.trim()});
+  awardXP(15,5,0); toast("CA note saved! +15 XP"); renderView();
+}
+function delCA(id){ S.caLogs=S.caLogs.filter(x=>x.id!==id); save(); renderView(); }
+
+// 7. NOTES, PDF & VIDEO VAULT (INDEXEDDB)
+function renderVault(v){
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Upload Notes, PDFs, Images, Audio or Lecture Videos (Stored Privately Offline)</h3>
+      <p class="small muted" style="margin-bottom:10px;">Files are saved directly into your browser's <strong>IndexedDB</strong> — huge capacity, instant offline playback, zero fake sample files.</p>
+      <div class="form-row">
+        <div><label>Select File(s) (PDF, Video MP4/WebM, Img, Audio)</label><input type="file" id="vaultFile" accept="application/pdf,video/*,image/*,audio/*,.txt,.md" /></div>
+        <div><label>Exam Tag</label><select id="vaultExam"><option>Common Core</option>${EXAMS.map(e=>`<option>${esc(e.short)}</option>`).join("")}</select></div>
+        <div><label>Stage / Subject Tag</label><input id="vaultStage" placeholder="e.g. Mains Banking / Quant" /></div>
+      </div>
+      <button class="btn btn-emerald" onclick="uploadVaultFile()">⬆ Upload to Local Vault (+20 XP)</button>
+    </div>
+
+    <div class="card">
+      <h3>Your Vault Library (${S.vaultMeta.length} files)</h3>
+      ${S.vaultMeta.length ? `
+        <div class="grid g3">
+          ${S.vaultMeta.slice().reverse().map(f=>`
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="chip chip-indigo">${f.type.startsWith('video')?'🎬 VIDEO':f.type.includes('pdf')?'📄 PDF':f.type.startsWith('image')?'🖼 IMG':f.type.startsWith('audio')?'🎧 AUDIO':'📝 DOC'}</span>
+                <span class="xs muted tabular">${(f.size/1024/1024).toFixed(2)} MB</span>
+              </div>
+              <strong class="small" style="display:block;word-break:break-word;margin-bottom:4px;">${esc(f.name)}</strong>
+              <div class="xs muted" style="margin-bottom:10px;">${esc(f.examTag)} · ${esc(f.stageTag||'General')} · ${f.date}</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openVaultItem('${f.id}')">Open / Play</button>
+                <button class="btn btn-rose btn-sm" onclick="delVaultItem('${f.id}')">✕</button>
+              </div>
+            </div>`).join("")}
+        </div>` : `<div class="empty"><strong>Vault is Empty</strong>Upload your own coaching PDFs, handwritten note photos, or lecture videos above.</div>`}
+    </div>
+  `;
+}
+
+async function uploadVaultFile(){
+  const inp = document.getElementById("vaultFile");
+  const file = inp.files[0]; if (!file) return toast("Choose a file first");
+  const id = uid();
+  const dataUrl = await new Promise((res,rej)=>{
+    const r = new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error); r.readAsDataURL(file);
+  });
+  await idbPut("files", {id, name:file.name, type:file.type||"application/octet-stream", dataUrl});
+  S.vaultMeta.push({id, name:file.name, type:file.type||"file", examTag:document.getElementById("vaultExam").value, stageTag:document.getElementById("vaultStage").value.trim(), size:file.size, date:todayStr()});
+  awardXP(20,5,0); toast("Saved to IndexedDB vault! +20 XP"); renderSidebar(); renderView();
+}
+async function openVaultItem(id){
+  const rec = await idbGet("files", id);
+  if (!rec) return toast("File missing from IndexedDB");
+  document.getElementById("modalTitle").textContent = rec.name;
+  const body = document.getElementById("modalBody");
+  if (rec.type.startsWith("video")) body.innerHTML = `<video src="${rec.dataUrl}" controls style="width:100%;max-height:70vh;border-radius:10px;"></video>`;
+  else if (rec.type.startsWith("audio")) body.innerHTML = `<audio src="${rec.dataUrl}" controls style="width:100%;"></audio>`;
+  else if (rec.type.startsWith("image")) body.innerHTML = `<img src="${rec.dataUrl}" style="max-width:100%;border-radius:10px;" />`;
+  else if (rec.type.includes("pdf")) body.innerHTML = `<iframe src="${rec.dataUrl}" style="width:100%;height:70vh;border:none;border-radius:10px;"></iframe>`;
+  else body.innerHTML = `<a class="btn btn-primary" href="${rec.dataUrl}" download="${esc(rec.name)}">⬇ Download ${esc(rec.name)}</a>`;
+  document.getElementById("mediaModal").classList.add("open");
+}
+function closeModal(){ document.getElementById("mediaModal").classList.remove("open"); document.getElementById("modalBody").innerHTML=""; }
+async function delVaultItem(id){ await idbDel("files", id); S.vaultMeta = S.vaultMeta.filter(x=>x.id!==id); save(); renderSidebar(); renderView(); }
+
+// 8. MOCKS, NEGATIVE CALCULATOR, 1-7-30 REVISION & 15-MIN CALC DRILL
+function renderMocks(v){
+  const td = todayStr();
+  const revDue = Object.entries(S.topicDone).filter(([k,val])=>val.done && val.nextRev && val.nextRev<=td);
+
+  v.innerHTML = `
+    <div class="grid g2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>Log Real Mock Test + Mistake Breakdown</h3>
+        <div class="form-row">
+          <div><label>Exam</label><select id="mkExam">${EXAMS.map(e=>`<option value="${e.id}">${esc(e.short)}</option>`).join("")}</select></div>
+          <div><label>Stage</label><select id="mkStage"><option>Prelims / Tier 1 / CBT 1</option><option>Mains / Tier 2 / CBT 2</option><option>Sectional Test</option></select></div>
+          <div><label>Date</label><input type="date" id="mkDate" value="${td}" /></div>
+        </div>
+        <div class="form-row">
+          <div><label>Correct</label><input type="number" id="mkCor" placeholder="0" oninput="calcMockPreview()" /></div>
+          <div><label>Wrong</label><input type="number" id="mkWr" placeholder="0" oninput="calcMockPreview()" /></div>
+          <div><label>Marks / Q</label><input type="number" step="0.5" id="mkMpQ" value="1" oninput="calcMockPreview()" /></div>
+          <div><label>Neg Penalty / Wrong</label><input type="number" step="0.01" id="mkNeg" value="0.25" oninput="calcMockPreview()" /></div>
+        </div>
+        <div class="small" id="mkPrev" style="margin-bottom:10px;color:#6ee7b7;">Net Score Preview: —</div>
+        <div class="form-row">
+          <div><label>Concept Errors</label><input type="number" id="mkEC" value="0" /></div>
+          <div><label>Calc Errors</label><input type="number" id="mkEK" value="0" /></div>
+          <div><label>Silly Errors</label><input type="number" id="mkES" value="0" /></div>
+          <div><label>Time Errors</label><input type="number" id="mkET" value="0" /></div>
+        </div>
+        <input id="mkNote" placeholder="Top 2 weak topics to fix this week..." style="margin-bottom:10px;" />
+        <button class="btn btn-emerald" onclick="addMock()">+ Save Mock & Earn 60 XP</button>
+      </div>
+
+      <div class="card">
+        <h3>15-Min Mental Math Speed Drill (Tables · Squares · %)</h3>
+        <p class="xs muted" style="margin-bottom:10px;">Build automatic recall for Simplification, DI & Approximation. No calculator!</p>
+        <div style="text-align:center;padding:22px;background:var(--surface2);border-radius:12px;border:1px solid var(--border);margin-bottom:12px;">
+          <div class="xs muted" id="drillKind">Press Start to generate rapid-fire questions</div>
+          <div style="font-size:2rem;font-weight:850;margin:8px 0;" class="tabular" id="drillQ">17 × 14 = ?</div>
+          <div style="display:flex;gap:8px;max-width:260px;margin:0 auto;">
+            <input id="drillAns" placeholder="Answer" onkeydown="if(event.key==='Enter')checkDrill()" style="text-align:center;font-weight:700;" />
+            <button class="btn btn-primary" onclick="checkDrill()">Check</button>
+          </div>
+          <div class="xs" id="drillMsg" style="margin-top:8px;"></div>
+          <div class="xs muted tabular" style="margin-top:6px;">Score: <strong id="drillScore">0</strong> correct · Streak: <strong id="drillStr">0</strong></div>
+        </div>
+        <button class="btn btn-sm" onclick="nextDrill()">Next Random Question ↻</button>
+
+        <h3 style="margin-top:16px;">1–7–30 Spaced Repetition Queue (${revDue.length} Due)</h3>
+        ${revDue.length ? revDue.slice(0,5).map(([k,val])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--surface2);border-radius:8px;margin-bottom:6px;">
+            <span class="xs">${esc(k.replace(/::/g,' › '))} (Step ${val.step})</span>
+            <button class="btn btn-emerald btn-sm" onclick="markRevised('${k}')">Revised ✓</button>
+          </div>`).join("") : `<div class="xs muted">No topics overdue for revision today! Mark syllabus topics complete inside any exam page to auto-queue 1-7-30 review.</div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Logged Mock History (${S.mocks.length})</h3>
+      ${S.mocks.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Exam / Stage</th><th>Score</th><th>Acc</th><th>Errors (C/K/S/T)</th><th>Note</th><th></th></tr></thead>
+            <tbody>${S.mocks.slice().reverse().map(m=>`
+              <tr>
+                <td class="tabular xs">${m.date}</td>
+                <td><strong>${esc(m.examName)}</strong><div class="xs muted">${esc(m.stage)}</div></td>
+                <td class="tabular"><strong>${m.score}</strong></td>
+                <td class="tabular" style="color:${m.acc>=85?'#34d399':'#fbbf24'};">${m.acc}%</td>
+                <td class="tabular xs">${m.ec}/${m.ek}/${m.es}/${m.et}</td>
+                <td class="xs muted">${esc(m.note)}</td>
+                <td><button class="btn btn-rose btn-sm" onclick="delMock('${m.id}')">✕</button></td>
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : `<div class="empty"><strong>0 Mocks Logged Yet</strong>Target 85–90% accuracy before chasing attempts.</div>`}
+    </div>
+  `;
+  if (!window._drillCur) nextDrill();
+}
+function calcMockPreview(){
+  const c=+document.getElementById("mkCor").value||0, w=+document.getElementById("mkWr").value||0;
+  const mpq=+document.getElementById("mkMpQ").value||1, neg=+document.getElementById("mkNeg").value||0;
+  const score = (c*mpq - w*neg).toFixed(2);
+  const acc = (c+w)>0 ? Math.round(c/(c+w)*100) : 0;
+  document.getElementById("mkPrev").textContent = `Net Score: ${score} · Accuracy: ${acc}% (Penalty: ${(w*neg).toFixed(2)})`;
+}
+function addMock(){
+  const exId = document.getElementById("mkExam").value;
+  const ex = EXAMS.find(e=>e.id===exId);
+  const c=+document.getElementById("mkCor").value||0, w=+document.getElementById("mkWr").value||0;
+  const mpq=+document.getElementById("mkMpQ").value||1, neg=+document.getElementById("mkNeg").value||0;
+  const score = +(c*mpq - w*neg).toFixed(2);
+  const acc = (c+w)>0 ? Math.round(c/(c+w)*100) : 0;
+  S.mocks.push({
+    id:uid(), examId:exId, examName:ex?ex.short:exId, stage:document.getElementById("mkStage").value,
+    date:document.getElementById("mkDate").value||todayStr(), score, correct:c, wrong:w, acc,
+    ec:+document.getElementById("mkEC").value||0, ek:+document.getElementById("mkEK").value||0,
+    es:+document.getElementById("mkES").value||0, et:+document.getElementById("mkET").value||0,
+    note:document.getElementById("mkNote").value.trim()
+  });
+  awardXP(60,20,0); toast("Mock logged! +60 XP · +20 Coins"); renderView();
+}
+function delMock(id){ S.mocks=S.mocks.filter(x=>x.id!==id); save(); renderView(); }
+function markRevised(k){
+  const r = S.topicDone[k]; if(!r) return;
+  const nextStep = r.step===1 ? 7 : r.step===7 ? 30 : 30;
+  r.step = nextStep; r.nextRev = addDays(todayStr(), nextStep);
+  awardXP(25,8,0); toast(`Next revision scheduled in ${nextStep} days! +25 XP`); renderView();
+}
+let _dScore=0,_dStr=0;
+function nextDrill(){
+  const kinds=["table","square","pct"];
+  const k = kinds[Math.floor(Math.random()*kinds.length)];
+  let q="", a=0, lbl="";
+  if (k==="table"){ const x=12+Math.floor(Math.random()*19), y=3+Math.floor(Math.random()*9); q=`${x} × ${y} = ?`; a=x*y; lbl="Multiplication Table (12–30)"; }
+  else if (k==="square"){ const x=11+Math.floor(Math.random()*40); q=`${x}² = ?`; a=x*x; lbl="Square Recall (11–50)"; }
+  else { const fr=[[2,50],[3,33.33],[4,25],[5,20],[6,16.67],[7,14.28],[8,12.5],[9,11.11],[11,9.09],[12,8.33],[16,6.25]]; const p=fr[Math.floor(Math.random()*fr.length)]; q=`1/${p[0]} as % = ? (round 1 dec)`; a=Math.round(p[1]); lbl="Fraction → Percentage"; }
+  window._drillCur = {q,a,k,lbl};
+  const qEl=document.getElementById("drillQ"); if(qEl){ qEl.textContent=q; document.getElementById("drillKind").textContent=lbl; document.getElementById("drillAns").value=""; document.getElementById("drillAns").focus(); }
+}
+function checkDrill(){
+  const val = parseFloat(document.getElementById("drillAns").value);
+  const cur = window._drillCur; if (!cur || isNaN(val)) return;
+  const ok = cur.k==="pct" ? Math.abs(val - cur.a) <= 0.6 : Math.round(val) === cur.a;
+  const msg = document.getElementById("drillMsg");
+  if (ok){ _dScore++; _dStr++; msg.style.color="#34d399"; msg.textContent=`✓ Correct! (${cur.a})`; if(_dStr%5===0){awardXP(15,5,0);toast("5-streak drill bonus! +15 XP");} nextDrill(); }
+  else { _dStr=0; msg.style.color="#fb7185"; msg.textContent=`✗ Answer is ${cur.a}. Try next!`; }
+  document.getElementById("drillScore").textContent=_dScore; document.getElementById("drillStr").textContent=_dStr;
+}
+
+// 9. HEALTH, BODY TRANSFORMATION & GUIDED MEDITATION
+function renderHealth(v){
+  const h = S.health;
+  const td = todayStr();
+  if (h.waterDate !== td) { h.waterDate = td; h.waterToday = 0; }
+  const pctW = (h.startWeight && h.goalWeight && h.currentWeight && h.goalWeight != h.startWeight)
+    ? Math.max(0, Math.min(100, Math.round((+h.currentWeight - +h.startWeight)/(+h.goalWeight - +h.startWeight)*100))) : 0;
+
+  v.innerHTML = `
+    <div class="grid g2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>Body Transformation Targets (100% Custom)</h3>
+        <div class="form-row">
+          <div><label>Start Weight (kg)</label><input type="number" step="0.1" value="${esc(h.startWeight)}" placeholder="e.g. 48" onchange="S.health.startWeight=this.value;save();renderView()" /></div>
+          <div><label>Current Weight (kg)</label><input type="number" step="0.1" value="${esc(h.currentWeight)}" placeholder="Current" onchange="S.health.currentWeight=this.value;save();renderView()" /></div>
+          <div><label>Goal Weight (kg)</label><input type="number" step="0.1" value="${esc(h.goalWeight)}" placeholder="e.g. 60" onchange="S.health.goalWeight=this.value;save();renderView()" /></div>
+          <div><label>Height (cm)</label><input type="number" value="${esc(h.heightCm)}" placeholder="cm" onchange="S.health.heightCm=this.value;save()" /></div>
+          <div><label>Calorie Target / day</label><input type="number" value="${esc(h.dailyCaloriesTarget)}" placeholder="kcal" onchange="S.health.dailyCaloriesTarget=this.value;save()" /></div>
+          <div><label>Protein Target (g/day)</label><input type="number" value="${esc(h.dailyProteinTarget)}" placeholder="grams" onchange="S.health.dailyProteinTarget=this.value;save()" /></div>
+        </div>
+        <div class="xs muted tabular">Transformation Progress: <strong>${pctW}%</strong> (${esc(h.startWeight||'—')} → ${esc(h.currentWeight||'—')} → ${esc(h.goalWeight||'—')} kg)</div>
+        <div class="progress" style="margin-bottom:12px;"><span style="width:${pctW}%"></span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input id="logWt" type="number" step="0.1" placeholder="Log today's kg" style="max-width:140px;" />
+          <button class="btn btn-primary btn-sm" onclick="logWeight()">Log Weight</button>
+          <span class="chip chip-cyan tabular">💧 Water: ${h.waterToday} / ${h.dailyWaterLiters||3} L</span>
+          <button class="btn btn-sm" onclick="addWater()">+0.25 L</button>
+        </div>
+      </div>
+
+      <div class="card" style="text-align:center;">
+        <h3 style="justify-content:center;">Guided Meditation & Breathing Timer</h3>
+        <div class="form-row" style="max-width:340px;margin:0 auto;">
+          <select id="medMode">
+            <option value="box">Box Breathing (4-4-4-4 · Calm Focus)</option>
+            <option value="478">4-7-8 Breathing (Deep Sleep Prep)</option>
+            <option value="nsdr">NSDR Relaxation (Slow 5-5)</option>
+          </select>
+        </div>
+        <div class="breath-circle" id="breathCircle">
+          <div><div id="breathPhase" style="font-size:1.1rem;">READY</div><div class="xs muted tabular" id="breathCount">Press Start</div></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button class="btn btn-emerald" id="medBtn" onclick="toggleMeditation()">Start Session</button>
+          <button class="btn" onclick="logMeditationDone()">Log 10m Done (+25 XP)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>Log Daily Workout / Exercise (Before 7 AM or Sunday)</h3>
+        <div class="form-row">
+          <div><label>Workout Type</label><select id="wkType"><option>Strength / Hypertrophy (Muscle Gain)</option><option>Home Calisthenics (Push/Pull/Squat)</option><option>RRB PET Run & Endurance</option><option>Mobility / Yoga / Stretching</option><option>Brisk Walk</option></select></div>
+          <div><label>Duration (min)</label><input type="number" id="wkDur" value="20" /></div>
+        </div>
+        <input id="wkNote" placeholder="Exercises / sets / reps (e.g. 3×12 push-ups, 3×15 squats, plank 60s)" style="margin-bottom:8px;" />
+        <button class="btn btn-emerald btn-sm" onclick="logWorkout()">+ Log Workout (+30 XP)</button>
+        <div style="margin-top:12px;">
+          ${h.workouts.length ? h.workouts.slice().reverse().slice(0,6).map(w=>`
+            <div style="padding:8px 10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;">
+              <div><strong class="small">${esc(w.type)}</strong><div class="xs muted">${esc(w.note)} · ${w.date}</div></div>
+              <span class="chip chip-cyan tabular">${w.duration}m</span>
+            </div>`).join("") : `<div class="empty">No workouts logged yet.</div>`}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sleep & Recovery Log (Target: ${S.schedule.sleepHours} hrs)</h3>
+        <div class="form-row">
+          <div><label>Hours Slept</label><input type="number" step="0.25" id="slHrs" value="${S.schedule.sleepHours}" /></div>
+          <div><label>Energy Quality</label><select id="slQual"><option>Fresh (5/5)</option><option>Good (4/5)</option><option>Okay (3/5)</option><option>Tired (2/5)</option></select></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="logSleep()">+ Log Sleep (+10 XP)</button>
+        <div style="margin-top:12px;">
+          ${h.sleepLogs.length ? h.sleepLogs.slice().reverse().slice(0,6).map(s=>`
+            <div style="padding:7px 10px;background:var(--surface2);border-radius:8px;border:1px solid var(--border);margin-bottom:5px;display:flex;justify-content:space-between;">
+              <span class="small tabular">${s.date} · <strong>${s.hrs} hrs</strong></span>
+              <span class="chip">${esc(s.quality)}</span>
+            </div>`).join("") : `<div class="empty">No sleep entries yet.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function logWeight(){
+  const v=parseFloat(document.getElementById("logWt").value); if(!v) return;
+  S.health.currentWeight=v; S.health.weights.push({date:todayStr(),kg:v}); awardXP(15,5,0); toast(`Logged ${v} kg! +15 XP`); renderView();
+}
+function addWater(){ S.health.waterToday = +(S.health.waterToday+0.25).toFixed(2); save(); renderView(); }
+function logWorkout(){
+  S.health.workouts.push({id:uid(),date:todayStr(),type:document.getElementById("wkType").value,duration:+document.getElementById("wkDur").value||20,note:document.getElementById("wkNote").value.trim()});
+  awardXP(30,10,0); toast("Workout logged! +30 XP"); renderView();
+}
+function logSleep(){
+  S.health.sleepLogs.push({date:todayStr(),hrs:+document.getElementById("slHrs").value||6.5,quality:document.getElementById("slQual").value});
+  awardXP(10,5,0); toast("Sleep logged! +10 XP"); renderView();
+}
+function logMeditationDone(){
+  S.health.meditations.push({id:uid(),date:todayStr(),mode:document.getElementById("medMode")?.value||"box",mins:10});
+  awardXP(25,8,0); toast("Mindfulness reset logged! +25 XP"); renderView();
+}
+let _medInt=null;
+function toggleMeditation(){
+  const btn=document.getElementById("medBtn"), circle=document.getElementById("breathCircle"), phaseEl=document.getElementById("breathPhase"), cntEl=document.getElementById("breathCount");
+  if (_medInt){ clearInterval(_medInt); _medInt=null; btn.textContent="Start Session"; phaseEl.textContent="READY"; cntEl.textContent="Paused"; circle.className="breath-circle"; return; }
+  const mode=document.getElementById("medMode").value;
+  const seq = mode==="478" ? [["INHALE",4,"expand"],["HOLD",7,"hold"],["EXHALE",8,"shrink"]] : mode==="nsdr" ? [["INHALE",5,"expand"],["EXHALE",5,"shrink"]] : [["INHALE",4,"expand"],["HOLD",4,"hold"],["EXHALE",4,"shrink"],["HOLD",4,"shrink"]];
+  let idx=0, rem=seq[0][1];
+  btn.textContent="Stop";
+  const apply=()=>{ phaseEl.textContent=seq[idx][0]; cntEl.textContent=rem+"s"; circle.className="breath-circle "+seq[idx][2]; };
+  apply();
+  _medInt = setInterval(()=>{ rem--; if(rem<=0){ idx=(idx+1)%seq.length; rem=seq[idx][1]; softChime(); } apply(); },1000);
+}
+function softChime(){
+  try{ const ac=new (window.AudioContext||window.webkitAudioContext)(); const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=528; g.gain.value=0.05; o.connect(g); g.connect(ac.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.7); o.stop(ac.currentTime+0.75); }catch(e){}
+}
+
+// 10. AI DOUBT SOLVER (GEMINI + OPENAI-COMPATIBLE + OFFLINE STRATEGIST)
+function renderAI(v){
+  const hasGemini = !!S.profile.geminiKey;
+  const hasOAI = !!S.profile.openaiKey && !!S.profile.openaiUrl;
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong>Live AI Mentor Mode:</strong>
+          <span class="chip ${hasGemini?'chip-green':hasOAI?'chip-cyan':'chip-amber'}">${hasGemini?'Gemini API Live':hasOAI?'OpenAI-Compatible Live':'Offline Smart Exam Assistant'}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="go('settings')">🔑 Add API Key</button>
+          <button class="btn btn-rose btn-sm" onclick="S.chatHistory=[];save();renderView()">Clear Chat</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+        ${["Compare SBI Clerk vs IBPS Clerk Mains","How to handle LIC AAO zero negative marking?","Plan my 6:30 PM evening study block","Explain RRB ALP 2026 changes"].map(q=>`
+          <button class="btn btn-sm" onclick="document.getElementById('chatInp').value='${q}';sendChat()">${q}</button>`).join("")}
+      </div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-msgs" id="chatMsgs">
+        ${S.chatHistory.length ? S.chatHistory.map(m=>`<div class="msg ${m.role}">${esc(m.text)}</div>`).join("") : `<div class="msg ai">Ask me any doubt about Quant, Reasoning, English, Current Affairs, exam patterns, working-hour strategy, or descriptive writing!\n\nTip: Paste your Gemini API key in Settings for full ChatGPT/Gemini-level reasoning. Even offline, I answer directly from the verified 18-exam catalog.</div>`}
+      </div>
+      <div class="chat-bar">
+        <input id="chatInp" placeholder="Type your doubt (e.g. Solve quadratic, explain SBI PO 2026 descriptive, plan Quant)..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="btn btn-primary" onclick="sendChat()">Send ↑</button>
+      </div>
+    </div>
+  `;
+  const box=document.getElementById("chatMsgs"); box.scrollTop=box.scrollHeight;
+}
+
+async function sendChat(){
+  const inp=document.getElementById("chatInp"), txt=inp.value.trim(); if(!txt)return;
+  inp.value=""; S.chatHistory.push({role:"user",text:txt,ts:Date.now()}); save(); renderView();
+  let reply = "";
+  if (S.profile.geminiKey){
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(S.profile.geminiKey)}`,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[{text:`You are an expert Indian Govt Exam coach (Bank, Insurance, SSC, Railway, 2026-27 patterns). Student schedule: Work ${S.schedule.workStart}-${S.schedule.workEnd}, Sleep ${S.schedule.sleepHours}h. Answer clearly & concisely:\n\n${txt}`}]}]})
+      });
+      const j = await r.json();
+      reply = j?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(j.error||"Empty response");
+    } catch(e){ reply = "Gemini API error: "+e.message; }
+  } else if (S.profile.openaiKey && S.profile.openaiUrl){
+    try {
+      const r = await fetch(S.profile.openaiUrl,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+S.profile.openaiKey},body:JSON.stringify({model:"gpt-4o-mini",messages:[{role:"system",content:"Expert Indian govt exam tutor (Bank/SSC/RRB/Insurance)."},{role:"user",content:txt}]})});
+      const j = await r.json();
+      reply = j?.choices?.[0]?.message?.content || "No reply returned.";
+    } catch(e){ reply = "API error: "+e.message; }
+  } else {
+    reply = offlineAnswer(txt);
+  }
+  S.chatHistory.push({role:"ai",text:reply,ts:Date.now()}); awardXP(5,2,0); renderView();
+}
+
+function offlineAnswer(q){
+  const l = q.toLowerCase();
+  const hit = EXAMS.find(e=>l.includes(e.short.toLowerCase()) || l.includes(e.id.replace(/-/g,' ')));
+  if (l.includes("compare") && l.includes("sbi clerk") && l.includes("ibps clerk")){
+    return `SBI Clerk vs IBPS Clerk (2026 Revised):\n• Prelims: Identical (100 Q / 100 M / 60 min · 20m each · -0.25).\n• Mains:\n  - SBI Clerk: 190 Q / 200 M / 160 min (Eng 40/40, Quant 50/50, Reas+Comp 50/60, GA 50/50).\n  - IBPS Clerk (CSA-XVI): 160 Q / 200 M / 125 min (GA 40/50/20m, Eng 40/40/35m, Reas 40/60/35m, Quant 40/50/35m).\n• Strategy: Both have NO interview. Prep common core together; time GA faster for IBPS Clerk (20 min).`;
+  }
+  if (hit){
+    return `${hit.name} — Verified Summary:\n• Recent Cycle: ${hit.lastCycle}\n• 2027–28 Estimate: ${hit.nextEstimate}\n• Merit Rule: ${hit.meritRule}\n• Negative Marking: ${hit.negativeRule}\n• Key Strategy: ${hit.strategyNote}\n\nOpen "${hit.short}" in the left sidebar for exact stage tables & checkable syllabus!`;
+  }
+  if (l.includes("evening") || l.includes("schedule") || l.includes("6:30")){
+    const sch=computeSchedule();
+    return `Your Active Schedule (${S.schedule.workStart}–${S.schedule.workEnd} untouched · Sleep ${fmtDur(sch.sleepM)}):\n• Before Work: ${fmtDur(sch.morningWindow)} (${fmtDur(sch.mStudy)} study + workout)\n• After Work: ${fmtDur(sch.eveningWindow)} (${fmtDur(sch.eStudy)} study across Quant/Reas, English/Extras, Timed Test + Revision + Meditation).\nTip: Rotate Quant & Reasoning on alternate nights so you cover 100% of both without burnout.`;
+  }
+  return `Offline Assistant Tip (add a Gemini API key in Settings for full live AI solving!):\n\nBased on your query "${q}":\n1. Check the exact stage table under the relevant exam in the left sidebar.\n2. Stick to 85–90% accuracy before raising attempts.\n3. Label every mock mistake: Concept / Calculation / Silly / Time.\n4. Schedule revision using 1–7–30 spaced repetition.`;
+}
+
+// 11. RPG STAGES, CUSTOM AVATAR UPLOAD & REWARDS SHOP
+async function renderRewards(v){
+  const urls = await Promise.all(RPG_STAGES.map(s=>getStageAvatarUrl(s.stage)));
+  const curStage = getStageForXP(S.profile.xp).stage;
+  v.innerHTML = `
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Zero → Officer Transformation Gallery (Upload Your Own Custom Stage Images!)</h3>
+      <p class="small muted" style="margin-bottom:12px;">Upload AI art or personal transformation photos for each rank — stored permanently in IndexedDB on your device.</p>
+      <div class="grid g3">
+        ${RPG_STAGES.map((s,i)=>`
+          <div style="background:var(--surface2);border:1px solid ${curStage===s.stage?'var(--emerald)':'var(--border)'};border-radius:14px;padding:12px;text-align:center;">
+            <div style="width:100%;aspect-ratio:1/1;border-radius:11px;overflow:hidden;border:2px solid ${s.color};margin-bottom:8px;background:var(--bg);">
+              <img src="${urls[i]}" style="width:100%;height:100%;object-fit:cover;${s.stage>curStage?'filter:grayscale(65%) opacity(.65);':''}" />
+            </div>
+            <div class="xs" style="color:${s.color};font-weight:800;">STAGE ${s.stage} · ${s.minXP} XP</div>
+            <div style="font-weight:700;font-size:.92rem;">${s.title}</div>
+            <div class="xs muted" style="margin:4px 0 10px;">${s.sub}</div>
+            <label class="btn btn-sm" style="cursor:pointer;display:inline-flex;">
+              Upload Image <input type="file" accept="image/*" style="display:none;" onchange="uploadStageAvatar(${s.stage},this.files[0])" />
+            </label>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Real-World Rewards Shop <span class="chip chip-amber tabular">Wallet: ${S.profile.coins} Coins</span></h3>
+      <p class="small muted" style="margin-bottom:10px;">Define your own real-life rewards (coffee treat, weekend movie, new book, cheat meal) and unlock them only by spending Coins earned from real study & workouts!</p>
+      <div class="form-row">
+        <div><label>Reward Title</label><input id="rwTitle" placeholder="e.g. Weekend Movie / Protein Treat" /></div>
+        <div><label>Coin Cost</label><input id="rwCost" type="number" value="100" /></div>
+      </div>
+      <button class="btn btn-emerald btn-sm" onclick="addReward()">+ Create Custom Reward</button>
+      <div style="margin-top:12px;" class="grid g3">
+        ${S.rewards.length ? S.rewards.map(r=>`
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:12px;">
+            <strong>${esc(r.title)}</strong>
+            <div class="xs muted tabular" style="margin:4px 0 10px;">Cost: ${r.cost} Coins · Claimed: ${r.claimed||0}×</div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="claimReward('${r.id}')">Claim</button>
+              <button class="btn btn-rose btn-sm" onclick="delReward('${r.id}')">✕</button>
+            </div>
+          </div>`).join("") : `<div class="empty"><strong>No Rewards Defined Yet</strong>Create guilt-free milestones you earn through XP!</div>`}
+      </div>
+    </div>
+  `;
+}
+async function uploadStageAvatar(stage, file){
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = async ()=>{ await idbPut("avatars",{stage, dataUrl:r.result}); toast(`Stage ${stage} portrait updated!`); renderView(); };
+  r.readAsDataURL(file);
+}
+function addReward(){ const t=document.getElementById("rwTitle").value.trim(); if(!t)return; S.rewards.push({id:uid(),title:t,cost:+document.getElementById("rwCost").value||100,claimed:0}); save(); renderView(); }
+function claimReward(id){
+  const r=S.rewards.find(x=>x.id===id); if(!r)return;
+  if(S.profile.coins < r.cost) return toast(`Need ${r.cost - S.profile.coins} more Coins!`);
+  S.profile.coins -= r.cost; r.claimed = (r.claimed||0)+1; save(); toast(`Enjoy "${r.title}"! Reward unlocked.`); renderView();
+}
+function delReward(id){ S.rewards=S.rewards.filter(x=>x.id!==id); save(); renderView(); }
+
+// 12. SETTINGS, SYNC, LICENSE & BACKUP
+function renderSettings(v){
+  const lic = (()=>{try{return JSON.parse(localStorage.getItem("ascend_active_license_v1"));}catch(e){return null;}})();
+  v.innerHTML = `
+    <div class="grid g2">
+      <div class="card">
+        <h3>Profile & Live AI Keys (Stored Locally Only)</h3>
+        <div style="margin-bottom:8px;"><label>Your Name</label><input value="${esc(S.profile.name)}" onchange="S.profile.name=this.value;save()" placeholder="Enter your name" /></div>
+        <div style="margin-bottom:8px;"><label>Google Gemini API Key (for Live AI Doubt Chat)</label><input type="password" value="${esc(S.profile.geminiKey)}" onchange="S.profile.geminiKey=this.value;save()" placeholder="AIza..." /></div>
+        <div class="form-row">
+          <div><label>Optional OpenAI-Compatible URL</label><input value="${esc(S.profile.openaiUrl)}" onchange="S.profile.openaiUrl=this.value;save()" placeholder="https://api.openai.com/v1/chat/completions" /></div>
+          <div><label>API Key</label><input type="password" value="${esc(S.profile.openaiKey)}" onchange="S.profile.openaiKey=this.value;save()" /></div>
+        </div>
+        <div style="margin-bottom:8px;"><label>Optional Firebase Config JSON (for Multi-Device Cloud Upgrade)</label><textarea rows="3" onchange="S.profile.firebaseCfg=this.value;save()" placeholder='{"apiKey":"...","projectId":"..."}'>${esc(S.profile.firebaseCfg)}</textarea></div>
+      </div>
+
+      <div class="card">
+        <h3>Admin Catalog Sync & Data Backup</h3>
+        <p class="small muted" style="margin-bottom:10px;">Import an updated <code>exam-catalog.json</code> or <code>sync-bundle.json</code> exported by the Admin Portal to refresh 2027–28 dates, broadcasts & branding without losing personal data.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">⬇ Import Admin Sync Bundle <input type="file" accept=".json" style="display:none;" onchange="importAdminBundle(this.files[0])" /></label>
+          <button class="btn btn-emerald btn-sm" onclick="exportBackup()">⬆ Export My Full Backup JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">↻ Restore Backup <input type="file" accept=".json" style="display:none;" onchange="importBackup(this.files[0])" /></label>
+        </div>
+        <div style="padding:12px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:12px;">
+          <strong class="small">License Status:</strong>
+          <div class="xs muted" style="margin-top:3px;">${lic ? `✓ Active ${lic.tier} · Buyer: ${esc(lic.buyer)} · Key: ${lic.key}` : "Free / Evaluation Local Mode — Verify key on Hub (index.html) or below."}</div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            <input id="setLic" placeholder="ASCEND-XXXX-XXXX-XXXX" style="font-family:monospace;" />
+            <button class="btn btn-sm btn-primary" onclick="activateLic()">Activate</button>
+          </div>
+        </div>
+        <button class="btn btn-rose btn-sm" onclick="if(confirm('Erase ALL personal progress, mocks, applied exams and logs? (Exam catalog remains safe)')){localStorage.removeItem(STATE_KEY);S=defaultState();save();renderSidebar();renderView();toast('Clean reset done');}">⚠ Reset All Personal Data</button>
+      </div>
+    </div>
+  `;
+}
+async function activateLic(){
+  const k = document.getElementById("setLic").value.trim().toUpperCase();
+  if (!k) return toast("Enter a license key first.");
+
+  if (location.protocol.startsWith("http")){
+    try {
+      const r = await fetch(`/api/verify-license?key=${encodeURIComponent(k)}`);
+      if (r.ok){
+        const j = await r.json();
+        if (j.valid){
+          localStorage.setItem("ascend_active_license_v1", JSON.stringify(j.license));
+          updateTopBar(); toast("License Activated: " + j.license.tier); return renderView();
+        }
+        return toast(j.reason || "Invalid license key.");
+      }
+    } catch(e){ /* Fallback cleanly to local registry when offline */ }
+  }
+
+  let lics=[]; try{lics=JSON.parse(localStorage.getItem("ascend_licenses_v1")||"[]");}catch(e){}
+  const f = lics.find(x=>x.key===k && x.status==='active');
+  if (f){ localStorage.setItem("ascend_active_license_v1",JSON.stringify(f)); updateTopBar(); toast("License Activated: "+f.tier); renderView(); }
+  else toast("Key not found. Check your email or local Admin registry.");
+}
+function importAdminBundle(file){
+  if(!file)return; const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result);
+      if (j.exams && Array.isArray(j.exams)) { localStorage.setItem(CATALOG_KEY, JSON.stringify(j.exams)); EXAMS=j.exams; }
+      if (j.brand) { localStorage.setItem(BRAND_KEY, JSON.stringify(j.brand)); BRAND=j.brand; }
+      if (j.broadcasts) localStorage.setItem(BROADCAST_KEY, JSON.stringify(j.broadcasts));
+      updateTopBar(); renderSidebar(); renderView(); toast("Admin sync bundle applied live!");
+    }catch(e){ toast("Invalid JSON bundle"); }
+  }; r.readAsText(file);
+}
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`ascend-backup-${todayStr()}.json`; a.click();
+}
+function importBackup(file){
+  if(!file)return; const r=new FileReader();
+  r.onload=()=>{ try{ S={...defaultState(),...JSON.parse(r.result)}; save(); renderSidebar(); renderView(); toast("Backup restored!"); }catch(e){ toast("Invalid backup JSON"); } }; r.readAsText(file);
+}
+
+// ===================== PERSISTENT POMODORO + AMBIENT AUDIO =====================
+let pWork=25, pBreak=5, pLeft=25*60, pRun=false, pMode="work", pInt=null;
+function fmtClock(s){ return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function pomoUpdateUI(){
+  document.getElementById("pomoClock").textContent = fmtClock(pLeft);
+  document.getElementById("pomoLabel").textContent = pMode==="work" ? `Focus ${pWork}m` : `Break ${pBreak}m`;
+  document.getElementById("pomoStartBtn").textContent = pRun ? "Pause" : "Start";
+}
+function pomoSetPreset(val){
+  const [w,b]=val.split(",").map(Number); pWork=w; pBreak=b; pMode="work"; pLeft=w*60; pRun=false; clearInterval(pInt); pomoUpdateUI();
+}
+function pomoReset(){ pRun=false; clearInterval(pInt); pMode="work"; pLeft=pWork*60; pomoUpdateUI(); }
+function pomoToggle(){
+  if (pRun){ pRun=false; clearInterval(pInt); pomoUpdateUI(); return; }
+  pRun=true; pomoUpdateUI();
+  pInt = setInterval(()=>{
+    pLeft--;
+    if (pLeft<=0){
+      softChime();
+      if (pMode==="work"){
+        awardXP(pWork*2, Math.max(5,Math.round(pWork/2)), pWork);
+        toast(`Focus complete! +${pWork*2} XP · ${pWork}m logged.`);
+        pMode="break"; pLeft=pBreak*60;
+      } else { pMode="work"; pLeft=pWork*60; toast("Break over — back to Officer mode!"); }
+    }
+    pomoUpdateUI();
+  },1000);
+}
+
+let _ac=null, _src=null;
+function toggleAmbient(mode){
+  if (_src){ try{_src.stop();}catch(e){} _src=null; }
+  if (mode==="off") return;
+  try{
+    if (!_ac) _ac = new (window.AudioContext||window.webkitAudioContext)();
+    if (mode==="tone"){
+      const o=_ac.createOscillator(), g=_ac.createGain(); o.frequency.value=160; g.gain.value=0.025; o.connect(g); g.connect(_ac.destination); o.start(); _src=o;
+    } else {
+      const len=_ac.sampleRate*2, buf=_ac.createBuffer(1,len,_ac.sampleRate), data=buf.getChannelData(0);
+      let last=0;
+      for(let i=0;i<len;i++){
+        const white=Math.random()*2-1;
+        data[i] = mode==="brown" ? ((last+0.02*white)/1.02) : white*0.35;
+        last=data[i]; if(mode==="brown") data[i]*=3;
+      }
+      const n=_ac.createBufferSource(); n.buffer=buf; n.loop=true;
+      const flt=_ac.createBiquadFilter(); flt.type="lowpass"; flt.frequency.value=mode==="rain"?1200:380;
+      const g=_ac.createGain(); g.gain.value=0.08;
+      n.connect(flt); flt.connect(g); g.connect(_ac.destination); n.start(); _src=n;
+    }
+  }catch(e){}
+}
+
+// Listen for real-time updates from Admin Portal on same origin!
+window.addEventListener("storage", e => {
+  if ([CATALOG_KEY, BRAND_KEY, BROADCAST_KEY, "ascend_active_license_v1"].includes(e.key)){
+    EXAMS = loadExams(); BRAND = loadBrand(); updateTopBar(); renderSidebar(); renderView(); toast("Live update received from Admin Portal!");
+  }
+});
+
+// Boot
+updateTopBar(); renderSidebar(); renderView(); pomoUpdateUI();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>

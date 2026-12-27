@@ -1,0 +1,1835 @@
+{
+  "version": "2026.12.27",
+  "disclaimer": "Verified against late-2026 notifications and date listings as of 27 Dec 2026. All 2027-28 dates marked as estimates are provisional — always confirm against the official notification PDF.",
+  "exams": [
+    {
+      "id": "sbi-clerk",
+      "name": "SBI Clerk (Junior Associate)",
+      "short": "SBI Clerk",
+      "category": "Banking",
+      "badge": "No Interview",
+      "body": "State Bank of India (SBI)",
+      "website": "https://sbi.co.in/web/careers",
+      "eligibility": "Graduation in any discipline; Age typically 20–28 yrs (relaxations per category)",
+      "lastCycle": "Prelims Sep 2026 · Mains 26–27 Nov 2026",
+      "nextEstimate": "Notice Aug 2027 · Prelims Sep 2027 · Mains Nov 2027 (estimate)",
+      "meritRule": "Prelims is qualifying. Final merit = Mains score (200 marks) state-wise & category-wise. LPT is qualifying.",
+      "negativeRule": "1/4th mark per wrong answer in Prelims & Mains Objective. No penalty for unanswered.",
+      "strategyNote": "Speed + accuracy game! Prelims has no sectional cut-off in recent cycles, so maximize overall score out of 100. Mains gives 160 minutes for 190 Q — focus heavily on Reasoning & Computer (60 marks) and Banking/Financial Awareness (50 marks).",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims (Phase I — Qualifying)",
+          "duration": "60 min (20m each section)",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying (Shortlisting ~10× vacancies)",
+          "rows": [
+            [
+              "English Language",
+              30,
+              30,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Numerical Ability",
+              35,
+              35,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              35,
+              35,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "Quant: Simplification & Approximation (BODMAS, squares to 50, cubes to 20, % fractions)",
+            "Quant: Number Series (Missing & Wrong) & Quadratic Equations",
+            "Quant: Arithmetic Core — Percentage, Ratio, Average, Ages, Profit/Loss, SI/CI, Time & Work, TSD, Boats, Mixtures",
+            "Quant: Prelims Data Interpretation (Table, Bar, Line, Pie Chart)",
+            "Reasoning: Puzzles (Floor/Flat, Box, Month/Day, Scheduling, Comparison)",
+            "Reasoning: Seating Arrangement (Linear, Parallel, Circular, Square)",
+            "Reasoning: Syllogism, Inequalities, Alphanumeric Series, Coding-Decoding, Blood Relations, Directions, Order/Ranking",
+            "English: Reading Comprehension, Cloze Test, Error Spotting, Phrase Replacement, Para Jumbles, Fillers, Word Swap"
+          ]
+        },
+        {
+          "stage": "Mains (Phase II — Final Merit)",
+          "duration": "160 min (2 hrs 40 min)",
+          "totalQ": 190,
+          "totalM": 200,
+          "neg": "1/4 of Q marks",
+          "nature": "Scoring (Final Merit List)",
+          "rows": [
+            [
+              "General English",
+              40,
+              40,
+              "35 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              50,
+              50,
+              "45 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability & Computer Aptitude",
+              50,
+              60,
+              "45 min",
+              "Sectional timer"
+            ],
+            [
+              "General / Financial Awareness",
+              50,
+              50,
+              "35 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "GA/Financial: Last 6 months Current Affairs (Banking, Economy, Appointments, Awards, Sports, Schemes)",
+            "GA/Financial: RBI Functions, Monetary Policy, Digital Payments, NPAs, Union Budget & Static GK",
+            "Quant Mains: Caselet DI, Missing DI, Arithmetic DI, Quantity Comparison (Q1 vs Q2), Data Sufficiency",
+            "Reasoning Mains: Variable Puzzles, Machine Input-Output, New-Pattern Coding, Critical Reasoning, Data Sufficiency",
+            "Computer Aptitude: Flowchart Logic, Binary/Number Systems, OS, Networking, Cyber Security, MS Office Shortcuts",
+            "English Mains: Long Inference RC, Connectors, Column Match, Paragraph Completion, Advanced Grammar Errors"
+          ]
+        },
+        {
+          "stage": "LLPT (Local Language Proficiency Test)",
+          "duration": "As per SBI schedule",
+          "totalQ": 30,
+          "totalM": 50,
+          "neg": "None",
+          "nature": "Qualifying (Exempt with 10th/12th mark sheet proof of opted language)",
+          "rows": [
+            [
+              "Non-Verbal Objective Passages",
+              30,
+              30,
+              "—",
+              "Objective"
+            ],
+            [
+              "Verbal / Subjective Test",
+              "—",
+              20,
+              "—",
+              "Subjective"
+            ]
+          ],
+          "topics": [
+            "Reading, writing & speaking fluency in opted state official language",
+            "Comprehension passages & basic translation practice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sbi-po",
+      "name": "SBI PO (Probationary Officer)",
+      "short": "SBI PO",
+      "category": "Banking",
+      "badge": "Officer · Revised 2026",
+      "body": "State Bank of India (SBI)",
+      "website": "https://sbi.co.in/web/careers",
+      "eligibility": "Graduation in any discipline; Age typically 21–30 yrs (check latest notice)",
+      "lastCycle": "Prelims 1–2 Aug 2026 · Mains 12 Sep 2026",
+      "nextEstimate": "Notice Jun–Jul 2027 · Prelims Aug 2027 · Mains Sep 2027 (estimate)",
+      "meritRule": "Prelims qualifying. Final Merit = Mains (230M) scaled to 75 + Phase III (GE 20 + Interview 30 = 50M) scaled to 25 = 100.",
+      "negativeRule": "1/4th of marks assigned per wrong MCQ. No penalty for Descriptive or blank.",
+      "strategyNote": "Critical 2025–26 pattern shift! Prelims has English 40Q, Quant 30Q, Reasoning 30Q (no sectional cut-off). Mains Objective jumped to 170Q/200M (GA 60Q/60M, English 40Q/20M!), while Descriptive is now 30 marks (Email, Situation Analysis, Report/Précis).",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims (Phase I — Revised 40-30-30)",
+          "duration": "60 min (20m each)",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying (No sectional cut-off)",
+          "rows": [
+            [
+              "English Language",
+              40,
+              40,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              30,
+              30,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              30,
+              30,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "English (High Weight 40Q): 1–2 RC passages, 6-sentence Para Jumbles, Cloze Test, Word Swap, Error Detection, Fillers",
+            "Quant (30Q): Bar/Line/Table/Caselet DI, Arithmetic Word Problems (10–12Q), Quadratic, Number Series, Approximation",
+            "Reasoning (30Q): 20–25 Puzzle/Seating questions (Floor/Flat, Month-Date, Post/Designation, Box, Uncertain Linear)",
+            "Reasoning Quickies: Inequalities, Syllogisms, Blood Relations, Directions, Order/Ranking, Pair Formation"
+          ]
+        },
+        {
+          "stage": "Mains Objective (Phase II — Revised)",
+          "duration": "180 min (3 hrs)",
+          "totalQ": 170,
+          "totalM": 200,
+          "neg": "1/4 of Q marks",
+          "nature": "Scoring (75% weight with Descriptive)",
+          "rows": [
+            [
+              "Reasoning & Computer Aptitude",
+              40,
+              60,
+              "50 min",
+              "Sectional timer"
+            ],
+            [
+              "Data Analysis & Interpretation",
+              30,
+              60,
+              "45 min",
+              "Sectional timer"
+            ],
+            [
+              "General / Economy / Banking Awareness",
+              60,
+              60,
+              "45 min",
+              "Sectional timer"
+            ],
+            [
+              "English Language",
+              40,
+              20,
+              "40 min",
+              "Sectional timer (0.5M/Q)"
+            ]
+          ],
+          "topics": [
+            "DA&I (2 marks/Q!): Multi-chart DI, Venn/Funnel/Radar/Missing Caselets, Probability DI, Time-Work/CI DI, Data Sufficiency",
+            "Reasoning & Comp (1.5 marks/Q!): Multi-variable Puzzles, Coded Seating, Input-Output, Critical Reasoning (Assumptions/Cause-Effect)",
+            "GA/Economy/Banking (60Q!): RBI Circulars, Economic Survey, Union Budget, Banking Reforms, Fintech, Financial Markets, 6-mo CA",
+            "English Mains: Long 700–900 word inference RC, Starters/Connectors, Paragraph Summary, Idiomatic Usage"
+          ]
+        },
+        {
+          "stage": "Mains Descriptive (Computer Typed)",
+          "duration": "30 min",
+          "totalQ": 3,
+          "totalM": 30,
+          "neg": "None",
+          "nature": "Scoring (Part of 230M Mains)",
+          "rows": [
+            [
+              "Email Writing (1 of 2)",
+              1,
+              "—",
+              "30 min total",
+              "Typed online"
+            ],
+            [
+              "Situation Analysis (1 of 2)",
+              1,
+              "—",
+              "—",
+              "Typed online"
+            ],
+            [
+              "Report OR Précis Writing (1 of 2)",
+              1,
+              "—",
+              "—",
+              "Typed online"
+            ]
+          ],
+          "topics": [
+            "Email format: Clear subject line, polite professional opening, concise action points & sign-off",
+            "Situation Analysis: Calm structured workplace/banking dilemma resolution (Pros, Cons, Decision)",
+            "Report Writing (Purpose → Findings → Recommendation) & Précis (1/3rd length, clear title)"
+          ]
+        },
+        {
+          "stage": "Phase III (Psychometric + GE + Interview)",
+          "duration": "Per call letter",
+          "totalQ": "—",
+          "totalM": 50,
+          "neg": "None",
+          "nature": "Scoring (25% final weight)",
+          "rows": [
+            [
+              "Psychometric Test",
+              "—",
+              "Qualifying",
+              "—",
+              "Shared with panel"
+            ],
+            [
+              "Group Exercise (GE)",
+              "—",
+              20,
+              "—",
+              "Scored"
+            ],
+            [
+              "Personal Interview",
+              "—",
+              30,
+              "—",
+              "Scored"
+            ]
+          ],
+          "topics": [
+            "Personal background, degree relevance & 'Why Banking / Why SBI?'",
+            "RBI Monetary Policy, Repo Rate, NPAs, Basel Norms, Priority Sector Lending, UPI/CBDC",
+            "Current economic & geopolitical headlines + Group discussion structured listening"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibps-po",
+      "name": "IBPS PO (Probationary Officer)",
+      "short": "IBPS PO",
+      "category": "Banking",
+      "badge": "Officer · Revised 2026",
+      "body": "Institute of Banking Personnel Selection",
+      "website": "https://www.ibps.in",
+      "eligibility": "Graduation in any discipline; Age typically 20–30 yrs",
+      "lastCycle": "Prelims 22–23 Aug 2026 · Mains 4 Oct 2026",
+      "nextEstimate": "Calendar expected mid-Jan 2027 · Prelims Aug · Mains Oct 2027 (estimate)",
+      "meritRule": "Mains (225M) + Interview (100M) in 80:20 weightage ratio.",
+      "negativeRule": "1/4th mark assigned per wrong objective answer.",
+      "strategyNote": "Revised 2026 pattern! Prelims gives Reasoning 40 marks (35Q), Quant 30 marks (35Q), English 30 marks (30Q). Mains has 170 obj Q for 200M — Banking/RBI Circulars (50Q/60M in 25 min!) & Reasoning (40Q/60M) dominate.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims (Revised 2026)",
+          "duration": "60 min (20m each)",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/4 of Q marks",
+          "nature": "Qualifying (Sectional + Overall cut-off)",
+          "rows": [
+            [
+              "English Language",
+              30,
+              30,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              35,
+              30,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              35,
+              40,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "Reasoning (40M — Highest!): Multi-layer Puzzles, Seating Arrangements, Syllogisms, Coded Inequalities, Blood Relations, Directions",
+            "Quant (30M): DI (Table, Bar, Line, Pie), Arithmetic (SI/CI, P&L, TSD, Work), Quadratics, Number Series, Simplification",
+            "English (30M): RC, Cloze Test, Para Jumbles, Error Spotting, Double Fillers, Word Usage/Swap"
+          ]
+        },
+        {
+          "stage": "Mains Objective + Descriptive (Revised 2026)",
+          "duration": "160m Obj + 30m Desc",
+          "totalQ": 172,
+          "totalM": 225,
+          "neg": "1/4 Obj (None Desc)",
+          "nature": "Scoring (80% final weight)",
+          "rows": [
+            [
+              "Reasoning",
+              40,
+              60,
+              "50 min",
+              "Obj · Eng/Hindi"
+            ],
+            [
+              "English Language",
+              40,
+              20,
+              "40 min",
+              "Obj · Eng only"
+            ],
+            [
+              "Data Analysis & Interpretation",
+              40,
+              60,
+              "45 min",
+              "Obj · Eng/Hindi"
+            ],
+            [
+              "Gen/Econ/Banking/Digital/RBI Awareness",
+              50,
+              60,
+              "25 min",
+              "Obj · Eng/Hindi"
+            ],
+            [
+              "Descriptive (Essay + Comp/Letter)",
+              2,
+              25,
+              "30 min",
+              "Typed online"
+            ]
+          ],
+          "topics": [
+            "Banking & RBI Circulars (60M in 25m!): Monetary Policy, Repo/CRR/SLR, Digital Lending, NBFCs, Budget, Govt Schemes, Reports",
+            "DI & Data Analysis: Arithmetic Caselets, Missing Tables, Radar/Funnel DI, Quantity I/II, Data Sufficiency",
+            "Reasoning Mains: Machine I/O, Reverse Syllogism, Critical Reasoning, Complex Multi-variable Puzzles",
+            "Descriptive Essays: Financial Inclusion, AI in Banking, Cybersecurity, Climate Finance, Women Empowerment, Rural Economy"
+          ]
+        },
+        {
+          "stage": "Interview",
+          "duration": "15–30 min",
+          "totalQ": "—",
+          "totalM": 100,
+          "neg": "None",
+          "nature": "Scoring (20% final weight; Min 40% UR / 35% reserved)",
+          "rows": [
+            [
+              "Personal Interview Panel",
+              "—",
+              100,
+              "15–30 min",
+              "Qualifying min 40%/35%"
+            ]
+          ],
+          "topics": [
+            "Graduation domain fundamentals, work experience & banking role alignment",
+            "Public sector banks, mergers, inflation, NPA resolution & current socio-economic issues"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibps-clerk",
+      "name": "IBPS Clerk / CSA (Customer Service Associate)",
+      "short": "IBPS Clerk",
+      "category": "Banking",
+      "badge": "No Interview · Revised",
+      "body": "Institute of Banking Personnel Selection",
+      "website": "https://www.ibps.in",
+      "eligibility": "Graduation in any discipline; Local language proficiency; Age 20–28 yrs",
+      "lastCycle": "Prelims 10–11 Oct 2026 · Mains 27 Dec 2026",
+      "nextEstimate": "IBPS calendar expected mid-Jan 2027 · Prelims Oct · Mains Dec 2027 (estimate)",
+      "meritRule": "Prelims qualifying. Final merit = Mains score (200M scaled to 100) state-wise. No interview.",
+      "negativeRule": "1/4th of assigned question marks per wrong answer.",
+      "strategyNote": "Revised CRP CSA-XVI (2026)! Mains now has 160 questions for 200 marks in 125 minutes (4 sections, no separate Computer section). Notice GA is 40Q/50M in just 20 minutes and Reasoning is 40Q/60M in 35 minutes!",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims",
+          "duration": "60 min (20m each)",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying (Sectional + Overall cut-off)",
+          "rows": [
+            [
+              "English Language",
+              30,
+              30,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Numerical Ability",
+              35,
+              35,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              35,
+              35,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "Quant: 10–15 Simplification/Approx, Number Series, Arithmetic (10–14Q), 1–2 easy DI sets",
+            "Reasoning: 15–18 Puzzle/Seating questions, Alphanumeric Series, Syllogism, Inequality, Blood Relation, Direction",
+            "English: RC (8–10Q), Cloze Test, Error Detection, Phrase Replacement, Word Rearrangement"
+          ]
+        },
+        {
+          "stage": "Mains (Revised CRP CSA-XVI)",
+          "duration": "125 min (2 hrs 5 min)",
+          "totalQ": 160,
+          "totalM": 200,
+          "neg": "1/4 of Q marks",
+          "nature": "Scoring (Final Merit List)",
+          "rows": [
+            [
+              "General / Financial Awareness",
+              40,
+              50,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "General English",
+              40,
+              40,
+              "35 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              40,
+              60,
+              "35 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              40,
+              50,
+              "35 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "GA/Financial (40Q/50M in 20m!): Last 6-month CA, Banking terms, RBI news, Schemes, Awards, Ranks & Indices",
+            "Reasoning (40Q/60M in 35m!): Floor-Flat, Box, Month-Year, Linear/Circular + variable, Input-Output, Coding, DS",
+            "Quant (40Q/50M in 35m!): Missing Table/Bar/Pie DI, Caselets, Mensuration, Probability, Arithmetic Word Problems",
+            "English (40Q/40M in 35m!): RC, Connectors, Para Jumbles, Column Match, Fillers, Idioms & Grammar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibps-rrb-po",
+      "name": "IBPS RRB PO (Officer Scale I)",
+      "short": "RRB PO",
+      "category": "Banking",
+      "badge": "Eng / Hindi Option",
+      "body": "IBPS (Regional Rural Banks)",
+      "website": "https://www.ibps.in",
+      "eligibility": "Graduation in any discipline; Local language; Age 18–30 yrs",
+      "lastCycle": "Prelims 21–22 Nov 2026 · Mains 20 Dec 2026",
+      "nextEstimate": "Prelims Nov 2027 · Mains Dec 2027 (estimate)",
+      "meritRule": "Mains (200M) + Interview (100M) in 80:20 ratio.",
+      "negativeRule": "1/4th mark assigned per wrong answer.",
+      "strategyNote": "No English in Prelims! Pure speed test: 80Q in 45 minutes with sectional timers (25m Reasoning + 20m Quant). Mains offers English OR Hindi choice + heavy focus on Rural Banking, NABARD & Computer Knowledge.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims (2026 Sectional Timer)",
+          "duration": "45 min",
+          "totalQ": 80,
+          "totalM": 80,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying",
+          "rows": [
+            [
+              "Reasoning Ability",
+              40,
+              40,
+              "25 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude / Numerical",
+              40,
+              40,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "Reasoning (40Q/25m): Floor/Box/Month/Circular/Linear puzzles, Inequality, Syllogism, Coding, Blood Rel, Direction",
+            "Quant (40Q/20m): Approximation, Missing/Wrong Series, Quadratic Equations, DI (2 sets), Arithmetic"
+          ]
+        },
+        {
+          "stage": "Mains (Officer Scale I)",
+          "duration": "120 min (2 hrs)",
+          "totalQ": 200,
+          "totalM": 200,
+          "neg": "1/4 of Q marks",
+          "nature": "Scoring (80% final weight)",
+          "rows": [
+            [
+              "Reasoning Paper",
+              40,
+              50,
+              "30 min",
+              "Sectional timer"
+            ],
+            [
+              "General Awareness Paper",
+              40,
+              40,
+              "15 min",
+              "Sectional timer"
+            ],
+            [
+              "Numerical Ability Paper",
+              40,
+              50,
+              "30 min",
+              "Sectional timer"
+            ],
+            [
+              "English OR Hindi Language",
+              40,
+              40,
+              "30 min",
+              "Choice paper"
+            ],
+            [
+              "Computer Knowledge Paper",
+              40,
+              20,
+              "15 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "GA & Rural Banking: NABARD schemes, Priority Sector Lending, RRBs, KCC, SHGs, Agriculture CA, Budget",
+            "Computer (40Q/20M easy boost!): Hardware, Memory, OS, MS Office, Networking, DBMS, Cyber Security, Shortcuts",
+            "Quant & Reasoning Mains: DI Caselets, Quantity Comparison, Multi-variable Puzzles, Critical Reasoning",
+            "English OR Hindi: Comprehension, Cloze, Grammar Errors, Para Jumbles, Vocabulary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibps-rrb-clerk",
+      "name": "IBPS RRB Clerk (Office Assistant)",
+      "short": "RRB Clerk",
+      "category": "Banking",
+      "badge": "No Interview · Speed",
+      "body": "IBPS (Regional Rural Banks)",
+      "website": "https://www.ibps.in",
+      "eligibility": "Graduation in any discipline; Local language; Age 18–28 yrs",
+      "lastCycle": "Prelims 6, 12, 13 Dec 2026 · Mains 30 Jan 2027 (tentative)",
+      "nextEstimate": "Prelims Dec 2027 · Mains early 2028 (estimate)",
+      "meritRule": "Mains score (200M) determines final allotment state-wise. No interview.",
+      "negativeRule": "1/4th mark assigned per wrong answer.",
+      "strategyNote": "Cut-offs run very high (often 70–77/80 in Prelims!). Drill simplification, puzzles & seating arrangements daily until 100% automatic with zero careless errors.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims (2026 Sectional Timer)",
+          "duration": "45 min",
+          "totalQ": 80,
+          "totalM": 80,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying",
+          "rows": [
+            [
+              "Reasoning Ability",
+              40,
+              40,
+              "25 min",
+              "Sectional timer"
+            ],
+            [
+              "Numerical Ability",
+              40,
+              40,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "Reasoning: 8-Floor/Flat, Box, Month/Day, Square/Circular/Linear puzzles, Alphanumeric, Syllogism, Inequality, Pair counting",
+            "Quant: 15 Simplifications, Missing Number Series, 2 DI sets, Core Arithmetic (%, P&L, Ratio, SI/CI, Time/Work, TSD)"
+          ]
+        },
+        {
+          "stage": "Mains (Office Assistant)",
+          "duration": "120 min (2 hrs)",
+          "totalQ": 200,
+          "totalM": 200,
+          "neg": "1/4 of Q marks",
+          "nature": "Scoring (Final Merit List)",
+          "rows": [
+            [
+              "Reasoning Paper",
+              40,
+              50,
+              "30 min",
+              "Sectional timer"
+            ],
+            [
+              "Computer Knowledge",
+              40,
+              20,
+              "15 min",
+              "Sectional timer"
+            ],
+            [
+              "General Awareness",
+              40,
+              40,
+              "15 min",
+              "Sectional timer"
+            ],
+            [
+              "English OR Hindi",
+              40,
+              40,
+              "30 min",
+              "Choice paper"
+            ],
+            [
+              "Numerical Ability",
+              40,
+              50,
+              "30 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "GA: Current Affairs (6 mo), Rural Economy, Banking terms, Govt Schemes, Awards, Books, Static GK",
+            "Computer: History, Generations, CPU/Memory, Windows, MS Word/Excel/PPT, Internet, Networking, Viruses, Shortcuts",
+            "Reasoning & Numerical: Moderate Puzzles, Input-Output, DI (Table/Bar/Line/Pie/Caselet), Arithmetic",
+            "English/Hindi: RC, Cloze, Error Spotting, Fillers, Idioms, One-word / Sentence Rearrangement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lic-aao",
+      "name": "LIC AAO (Assistant Admin Officer)",
+      "short": "LIC AAO",
+      "category": "Insurance & Regulatory",
+      "badge": "Zero Neg Marking!",
+      "body": "Life Insurance Corporation of India",
+      "website": "https://licindia.in/bottom-links/careers",
+      "eligibility": "Bachelor's degree (Generalist); Specialist requires CA/Law/CS/Actuarial/IT etc.; Age 21–30 yrs",
+      "lastCycle": "Check LIC careers for active 2026–27 recruitment window",
+      "nextEstimate": "Notification-based cycle — monitor licindia.in monthly",
+      "meritRule": "Prelims qualifying (English NOT counted in 70M rank!). Final merit = Mains Obj (300M) + Interview (60M). Descriptive 25M is qualifying.",
+      "negativeRule": "NO NEGATIVE MARKING in Prelims or Mains!",
+      "strategyNote": "Zero negative marking changes everything — attempt ALL questions! In Prelims, focus 80% effort on Reasoning + Quant (70 ranked marks) and simply clear English pass floor (10/30 UR). In Mains, Reasoning & DI carry 3 marks EACH (180 of 300 marks!).",
+      "defaultNegFraction": 0.0,
+      "stages": [
+        {
+          "stage": "Prelims (Generalist)",
+          "duration": "60 min (20m each)",
+          "totalQ": 100,
+          "totalM": "70 Ranked (+30 Qual.)",
+          "neg": "None (0)",
+          "nature": "Qualifying (English qualifying only)",
+          "rows": [
+            [
+              "Reasoning Ability",
+              35,
+              35,
+              "20 min",
+              "Ranked (Min 18 UR)"
+            ],
+            [
+              "Quantitative Aptitude",
+              35,
+              35,
+              "20 min",
+              "Ranked (Min 18 UR)"
+            ],
+            [
+              "English Language",
+              30,
+              30,
+              "20 min",
+              "Qualifying only (Min 10 UR)"
+            ]
+          ],
+          "topics": [
+            "Reasoning: Puzzles, Seating, Inequality, Syllogism, Coding, Blood Relations, Directions",
+            "Quant: Simplification, Series, Quadratic, DI, Arithmetic (Profit/Loss, SI/CI, Time-Work, Ratio)",
+            "English (Pass safely): RC, Cloze, Error Spotting, Para Jumbles, Fillers"
+          ]
+        },
+        {
+          "stage": "Mains (Generalist — High 3M/Q Papers)",
+          "duration": "120m Obj + 30m Desc",
+          "totalQ": 122,
+          "totalM": "300 + 25 Qual.",
+          "neg": "None (0)",
+          "nature": "Scoring (Objective 300M + Interview 60M)",
+          "rows": [
+            [
+              "Reasoning Ability",
+              30,
+              90,
+              "40 min",
+              "3 marks/Q · Sectional cut-off"
+            ],
+            [
+              "General Knowledge & CA",
+              30,
+              60,
+              "20 min",
+              "2 marks/Q"
+            ],
+            [
+              "Data Analysis & Interpretation",
+              30,
+              90,
+              "40 min",
+              "3 marks/Q · Sectional cut-off"
+            ],
+            [
+              "Insurance & Financial Market Awareness",
+              30,
+              60,
+              "20 min",
+              "2 marks/Q"
+            ],
+            [
+              "Descriptive English (2 Tasks)",
+              2,
+              25,
+              "30 min",
+              "Qualifying (Emails/Reports/Précis)"
+            ]
+          ],
+          "topics": [
+            "Insurance Awareness (60M): Indemnity, Subrogation, Utmost Good Faith, Life vs General, IRDAI, LIC History, Reinsurance, Surrender Value, Riders",
+            "Financial Markets: Money/Capital Markets, SEBI, Bonds, Mutual Funds, RBI Policies, Derivatives Basics",
+            "DA&I & Reasoning Mains (180M total!): Multi-chart DI, Missing Caselets, High-level Puzzles, Critical Reasoning, Data Sufficiency",
+            "GK & CA: Constitution, Environment, Economy, Govt Schemes, Appointments, Awards, Sports"
+          ]
+        },
+        {
+          "stage": "Interview",
+          "duration": "15–25 min",
+          "totalQ": "—",
+          "totalM": 60,
+          "neg": "None",
+          "nature": "Scoring (Min 30 UR / 27 SC-ST-PwBD)",
+          "rows": [
+            [
+              "Interview Panel",
+              "—",
+              60,
+              "15–25 min",
+              "Final Merit component"
+            ]
+          ],
+          "topics": [
+            "LIC product portfolio, insurance penetration in India, IRDAI updates, personal/degree background"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "niacl-ao",
+      "name": "NIACL AO (Administrative Officer)",
+      "short": "NIACL AO",
+      "category": "Insurance & Regulatory",
+      "badge": "Generalist & Specialist",
+      "body": "The New India Assurance Co. Ltd.",
+      "website": "https://www.newindia.co.in",
+      "eligibility": "Graduation (60% Gen / 55% SC-ST-PwBD); Age 21–30 yrs",
+      "lastCycle": "2026 recruitment cycle active/ref notice",
+      "nextEstimate": "Annual/bi-annual notice — check newindia.co.in",
+      "meritRule": "Mains Objective (200M) + Interview. Descriptive (30M) is qualifying.",
+      "negativeRule": "1/4th mark per wrong objective answer.",
+      "strategyNote": "Strong overlap with IBPS PO! Add dedicated Insurance Awareness (GI/Motor/Fire/Health/Marine principles + IRDAI circulars) for the 50-mark Mains GA paper.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Prelims (Phase I)",
+          "duration": "60 min (20m each)",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying",
+          "rows": [
+            [
+              "English Language",
+              30,
+              30,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              35,
+              35,
+              "20 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              35,
+              35,
+              "20 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "Same core speed syllabus as IBPS PO Prelims: Puzzles, Arithmetic, DI, RC, Cloze, Errors"
+          ]
+        },
+        {
+          "stage": "Mains (Generalist — Phase II)",
+          "duration": "150m Obj + 30m Desc",
+          "totalQ": 202,
+          "totalM": "200 + 30 Qual.",
+          "neg": "1/4 Obj",
+          "nature": "Scoring Objective + Qualifying Desc",
+          "rows": [
+            [
+              "Reasoning Ability",
+              50,
+              50,
+              "40 min",
+              "Sectional timer"
+            ],
+            [
+              "English Language",
+              50,
+              50,
+              "40 min",
+              "Sectional timer"
+            ],
+            [
+              "General Awareness (incl. Insurance)",
+              50,
+              50,
+              "30 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              50,
+              50,
+              "40 min",
+              "Sectional timer"
+            ],
+            [
+              "Descriptive (Essay + Letter)",
+              2,
+              30,
+              "30 min",
+              "Qualifying"
+            ]
+          ],
+          "topics": [
+            "General Insurance Principles, Indemnity, Subrogation, Marine/Fire/Health lines, NIACL history & subsidiaries",
+            "Current Affairs (last 6 months), Finance, Banking, Government Schemes & Economic Indicators",
+            "Advanced DI, Data Sufficiency, Multi-variable Puzzles, Critical Reasoning & Inference RC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nabard-grade-a",
+      "name": "NABARD Grade A (Asst Manager — RDBS)",
+      "short": "NABARD Gr A",
+      "category": "Insurance & Regulatory",
+      "badge": "Apex Regulatory · 2026",
+      "body": "NABARD",
+      "website": "https://www.nabard.org",
+      "eligibility": "Bachelor's (min 60% UR / 55% SC-ST-PwBD); Age 21–30 yrs",
+      "lastCycle": "2026 Notification active (158 posts ref Dec 2026)",
+      "nextEstimate": "Annual notice (typically Sep–Dec cycle)",
+      "meritRule": "Phase I: Only 3 Merit Sections (GA+ESI+ARD = 100M) decide Mains shortlist! Final Merit = Phase II (200M) + Interview (50M).",
+      "negativeRule": "1/4th mark assigned per wrong objective answer.",
+      "strategyNote": "Huge strategic insight: Don't waste 80% time on Quant/Reasoning! In Prelims, 5 sections (100M) are strictly qualifying; GA (20), ESI (40), and ARD (40) decide selection AND repeat in Phase II Paper II.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Phase I (Prelims — 8 Sections)",
+          "duration": "120 min (2 hrs)",
+          "totalQ": 200,
+          "totalM": 200,
+          "neg": "1/4 (0.25)",
+          "nature": "100M Qualifying + 100M Merit Shortlist",
+          "rows": [
+            [
+              "Reasoning Ability",
+              20,
+              20,
+              "Composite",
+              "Qualifying"
+            ],
+            [
+              "English Language",
+              30,
+              30,
+              "Composite",
+              "Qualifying"
+            ],
+            [
+              "Computer Knowledge",
+              20,
+              20,
+              "Composite",
+              "Qualifying"
+            ],
+            [
+              "Quantitative Aptitude",
+              20,
+              20,
+              "Composite",
+              "Qualifying"
+            ],
+            [
+              "Decision Making",
+              10,
+              10,
+              "Composite",
+              "Qualifying"
+            ],
+            [
+              "General Awareness",
+              20,
+              20,
+              "Composite",
+              "MERIT SECTION"
+            ],
+            [
+              "Economic & Social Issues (Rural)",
+              40,
+              40,
+              "Composite",
+              "MERIT SECTION"
+            ],
+            [
+              "Agriculture & Rural Dev (ARD)",
+              40,
+              40,
+              "Composite",
+              "MERIT SECTION"
+            ]
+          ],
+          "topics": [
+            "ESI (Merit): Growth/GDP, Poverty, Unemployment, Inflation, Monetary/Fiscal Policy, Social Justice, Rural Schemes, Budget/Survey",
+            "ARD (Merit): Agronomy, Soil/Water Conservation, Cropping Systems, Animal Husbandry, Fisheries, Forestry, Farm Mechanization, Rural Banking & Panchayati Raj",
+            "Decision Making (Qualifying): Situational judgment, biases, ethics, management decision frameworks",
+            "GA/CA: NABARD reports, PIB releases, Agriculture schemes (PM-KISAN, PMFBY, e-NAM, KCC), Reports & Indices"
+          ]
+        },
+        {
+          "stage": "Phase II (Mains — Descriptive Heavy)",
+          "duration": "210 min (90 + 30 + 90)",
+          "totalQ": "3 + 30 + 4/6",
+          "totalM": 200,
+          "neg": "1/4 Obj (None Desc)",
+          "nature": "Scoring (Combined w/ 50M Interview)",
+          "rows": [
+            [
+              "Paper I: General English (Descriptive)",
+              3,
+              100,
+              "90 min",
+              "Essay, Précis, RC typed"
+            ],
+            [
+              "Paper II: ESI & ARD (Objective)",
+              30,
+              50,
+              "30 min",
+              "1 & 2 mark MCQs"
+            ],
+            [
+              "Paper II: ESI & ARD (Descriptive)",
+              "4 of 6",
+              50,
+              "90 min",
+              "2×15M + 2×10M typed"
+            ]
+          ],
+          "topics": [
+            "Descriptive Writing Speed: Target 35–40 WPM clean typing with facts, data & ministry scheme stats",
+            "ESI/ARD Structured Answers: Intro (data/fact) → Body (headings + scheme linkage) → Challenges → Way Forward",
+            "Interview Prep (50M): Psychometric test + Rural economy, NABARD departments, bio-data & current agri policy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rbi-grade-b",
+      "name": "RBI Grade B (General — Officer)",
+      "short": "RBI Grade B",
+      "category": "Insurance & Regulatory",
+      "badge": "Prestige Apex Exam",
+      "body": "Reserve Bank of India",
+      "website": "https://opportunities.rbi.org.in",
+      "eligibility": "Graduation (min 60% UR / 50% SC-ST-PwBD); Age 21–30 yrs",
+      "lastCycle": "2026 Panel Year Cycle (Notice/Phase I-II)",
+      "nextEstimate": "Annual cycle — watch opportunities.rbi.org.in",
+      "meritRule": "Phase I qualifying. Final Merit = Phase II (300M) + Interview (75M) = 375M.",
+      "negativeRule": "1/4th mark assigned (0.25 on 1M, 0.50 on 2M Qs). None in Descriptive.",
+      "strategyNote": "GA carries 80 marks (40%!) in Phase I in just 25 minutes. Start Finance, Management & ESI early alongside structured keyboard-typed descriptive practice.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Phase I (Prelims — Sectional Timers)",
+          "duration": "120 min (2 hrs)",
+          "totalQ": 200,
+          "totalM": 200,
+          "neg": "1/4 (0.25)",
+          "nature": "Qualifying (Sectional + Overall cut-off)",
+          "rows": [
+            [
+              "General Awareness",
+              80,
+              80,
+              "25 min",
+              "40% weight!"
+            ],
+            [
+              "English Language",
+              30,
+              30,
+              "25 min",
+              "Sectional timer"
+            ],
+            [
+              "Quantitative Aptitude",
+              30,
+              30,
+              "25 min",
+              "Sectional timer"
+            ],
+            [
+              "Reasoning Ability",
+              60,
+              60,
+              "45 min",
+              "Sectional timer"
+            ]
+          ],
+          "topics": [
+            "GA (80M!): Last 6 months RBI press releases, PIB, Reports & Indices, Monetary Policy, Economic Survey, Global Economy",
+            "Reasoning (60M): High-level Puzzles, Critical Reasoning (Assumptions/Inferences), Input-Output, Data Sufficiency",
+            "Quant & English: Arithmetic DI, Quadratics, Inference RC, Grammar & Vocabulary"
+          ]
+        },
+        {
+          "stage": "Phase II (Mains — 3 Papers)",
+          "duration": "330 min (5 hrs 30 min)",
+          "totalQ": "3 Papers",
+          "totalM": 300,
+          "neg": "1/4 Obj (None Desc)",
+          "nature": "Scoring (80% final weight + 75M Interview)",
+          "rows": [
+            [
+              "Paper I: ESI (50M Obj + 50M Desc)",
+              "30 Obj + 4/6 Desc",
+              100,
+              "30m + 90m",
+              "Objective + Typed"
+            ],
+            [
+              "Paper II: English Writing Skills",
+              3,
+              100,
+              "90 min",
+              "Essay, Précis, RC"
+            ],
+            [
+              "Paper III: Finance & Mgmt (50+50)",
+              "30 Obj + 4/6 Desc",
+              100,
+              "30m + 90m",
+              "Objective + Typed"
+            ]
+          ],
+          "topics": [
+            "ESI: GDP/GNP/HDI, Inflation (CPI/WPI), Fiscal/Monetary Policy, BoP, IMF/WB/WTO, Poverty, Urbanization, SDGs",
+            "Finance: Financial System, Regulators (RBI/SEBI/IRDAI/PFRDA), Money & Capital Markets, NPAs, Basel III, Risk Mgmt, Numericals (Bonds/Ratios)",
+            "Management: Motivation Theories, Leadership, Communication, Corporate Governance, Ethics, Change & Conflict Mgmt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssc-cgl",
+      "name": "SSC CGL (Combined Graduate Level)",
+      "short": "SSC CGL",
+      "category": "SSC",
+      "badge": "Group B & C · 2026 Rev",
+      "body": "Staff Selection Commission",
+      "website": "https://ssc.gov.in",
+      "eligibility": "Bachelor's degree; Age typically 18–30/32 yrs (post-specific)",
+      "lastCycle": "Tier 1: 30 Sep–28 Oct 2026 · Tier 2: Dec 2026 (12,256 vacancies ref)",
+      "nextEstimate": "SSC Calendar awaited (2026 came Jan 8) · Notice Apr–Jun · Tier 1 Sep–Oct 2027 (estimate)",
+      "meritRule": "Tier 1 qualifying. Merit (most posts) = Tier 2 Paper I Sec I + II = 390 marks. Computer & DEST are mandatory qualifying gates.",
+      "negativeRule": "Tier 1: -0.50 per wrong (+2/-0.50). Tier 2 Paper I: -1 per wrong (+3/-1). Paper II: -0.50.",
+      "strategyNote": "Huge 2026 update: Sectional timers are LOCKED in both Tier 1 (15m/section) & Tier 2! Never ignore Computer Knowledge (min qualifying UR 18/60) or DEST typing — failing either disqualifies a 272/390 score!",
+      "defaultNegFraction": 0.5,
+      "stages": [
+        {
+          "stage": "Tier 1 (Qualifying — Sectional Lock)",
+          "duration": "60 min (15m each)",
+          "totalQ": 100,
+          "totalM": 200,
+          "neg": "0.50 (+2 / -0.50)",
+          "nature": "Qualifying",
+          "rows": [
+            [
+              "General Intelligence & Reasoning",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "General Awareness",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "Quantitative Aptitude",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "English Comprehension",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ]
+          ],
+          "topics": [
+            "Quant (+Advanced Math!): Arithmetic + Algebra, Geometry, Trigonometry, Heights & Distances, Mensuration, Coordinate Geo",
+            "Reasoning: Analogy, Odd-One-Out, Number/Letter Series, Coding, Syllogism, Venn, Dice/Cube, Mirror/Paper-Fold (Non-Verbal)",
+            "English: Active/Passive, Direct/Indirect, Cloze, Error Spotting, One-Word Sub, Idioms, Synonyms/Antonyms, Spelling",
+            "GA: Static GK (History, Polity, Geography, Economy), Class 6–10 Science (Bio/Chem/Phy), Art & Culture, Current Affairs"
+          ]
+        },
+        {
+          "stage": "Tier 2 Paper I (Compulsory — Merit 390M)",
+          "duration": "135m Session I + 15m DEST",
+          "totalQ": 150,
+          "totalM": 450,
+          "neg": "1.00 (+3 / -1.00)",
+          "nature": "Sec I+II = 390M Merit · Sec III+DEST = Qualifying",
+          "rows": [
+            [
+              "Sec I Part A: Mathematical Abilities",
+              30,
+              90,
+              "30 min",
+              "MERIT (3M/Q)"
+            ],
+            [
+              "Sec I Part B: Reasoning & GI",
+              30,
+              90,
+              "30 min",
+              "MERIT (3M/Q)"
+            ],
+            [
+              "Sec II Part A: English Lang & Comp",
+              45,
+              135,
+              "40 min",
+              "MERIT (Highest 135M!)"
+            ],
+            [
+              "Sec II Part B: General Awareness",
+              25,
+              75,
+              "20 min",
+              "MERIT (3M/Q)"
+            ],
+            [
+              "Sec III: Computer Knowledge Test",
+              20,
+              60,
+              "15 min",
+              "QUALIFYING (UR min 18)"
+            ],
+            [
+              "Session II: DEST Typing Task",
+              "1 Task",
+              "—",
+              "15 min",
+              "QUALIFYING"
+            ]
+          ],
+          "topics": [
+            "Tier 2 Math Extras: Statistics (Mean/Median/Mode/Variance/SD), Probability, 3D Mensuration, Circle/Triangle Theorems",
+            "English (135M — Biggest Single Paper!): Multiple RC passages, Para Jumbles (PQRS), Voice/Narration, Cloze, Vocab",
+            "Computer Qualifying: CPU/Memory, OS, MS Office (Excel formulas/shortcuts), Networking, Email, Cyber Security, Abbreviations",
+            "Optional Paper II (JSO): Statistics (100Q/200M/120m, -0.50) · Optional Paper III (AAO): Finance & Economics (100Q/200M/120m)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssc-chsl",
+      "name": "SSC CHSL (10+2 Level)",
+      "short": "SSC CHSL",
+      "category": "SSC",
+      "badge": "Class 12 · Revised 2026",
+      "body": "Staff Selection Commission",
+      "website": "https://ssc.gov.in",
+      "eligibility": "Class 12 pass (10+2); Age 18–27 yrs",
+      "lastCycle": "Tier 1: 3–31 Dec 2026",
+      "nextEstimate": "Wait for SSC 2027 calendar (expected Jan 2027)",
+      "meritRule": "Tier 1 qualifying. Final merit = Tier 2 Session I Sec 1 + 2 (360 marks). Computer & Typing/Skill Test qualifying.",
+      "negativeRule": "Tier 1: -0.50 (+2/-0.50). Tier 2 Session I: -1 (+3/-1).",
+      "strategyNote": "Best Class-12 backup alongside SSC CGL! Practice 35+ WPM error-free English typing early so Session II (10–15 min Skill/Typing Test) is effortless.",
+      "defaultNegFraction": 0.5,
+      "stages": [
+        {
+          "stage": "Tier 1 (Sectional Timer 2026)",
+          "duration": "60 min (15m each)",
+          "totalQ": 100,
+          "totalM": 200,
+          "neg": "0.50 (+2 / -0.50)",
+          "nature": "Qualifying",
+          "rows": [
+            [
+              "General Intelligence",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "General Awareness",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "Quantitative Aptitude",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "English Language",
+              25,
+              50,
+              "15 min",
+              "Sectional lock"
+            ]
+          ],
+          "topics": [
+            "Basic Arithmetic + Class 10 Algebra, Geometry, Trigonometry, Mensuration, DI",
+            "Verbal + Non-Verbal Reasoning (Analogy, Classification, Mirror, Paper-cut, Coding)",
+            "English Grammar, Active/Passive, Narration, Vocab, Idioms, Cloze, Comprehension",
+            "History, Geography, Polity, Economy, Science, Static GK, Current Affairs"
+          ]
+        },
+        {
+          "stage": "Tier 2 (Session I + Session II)",
+          "duration": "135m + Typing",
+          "totalQ": 135,
+          "totalM": 405,
+          "neg": "1.00 (+3 / -1.00)",
+          "nature": "Sec 1+2 = 360M Merit · Sec 3+Typing = Qualifying",
+          "rows": [
+            [
+              "Sec 1 Mod 1: Mathematical Abilities",
+              30,
+              90,
+              "30 min",
+              "MERIT"
+            ],
+            [
+              "Sec 1 Mod 2: Reasoning & GI",
+              30,
+              90,
+              "30 min",
+              "MERIT"
+            ],
+            [
+              "Sec 2 Mod 1: English Lang & Comp",
+              40,
+              120,
+              "40 min",
+              "MERIT"
+            ],
+            [
+              "Sec 2 Mod 2: General Awareness",
+              20,
+              60,
+              "20 min",
+              "MERIT"
+            ],
+            [
+              "Sec 3 Mod 1: Computer Knowledge",
+              15,
+              45,
+              "15 min",
+              "QUALIFYING"
+            ],
+            [
+              "Session II: DEO Skill / LDC Typing",
+              "Task",
+              "—",
+              "10–15 min",
+              "QUALIFYING"
+            ]
+          ],
+          "topics": [
+            "Statistics & Probability basics added to Quant",
+            "Computer Fundamentals, MS Office, Internet, Security",
+            "Typing Drill: LDC/JSA 35 WPM (English) / DEO 8,000–15,000 KDPH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssc-mts",
+      "name": "SSC MTS & Havaldar",
+      "short": "SSC MTS",
+      "category": "SSC",
+      "badge": "Class 10 · 15 Langs",
+      "body": "Staff Selection Commission",
+      "website": "https://ssc.gov.in",
+      "eligibility": "Matriculation / Class 10; Age 18–25/27 yrs",
+      "lastCycle": "2026 pattern verified · Check ssc.gov.in for date",
+      "nextEstimate": "Wait for SSC 2027 calendar",
+      "meritRule": "Session 1 (Math+Reas) is qualifying with NO negative marking! Merit is decided 100% by Session 2 (GA + English = 150M).",
+      "negativeRule": "Session 1: ZERO negative marking! Session 2: -1 mark per wrong (+3/-1).",
+      "strategyNote": "Unique exam rule: Since merit comes ONLY from Session 2 (GA 75M + English 75M), treat Static GK, Current Affairs, and Vocabulary as your crown jewels!",
+      "defaultNegFraction": 1.0,
+      "stages": [
+        {
+          "stage": "Paper I — Two Mandatory Sessions (15 Languages)",
+          "duration": "90 min (45m + 45m)",
+          "totalQ": 90,
+          "totalM": 270,
+          "neg": "S1: 0 · S2: -1 (+3/-1)",
+          "nature": "S1 Qualifying · S2 SCORING MERIT (150M)",
+          "rows": [
+            [
+              "S1: Numerical & Math Ability",
+              20,
+              60,
+              "45 min (comb)",
+              "Qualifying · No Neg"
+            ],
+            [
+              "S1: Reasoning & Problem Solving",
+              20,
+              60,
+              "45 min (comb)",
+              "Qualifying · No Neg"
+            ],
+            [
+              "S2: General Awareness",
+              25,
+              75,
+              "45 min (comb)",
+              "MERIT (-1 neg)"
+            ],
+            [
+              "S2: English Language & Comp",
+              25,
+              75,
+              "45 min (comb)",
+              "MERIT (-1 neg)"
+            ]
+          ],
+          "topics": [
+            "Session 2 GA (Half your rank!): Static GK (Dances, Festivals, Music, Awards, Books), History, Polity, Science, Current Affairs",
+            "Session 2 English (Half your rank!): Synonyms/Antonyms, Idioms, One-word, Spellings, Error Spotting, Cloze Test, Fillers",
+            "Session 1 (Safe pass): Basic Arithmetic, Simplification, LCM/HCF, Coding, Analogy, Seating, Series",
+            "Havaldar PET/PST: Male 1600m walk in 15 min (Height 157.5 cm, Chest 76+5 cm) · Female 1 km in 20 min"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssc-cpo",
+      "name": "SSC CPO (SI — Delhi Police & CAPF)",
+      "short": "SSC CPO",
+      "category": "SSC",
+      "badge": "Uniform · SI Post",
+      "body": "Staff Selection Commission",
+      "website": "https://ssc.gov.in",
+      "eligibility": "Graduation; Driving license req for Delhi Police SI (male); Age 20–25 yrs",
+      "lastCycle": "Paper 1: 23–28 Nov 2026",
+      "nextEstimate": "Wait for SSC 2027 calendar",
+      "meritRule": "Paper 1 + Paper 2 aggregate decides final merit; PST/PET & Medical are qualifying.",
+      "negativeRule": "Paper 1: -0.25 mark per wrong answer (2026 notice; verify 2027 corrigendum).",
+      "strategyNote": "Combine your daily body-transformation workout with sprint/endurance prep for PET! Paper 1 has 15-minute locked sectional timers.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "Paper 1 (2026 Revised Sectional Timer)",
+          "duration": "60 min (15m each)",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "0.25",
+          "nature": "Scoring",
+          "rows": [
+            [
+              "General Intelligence & Reasoning",
+              25,
+              25,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "General Knowledge & GA",
+              25,
+              25,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "Quantitative Aptitude",
+              25,
+              25,
+              "15 min",
+              "Sectional lock"
+            ],
+            [
+              "English Comprehension",
+              25,
+              25,
+              "15 min",
+              "Sectional lock"
+            ]
+          ],
+          "topics": [
+            "Reasoning, GK/CA, Quantitative Aptitude (Arithmetic + Advanced), English Comprehension",
+            "PST/PET (Qualifying): Running, Long Jump, High Jump, Shot Put — verify exact standards in 2027 notice",
+            "Paper 2: English Language & Comprehension (verify exact Q/Marks/Duration in active SSC CPO notification)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssc-gd",
+      "name": "SSC GD Constable (CAPF / SSF / AR)",
+      "short": "SSC GD",
+      "category": "SSC",
+      "badge": "Class 10 · Upcoming 2027",
+      "body": "Staff Selection Commission",
+      "website": "https://ssc.gov.in",
+      "eligibility": "Class 10 pass; Age 18–23 yrs (relaxations per category)",
+      "lastCycle": "2027 Exam tentatively Jan–Mar 2027",
+      "nextEstimate": "Jan–Mar 2027 tentative window — check ssc.gov.in for official notice",
+      "meritRule": "CBE score (160M + NCC Bonus up to 5%) decides merit; PET/PST/DME qualifying.",
+      "negativeRule": "2026 ref: -0.25 per wrong (+2 / -0.25). Confirm in 2027 notification.",
+      "strategyNote": "High-accuracy, simple Class-10 level paper — NCC C/B/A gives 5%/3%/2% bonus marks. Focus equally on running endurance for PET.",
+      "defaultNegFraction": 0.25,
+      "stages": [
+        {
+          "stage": "CBE (Ref 2026 Pattern · 15 Languages)",
+          "duration": "60 min",
+          "totalQ": 80,
+          "totalM": 160,
+          "neg": "0.25 (+2 / -0.25)",
+          "nature": "Scoring (Min 30% UR / 25% OBC-EWS / 20% SC-ST)",
+          "rows": [
+            [
+              "General Intelligence & Reasoning",
+              20,
+              40,
+              "Composite",
+              "+2 / -0.25"
+            ],
+            [
+              "General Knowledge & GA",
+              20,
+              40,
+              "Composite",
+              "+2 / -0.25"
+            ],
+            [
+              "Elementary Mathematics",
+              20,
+              40,
+              "Composite",
+              "+2 / -0.25"
+            ],
+            [
+              "English OR Hindi",
+              20,
+              40,
+              "Composite",
+              "+2 / -0.25"
+            ]
+          ],
+          "topics": [
+            "Elementary Math: Number System, Decimals, %, Ratio, Averages, P&L, SI/CI, Mensuration, Time/Work/Distance",
+            "Reasoning: Analogy, Coding, Series, Spatial Orientation, Non-verbal Patterns, Venn Diagrams",
+            "GK/GA: India & Neighbors, History, Culture, Geography, Economy, Polity, Science, Current Affairs",
+            "Stages after CBE: PET (Running), PST (Height/Chest), DME/RME Medical & Document Verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rrb-ntpc",
+      "name": "RRB NTPC (Graduate & Undergraduate)",
+      "short": "RRB NTPC",
+      "category": "Railways",
+      "badge": "Upcoming Dec 26–Jan 27",
+      "body": "Railway Recruitment Boards (RRB)",
+      "website": "https://www.rrbapply.gov.in",
+      "eligibility": "UG posts: Class 12 · Graduate posts: Degree; Age 18–33/36 yrs",
+      "lastCycle": "Grad CBT 1: Dec 23–31, 2026 · UG CBT 1: Jan 2, 4–9, 11, 2027",
+      "nextEstimate": "Wait for next RRB NTPC notice post current cycle",
+      "meritRule": "CBT 1 screening only. CBT 2 (120M) + CBAT/Typing (post-specific) decide final merit.",
+      "negativeRule": "1/3rd mark per wrong answer (-0.33) in both CBT 1 & CBT 2!",
+      "strategyNote": "Zero English! General Awareness is 40% of CBT 1 & 41.7% of CBT 2 (50/120). Watch the heavy -1/3 negative marking — avoid blind guesses completely.",
+      "defaultNegFraction": 0.3333,
+      "stages": [
+        {
+          "stage": "CBT 1 (Screening)",
+          "duration": "90 min",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/3 (0.33)",
+          "nature": "Qualifying",
+          "rows": [
+            [
+              "General Awareness",
+              40,
+              40,
+              "Composite",
+              "40% weight!"
+            ],
+            [
+              "Mathematics",
+              30,
+              30,
+              "Composite",
+              "Arithmetic + basic Alg/Geo/Trig"
+            ],
+            [
+              "General Intelligence & Reasoning",
+              30,
+              30,
+              "Composite",
+              "Composite timer"
+            ]
+          ],
+          "topics": [
+            "General Awareness (40Q): Current Affairs, General Science (up to 10th), History/Freedom Struggle, Geography, Polity, Economy, Space/Nuclear, UN, Environment, Computers",
+            "Mathematics (30Q): Number System, Simplification, LCM/HCF, Ratio, %, Mensuration, Time & Work, TSD, SI/CI, P&L, Elementary Algebra, Geo/Trig, DI",
+            "Reasoning (30Q): Analogy, Series, Coding, Math Ops, Blood Rel, Syllogism, Venn, Puzzles, Data Sufficiency, Statement-Conclusion"
+          ]
+        },
+        {
+          "stage": "CBT 2 (Final Merit Stage)",
+          "duration": "90 min",
+          "totalQ": 120,
+          "totalM": 120,
+          "neg": "1/3 (0.33)",
+          "nature": "Scoring (Higher Speed: 120Q in 90m!)",
+          "rows": [
+            [
+              "General Awareness",
+              50,
+              50,
+              "Composite",
+              "41.7% weight"
+            ],
+            [
+              "Mathematics",
+              35,
+              35,
+              "Composite",
+              "Composite timer"
+            ],
+            [
+              "General Intelligence & Reasoning",
+              35,
+              35,
+              "Composite",
+              "Composite timer"
+            ]
+          ],
+          "topics": [
+            "Same syllabus as CBT 1 but higher difficulty & faster pace (45 seconds/question avg!)",
+            "Post-specific Skill Stage: CBAT (Station Master/Traffic Asst) or Typing Skill Test (Clerks/Typists)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rrb-group-d",
+      "name": "RRB Group D (Level-1)",
+      "short": "RRB Group D",
+      "category": "Railways",
+      "badge": "Science + PET",
+      "body": "Railway Recruitment Boards (RRB)",
+      "website": "https://www.rrbapply.gov.in",
+      "eligibility": "Class 10 / ITI; Age 18–33/36 yrs",
+      "lastCycle": "CBT: 3–25 Aug 2026",
+      "nextEstimate": "Wait for next RRB notice",
+      "meritRule": "CBT Normalized Score (100M) + Qualifying PET + DV + Medical.",
+      "negativeRule": "1/3rd mark per wrong answer (-0.33).",
+      "strategyNote": "Class 10 NCERT Physics, Chemistry & Biology (25 marks) is the biggest differentiator alongside Reasoning (30 marks). Train running & weight-carry well before PET!",
+      "defaultNegFraction": 0.3333,
+      "stages": [
+        {
+          "stage": "CBT (Level-1)",
+          "duration": "90 min",
+          "totalQ": 100,
+          "totalM": 100,
+          "neg": "1/3 (0.33)",
+          "nature": "Scoring (Normalized)",
+          "rows": [
+            [
+              "General Science (NCERT 10th)",
+              25,
+              25,
+              "Composite",
+              "Phy/Chem/Bio"
+            ],
+            [
+              "Mathematics",
+              25,
+              25,
+              "Composite",
+              "Arithmetic + basics"
+            ],
+            [
+              "General Intelligence & Reasoning",
+              30,
+              30,
+              "Composite",
+              "Highest section"
+            ],
+            [
+              "General Awareness & Current Affairs",
+              20,
+              20,
+              "Composite",
+              "Sci-tech/Sports/Schemes"
+            ]
+          ],
+          "topics": [
+            "General Science (25Q): NCERT Class 9–10 Electricity, Optics, Motion, Force, Periodic Table, Acids/Bases, Chemical Reactions, Life Processes, Diseases",
+            "Math & Reasoning: Arithmetic core, basic Algebra/Geometry/Trig, Series, Coding, Syllogism, Venn, Statement-Assumption",
+            "PET (Qualifying) — Male: 35 kg 100m in 2 min + 1000m run in 4m 15s · Female: 20 kg 100m in 2 min + 1000m run in 5m 40s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rrb-alp",
+      "name": "RRB ALP (Assistant Loco Pilot — CEN 01/2026)",
+      "short": "RRB ALP",
+      "category": "Railways",
+      "badge": "GA Removed · 50:50 CBAT",
+      "body": "Railway Recruitment Boards (RRB)",
+      "website": "https://www.rrbapply.gov.in",
+      "eligibility": "Class 10 + ITI / Diploma / Engineering Degree in prescribed trade; Strict A1 Medical vision",
+      "lastCycle": "CBT 1: 3–5 Nov 2026 (CEN 01/2026)",
+      "nextEstimate": "Annual cycle — watch official RRB notices",
+      "meritRule": "CBT 1 screening. CBT 2 Part B qualifying (35%). Final Merit = 50% CBT 2 Part A + 50% CBAT Psycho Test!",
+      "negativeRule": "1/3rd mark per wrong in CBT 1 & CBT 2. Zero negative marking in CBAT.",
+      "strategyNote": "MAJOR CEN 01/2026 changes! General Awareness has been REMOVED from CBT 1 (now only Math, Mental Ability & Science). Final merit changed from 70:30 to 50% CBT 2 Part A + 50% CBAT — practice psychometric test batteries thoroughly!",
+      "defaultNegFraction": 0.3333,
+      "stages": [
+        {
+          "stage": "CBT 1 (Revised — No GA!)",
+          "duration": "60 min",
+          "totalQ": 75,
+          "totalM": 75,
+          "neg": "1/3 (0.33)",
+          "nature": "Screening (UR/EWS 40%, OBC/SC 30%, ST 25%)",
+          "rows": [
+            [
+              "Mathematics",
+              "Combined",
+              "—",
+              "60 min",
+              "Part of 75Q"
+            ],
+            [
+              "Mental Ability / Reasoning",
+              "Combined",
+              "—",
+              "60 min",
+              "Part of 75Q"
+            ],
+            [
+              "General Science (10th)",
+              "Combined",
+              "—",
+              "60 min",
+              "NO GA/CA!"
+            ]
+          ],
+          "topics": [
+            "Math: Number System, BODMAS, Fractions, LCM/HCF, Ratio, %, Mensuration, Work/Time, TSD, SI/CI, P&L, Algebra, Geo/Trig",
+            "Mental Ability: Analogies, Series, Coding, Syllogism, Venn, DI, Conclusions, Classification",
+            "General Science: Class 10 CBSE Physics, Chemistry & Life Sciences"
+          ]
+        },
+        {
+          "stage": "CBT 2 (Part A Merit + Part B Qualifying)",
+          "duration": "150 min (90m + 60m)",
+          "totalQ": 175,
+          "totalM": 175,
+          "neg": "1/3 (0.33)",
+          "nature": "Part A = 50% Final Merit · Part B = 35% Qual.",
+          "rows": [
+            [
+              "Part A: Math + Reasoning + Basic Sci & Engg",
+              100,
+              100,
+              "90 min",
+              "50% Final Weight"
+            ],
+            [
+              "Part B: Relevant Trade (ITI/Diploma)",
+              75,
+              75,
+              "60 min",
+              "Qualifying (35% all)"
+            ]
+          ],
+          "topics": [
+            "Basic Science & Engineering: Engg Drawing, Units/Measurements, Mass/Weight/Density, Work/Power/Energy, Speed/Velocity, Heat/Temp, Basic Electricity, Levers & Simple Machines, Safety/Health, IT Literacy, Environment",
+            "Part B Trade: Official DGT syllabus for opted trade (Electrician, Fitter, Electronics, Mech, etc.)",
+            "CBAT (50% Final Weight!): 5 Test Batteries (~71 min), min 42 T-score in EACH battery, zero negative marking, A1 medical eye check"
+          ]
+        }
+      ]
+    }
+  ]
+}

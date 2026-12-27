@@ -1,26 +1,50 @@
-# AscendExam OS — Complete Bank, Insurance, SSC & Railway Prep SaaS (2026–28)
+# AscendExam OS — Bank, Insurance, SSC & Railway Prep SaaS (2026–28)
 
-A customizable, offline-first preparation OS built for working professionals (default: **7:00 AM – 6:30 PM work protected**, **6h 30m exact sleep**, morning & evening study blocks) and full-time beginners — with separate **Client**, **Admin**, **Sales Page**, **Firestore Security Rules**, and **Razorpay Checkout / Webhook** backend modules.
+A customizable, offline-first preparation OS built for working professionals (default: **7:00 AM – 6:30 PM work protected**, **6h 30m sleep**, morning & evening study blocks) and full-time beginners — with separate **Client**, **Admin**, **Sales Page**, **Firestore Rules**, and **Razorpay Checkout + Webhook** serverless APIs.
 
-## Complete Package Structure (17 Files)
+## Repository Structure (17 Files)
 
 ```text
 ascend-exam-os/
 ├── index.html               # Hub launcher & hybrid license verifier
-├── sales-page.html          # Launch sales page (coupons + embedded Razorpay Standard Checkout modal)
+├── sales-page.html          # Launch sales page (Payment Page URL OR embedded Razorpay modal)
 ├── client-app.html          # Aspirant app (18 exams in sidebar, custom schedule, vault, mocks, health, AI chat)
 ├── admin-portal.html        # Separate owner CMS (branding, pricing, exam JSON CMS, CA broadcasts, keys)
 ├── exam-catalog.json        # Editable 18-exam catalog (Dec 27, 2026 baseline)
 ├── manifest.json            # PWA install manifest
-├── sw.js                    # Offline service worker (v2 — caches sales-page.html, bypasses /api/)
-├── firestore.rules          # Production Firestore rules (null-safe admin checks + default deny)
-├── package.json             # Node 18+ ESM + firebase-admin dependency for Vercel serverless API
-├── vercel.json              # Security headers & Cache-Control: no-store for /api/
-├── .env.example             # Environment variable template (NEVER commit real .env.local!)
+├── sw.js                    # Offline service worker (v2 — bypasses /api/ routes)
+├── package.json             # ESM + firebase-admin dependency for Vercel serverless API
+├── vercel.json              # Security headers & no-store caching for /api/
+├── firestore.rules          # Production Cloud Firestore security rules (admin/records/* locked)
+├── .env.example             # Environment variable template (never commit real .env.local!)
 ├── .gitignore               # Blocks secrets, node_modules, .vercel & zip archives
-├── README.md                # GitHub overview & quick deploy guide
-├── README-DEPLOYMENT.md     # Detailed deployment, Firebase & monetization guide
+├── README.md                # GitHub overview & deploy instructions
+├── README-DEPLOYMENT.md     # Detailed monetization & scaling notes
 └── api/
-    ├── create-order.js      # Creates Razorpay Orders + validates Firestore coupons server-side
-    ├── razorpay-webhook.js  # HMAC-SHA256 webhook -> 4-segment Firestore transaction -> Resend email
+    ├── create-order.js      # Server-side Razorpay Order creator + Firestore coupon validator
+    ├── razorpay-webhook.js  # HMAC-SHA256 webhook -> 4-segment Firestore tx -> Resend email
     └── verify-license.js    # Public read-safe license verification endpoint
+```
+
+## Quick Deploy (GitHub → Vercel)
+
+1. Push the **contents** of `ascend-exam-os/` (all 17 files, including `api/` and dotfiles) to GitHub (**Private** recommended for commercial products).
+2. Import the repo into **Vercel** (*Framework Preset:* `Other`, *Root Directory:* `./`).
+3. Add environment variables from `.env.example` under **Project Settings → Environment Variables**.
+4. Redeploy — your HTTPS URL activates **PWA Install**, `/api/create-order`, `/api/razorpay-webhook`, and `/api/verify-license`.
+5. Publish `firestore.rules` in Firebase Console → Firestore Database → Rules.
+6. Protect `admin-portal.html` behind authentication (e.g., Cloudflare Access or a separate private deployment) before sharing your public sales link.
+
+## Local Testing (Windows PowerShell)
+
+```powershell
+Copy-Item .env.example .env.local
+npm install
+npm i -g vercel
+vercel dev
+```
+
+## Security Reminders
+
+- Never commit `.env.local`, Firebase Admin SDK JSON keys, or Razorpay secrets to GitHub.
+- Exam dates and patterns reflect verified late-2026 notifications and date listings as of **27 Dec 2026**; update `exam-catalog.json` via `admin-portal.html` whenever official 2027–28 calendars are published.

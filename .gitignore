@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Secrets & local environment files (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+*.pem
+*service-account*.json
+firebase-adminsdk*.json
+
+# Vercel & build caches
+.vercel/
+.cache/
+
+# Archives & OS clutter
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

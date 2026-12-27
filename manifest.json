@@ -1,0 +1,16 @@
+{
+  "name": "AscendExam OS \u2014 Bank, SSC & Railway",
+  "short_name": "AscendExam",
+  "description": "Sellable, customizable Zero-to-Officer preparation SaaS with separate Client & Admin apps, 18 official exam workspaces, working-hour schedule architect, notes/video vault, fitness & meditation, Pomodoro, and AI doubt solver.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0f19'/%3E%3Cpath d='M96 28L152 60v64l-56 36-56-36V60z' fill='%236366f1' opacity='.2' stroke='%236366f1' stroke-width='8'/%3E%3Cpath d='M96 56l26 52H70z' fill='%2310b981'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
